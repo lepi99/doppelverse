@@ -4,8 +4,12 @@ Website
 
 ## Local configuration
 
+Requires Node.js 20.9 or newer (Next.js 16, React 19). `npm run dev` serves
+deep links such as `/browse` and `/pair/<id>` through a development-only rewrite
+in `next.config.js`; production uses the Firebase Hosting rewrites.
+
 Copy `.env.example` to `.env.local` and fill in the Firebase web app values from
-Firebase Console → Project settings → Your apps. The `NEXT_PUBLIC_FIREBASE_*`
+Firebase Console â†’ Project settings â†’ Your apps. The `NEXT_PUBLIC_FIREBASE_*`
 values are public Firebase client configuration and will be included in the
 browser build; they are not a way to protect Firebase data. Use Firebase
 Security Rules (and App Check where appropriate) to secure Firestore and
@@ -14,6 +18,223 @@ Storage.
 Never put Gemini or other privileged API keys in client-side code or in a
 `NEXT_PUBLIC_*` variable. Store those in your hosting provider's server-side
 environment settings and call the API from server-side code.
+
+## Gemini matcher deployment
+
+The AI matcher runs through an authenticated Firebase Function. Install the
+function dependencies, set the server-side secret, and deploy:
+
+```sh
+npm --prefix functions install
+firebase functions:secrets:set GEMINI_API_KEY
+firebase deploy --only functions
+```
+
+The secret is required at deploy/runtime and is never included in the browser
+bundle.
+
+`findDoppel` protects the Gemini quota in three ways:
+
+- Callers must be signed in, and each user is limited to
+  `FIND_DOPPEL_DAILY_LIMIT` calls per UTC day (default `20`; failed calls are
+  refunded). Counters live in the `rateLimits` collection, which only the Admin
+  SDK can access. Add a Firestore TTL policy on `rateLimits.expiresAt` to clean
+  them up.
+- `maxInstances` caps concurrent function instances.
+- App Check: set `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` for the web app, register the
+  app and reCAPTCHA v3 provider in Firebase Console, then set the
+  `ENFORCE_APP_CHECK` function parameter to `true` (default `false`, so it does
+  not block clients until the site key is deployed).
+
+## Routing and link previews
+
+The app is a static export served by Firebase Hosting. Views have shareable URLs
+handled client-side with the History API (`src/hooks/useRoute.js`,
+`src/utils/routes.js`): `/`, `/browse`, `/create`, `/suggest`, `/admin/upload`,
+`/admin/visualize`, and `/pair/<id>` (opens a pair's detail dialog). The back
+button, deep links, and the pair dialog's **Share** button all use these URLs.
+
+Hosting rewrites `/pair/**` to the `pairPage` Cloud Function, which returns the
+same app shell with that pair's title, description, and Open Graph/Twitter tags
+so links show a preview when shared (crawlers do not run JavaScript). Unknown
+pairs return a 404 with `noindex`; all other paths fall back to `index.html`.
+`pairPage` reads the shell from the `SITE_URL` function parameter (default
+`https://doppelverse.web.app`); set it to your public origin when deploying.
+
+Search engines get a `sitemap.xml` served by the `sitemap` function (the public
+tabs plus every pair, newest first, skipping moderation statuses `rejected`,
+`removed`, and `hidden`; cached by Hosting for a few hours, capped at 50,000
+URLs). `robots.txt` must be a static file because Cloud Functions always
+answers 404 for that path, so `npm run build` generates `public/robots.txt`
+(`scripts/write-robots.mjs`) with the `Sitemap:` line and `Disallow: /admin/`.
+Build with `SITE_URL=https://your-domain npm run build` when you use a custom
+domain, and use the same value for the function's `SITE_URL`.
+
+The tab bar, the "More" menu, and the pair cards (Home lists and Browse's
+"View & comment") are real links (`/browse`, `/create`, `/pair/<id>`, ...), so
+they can be opened in a new tab, copied, or crawled; plain clicks still
+navigate in-app.
+
+Deploy hosting and functions together so the rewrite has a target:
+
+```sh
+npm run build
+firebase deploy --only hosting,functions
+```
+
+Use a recent Firebase CLI (`npx firebase-tools@latest ...`); older versions
+cannot emulate or deploy functions built with `firebase-functions` v7.
+
+## Performance
+
+- **Pagination:** Browse loads 24 matches at a time with one-off cursor queries
+  (`startAfter`), so "Load more" never re-reads earlier pages
+  (`src/utils/matchQueries.js`). Browse results are not live; vote counts shown
+  on a card update when you vote, and a refresh picks up others' votes. Home
+  keeps small live listeners (top 10, latest 5) and fetches comment counts only
+  for those pairs with server-side `count()` aggregation.
+- **Images:** photos are resized in the browser before use
+  (`src/utils/imageUtils.js`): at most 1600 px for storage, 1024 px for the
+  Gemini request (keeping it under the callable request size limit), plus a
+  400 px thumbnail used by list cards (`userImageThumbUrl` /
+  `famousImageThumbUrl`; older matches fall back to the full image). Uploads
+  accept originals up to 25 MB, are stored with long-lived cache headers, and
+  list images are lazy-loaded.
+
+## Animal look-alike
+
+"Create Your Doppel" has an extra **Animal look-alike** option. The flow:
+
+1. The browser shrinks the photo and calls the `describeFace` Cloud Function.
+2. The function asks Gemini to describe the face using only the allowed values in
+   `public/characterization_map.json` (a structured-output schema built from that
+   vocabulary; answers are re-validated server-side, and "no face" / "too few
+   features" get a friendly error). It uses the same sign-in, daily limit and App
+   Check settings as `findDoppel`. Failures caused by the service are refunded;
+   photos with no usable face still count against the limit.
+3. The browser scores the profile against `public/characterization.json`
+   (`src/services/comparisonService.js`: exact matches on normalized values, weighted
+   per category) and shows the top 5 with a percentage and the features that matched.
+   Nothing is saved: no upload, no Firestore write.
+
+Data and scripts:
+
+- `public/characterization.json` stores each animal feature as an array of exact
+  vocabulary values. If you edit it by hand, keep to the vocabulary (tests check
+  this) or run `npm run normalize:characterization` to map free text onto it.
+- Cloud Functions only deploy `functions/`, so the scored part of the vocabulary is
+  copied to `functions/faceVocabulary.json`. After editing the map or the scoring
+  weights, run `npm run sync:vocabulary` (a test fails if the copy is stale).
+- Animal photos: put full-size originals in `assets/animals-original/` (not
+  deployed), list the animal, file, confidence and credit in
+  `scripts/animal-photo-map.json`, and run `npm run build:animal-photos`. It writes
+  640px copies to `public/animal-photos/` and links them from the data. Animals
+  without a photo show an emoji placeholder. Check that you have the right to use
+  each photo; sources are noted in the `credit` field (blank = unknown).
+
+## Cartoon look-alike
+
+**Cartoon look-alike** works like the animal option, scored against
+`public/cartoons_characterization.json`. It only lists characters that are public
+domain in both the US and the EU (published, and creators dead, long enough ago),
+so it stays usable whichever jurisdiction you serve from. Add a character by
+appending an entry whose feature values come from `public/characterization_map.json`
+(the data test checks this). Photos are optional: set `photo` to a public-domain
+image under `public/` once you have verified its license; otherwise an emoji shows.
+
+## Statue look-alike
+
+**Statue look-alike** works like the cartoon option, scored against
+`public/statues_characterization.json`: famous sculptures whose face is clearly visible
+(busts, heads, and standing figures). Only shape features and a stone or bronze colour
+proxy (`Skin Color`) are scored, because marble has no natural eye or hair colour. The
+feature values are estimates from the sculptures' appearance, not measurements, so treat
+them as approximate. Entries have no photos yet and show a 🗿 placeholder.
+
+## Painting look-alike
+
+**Painting look-alike** works like the statue option, scored against
+`public/paintings_characterization.json`: famous paintings whose face is clearly visible.
+The current list is a reliable subset of about 23 portraits, not the 1000 requested; the
+feature values are estimates from memory of each painting, not measurements. Entries have
+no photos yet and show a 🖼️ placeholder.
+
+## Historic figure look-alike
+
+**Historic figure look-alike** works like the painting option, scored against
+`public/historic_figures_characterization.json`: 500 historic people who died 70+ years
+ago (1955 or earlier, a fixed cutoff). Each entry has a `died` year. The
+feature values and death years are estimates from memory, not measurements, and the photos
+are not yet filled in. Entries show a 🏛️ placeholder.
+
+## Known people look-alike
+
+The same flow powers a **Known people look-alike** option: the face description is
+scored against `public/humans_characterization.json` (same shape as the animals, one
+entry per person with a `photo` under `public/people/`) instead of the animals. Add a
+person by appending an entry whose feature values come from the vocabulary in
+`public/characterization_map.json` (tests check this and that the photo exists), and
+make sure you have the right to use the photo.
+
+## Celebrity pairs seed
+
+`scripts/celebrity-pairs.json` lists celebrity pairs that are often compared to
+each other (just for fun), each with an openly licensed Wikimedia Commons portrait.
+
+```sh
+npm run fetch:celebrity-photos   # downloads photos to public/celebrity-photos/ and writes
+                                 # scripts/celebrity-photo-credits.json (author + license)
+```
+
+To publish them, run `npm run dev`, sign in (Google works), and press **Publish celebrity
+pairs** in the "Developer tools" box at the bottom of the page. That box only exists under
+`next dev`; it is not part of production builds. It uploads the photos to Storage under
+`matches/<uid>/` and saves each pair with the app's own `saveUserSuggestedMatch` as the
+signed-in user, so the Firestore/Storage rules apply as usual. Pairs that already exist are
+skipped, so it is safe to re-run. The photo credit page is stored on each person as
+`referenceUrl`. Keep the credits for CC BY / CC BY-SA photos. `public/celebrity-photos/` is
+excluded from Firebase Hosting (`firebase.json`).
+## Firebase rules
+
+### Firestore model
+
+Community suggestions are stored in normalized root collections:
+
+- `entities`, `photos`, `pairs`, `categories`, and `tags` describe public
+  matching data.
+- `users`, `votes`, `comments`, and `reports` hold community identity and
+  activity.
+- All records use `createdBy`, `createdAt`, `updatedBy`, and `updatedAt`.
+  Moderated content also carries review status and review audit fields.
+
+New suggestions are committed with a Firestore transaction. The pair and its
+related records are written together with the legacy
+`doubles_ratings` compatibility view, so existing screens continue to display
+new and old matches during migration. Votes use deterministic IDs by target,
+user, and vote type; an upvote updates the normalized counter and compatibility
+counter atomically.
+
+Admin screens require a Firebase Auth custom claim named `admin` with the value
+`true`. Configure the claim from a trusted admin environment, never in browser
+code. Deploy Firestore rules, indexes, and Storage rules with:
+
+```sh
+firebase deploy --only firestore,storage
+```
+
+## Validation
+
+Run the automated checks before deployment:
+
+```sh
+npm test
+npm run test:rules
+npm run build
+npm --prefix functions run lint
+```
+
+`npm run test:rules` runs the Firestore and Storage security-rules tests against
+the Firebase emulators, which need Java (JDK 21+) and the Firebase CLI.
 
 Environment files are ignored by Git. A GitHub Actions secret scan runs on
 pushes and pull requests to help catch credentials before merging.

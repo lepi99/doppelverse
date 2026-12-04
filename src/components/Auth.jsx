@@ -7,13 +7,21 @@ import {
   signOut
 } from 'firebase/auth';
 import { auth } from '../firebaseConfig';
-import { Box, TextField, Button, Typography, Alert, Link, Divider, Stack, Avatar } from '@mui/material';
+import { Box, TextField, Button, Typography, Alert, Link, Divider, Stack, Avatar, Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
 
-const Auth = ({ user }) => {
+const Auth = ({ user, authError = '' }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLogin, setIsLogin] = useState(true);
+  const [open, setOpen] = useState(false);
+
+  React.useEffect(() => {
+    if (authError) {
+      setError(authError);
+      setOpen(true);
+    }
+  }, [authError]);
 
   const handleAuth = async (e) => {
     e.preventDefault();
@@ -35,7 +43,6 @@ const Auth = ({ user }) => {
     setError('');
     const provider = new GoogleAuthProvider();
     try {
-      // The onAuthStateChanged listener in App.jsx will handle the update
       await signInWithPopup(auth, provider);
     } catch (err) {
       setError(err.message);
@@ -70,71 +77,75 @@ const Auth = ({ user }) => {
   }
 
   return (
-    <Stack spacing={1} sx={{ p: 1, border: '1px solid', borderColor: 'divider', borderRadius: 1, minWidth: 300 }}>
-      <Box
-        component="form"
-        onSubmit={handleAuth}
-        sx={{
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          alignItems: 'center',
-          gap: 1,
-        }}
-      >
-        <Typography variant="subtitle2" sx={{ mr: 1, display: { xs: 'none', sm: 'block' } }}>
-          {isLogin ? 'Login' : 'Sign Up'}
-        </Typography>
-        <TextField
-          type="email"
-          label="Email"
-          size="small"
-          variant="outlined"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <TextField
-          type="password"
-          label="Password"
-          size="small"
-          variant="outlined"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <Button type="submit" variant="contained" size="small">
-          {isLogin ? 'Login' : 'Sign Up'}
-        </Button>
-        <Link
-          component="button"
-          type="button"
-          variant="body2"
-          onClick={() => setIsLogin(!isLogin)}
-          sx={{ ml: 1 }}
-        >
-          {isLogin ? 'Need an account? Sign Up' : 'Have an account? Login'}
-        </Link>
-      </Box>
-      <Divider>OR</Divider>
-      <Button
-        onClick={handleGoogleSignIn}
-        variant="outlined"
-        startIcon={
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            alt="Google"
-            style={{ width: 18, height: 18 }}
-          />
-        }
-      >
-        Sign in with Google
+    <>
+      <Button variant="contained" onClick={() => { setError(''); setOpen(true); }} sx={{ borderRadius: 2, px: 3 }}>
+        Login
       </Button>
-      {error && (
-        <Alert severity="error" sx={{ mt: 1 }}>
-          {error}
-        </Alert>
-      )}
-    </Stack>
+      <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="xs">
+        <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pr: 1 }}>
+          <Box>
+            <Typography variant="h6" fontWeight="bold">{isLogin ? 'Welcome Back' : 'Create an Account'}</Typography>
+            <Typography variant="body2" color="text.secondary">
+              {isLogin ? 'Sign in to suggest and vote on doppels.' : 'Join the Doppelverse community.'}
+            </Typography>
+          </Box>
+          <IconButton aria-label="Close login" onClick={() => setOpen(false)}>×</IconButton>
+        </DialogTitle>
+        <DialogContent>
+          <Stack spacing={2} sx={{ pt: 1 }}>
+            <Box component="form" onSubmit={handleAuth}>
+              <Stack spacing={2}>
+                <TextField
+                  type="email"
+                  label="Email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  fullWidth
+                  autoFocus
+                />
+                <TextField
+                  type="password"
+                  label="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  fullWidth
+                />
+                <Button type="submit" variant="contained" size="large" fullWidth>
+                  {isLogin ? 'Login' : 'Sign Up'}
+                </Button>
+                <Link
+                  component="button"
+                  type="button"
+                  variant="body2"
+                  onClick={() => setIsLogin(!isLogin)}
+                  sx={{ alignSelf: 'center' }}
+                >
+                  {isLogin ? 'Need an account? Sign up' : 'Have an account? Login'}
+                </Link>
+              </Stack>
+            </Box>
+            <Divider>OR</Divider>
+            <Button
+              onClick={handleGoogleSignIn}
+              variant="outlined"
+              startIcon={
+                <img
+                  src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                  alt="Google"
+                  style={{ width: 18, height: 18 }}
+                />
+              }
+              fullWidth
+            >
+              Sign in with Google
+            </Button>
+            {error && <Alert severity="error">{error}</Alert>}
+          </Stack>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 

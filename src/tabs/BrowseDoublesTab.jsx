@@ -1,48 +1,76 @@
 
-import React, { useState, useEffect } from 'react';
-import { onSnapshot, query, limit, where, orderBy } from 'firebase/firestore';
-import { getCollectionRef, THEMES } from '../utils/firestoreUtils.js';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { THEMES } from '../utils/firestoreUtils.js';
+import { fetchMatchesPage } from '../utils/matchQueries.js';
 import MatchItem from '../components/MatchItem.jsx';
-import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Alert, CircularProgress, Grid, Stack } from '@mui/material';
+import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Alert, CircularProgress, Stack, Button, Paper } from '@mui/material';
 
 // --- Browse Community Doubles Tab Component ---
-const BrowseDoublesTab = ({ db }) => {
+const BrowseDoublesTab = ({ db, onOpenPair }) => {
     const [selectedTheme, setSelectedTheme] = useState('all');
     const [sortBy, setSortBy] = useState('votes'); // 'votes' or 'timestamp'
     const [matches, setMatches] = useState([]);
+    const [cursor, setCursor] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState(null);
+    const [loadMoreError, setLoadMoreError] = useState(null);
+    const [hasMore, setHasMore] = useState(false);
+    const requestToken = useRef(0);
 
+    // First page: refetched whenever the filter or sort changes.
     useEffect(() => {
-        if (!db) return;
+        if (!db) return undefined;
+        let cancelled = false;
 
         setLoading(true);
         setError(null);
+        setLoadMoreError(null);
+        setMatches([]);
+        setCursor(null);
+        setHasMore(false);
+        requestToken.current += 1;
 
-        const baseCollectionRef = getCollectionRef(db);
-        const queryConstraints = [orderBy(sortBy, 'desc'), limit(50)];
+        fetchMatchesPage(db, { themeId: selectedTheme, sortBy })
+            .then((page) => {
+                if (cancelled) return;
+                setMatches(page.matches);
+                setCursor(page.cursor);
+                setHasMore(page.hasMore);
+            })
+            .catch((err) => {
+                if (cancelled) return;
+                console.error("Browse/Explorer Query Error:", err);
+                setError("Error reading matches. You may need to create a composite index in Firestore. Check the console for a link.");
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
 
-        if (selectedTheme === 'all') {
-            queryConstraints.unshift(where('themeId', '==', selectedTheme));
-        }
-
-        // Note: This requires composite indexes in Firestore for each theme + sort combination.
-        // e.g., (themeId, votes, desc) and (themeId, timestamp, desc)
-        const matchesQuery = query(baseCollectionRef, ...queryConstraints);
-
-        const unsubscribe = onSnapshot(matchesQuery, (snapshot) => {
-            const fetchedMatches = [];
-            snapshot.forEach((doc) => fetchedMatches.push(doc.data()));
-            setMatches(fetchedMatches);
-            setLoading(false);
-        }, (err) => {
-            console.error("Browse/Explorer Listener Error:", err);
-            setError("Error reading matches. You may need to create a composite index in Firestore. Check the console for a link.");
-            setLoading(false);
-        });
-
-        return () => unsubscribe(); // Cleanup listener on unmount
+        return () => { cancelled = true; };
     }, [db, selectedTheme, sortBy]);
+
+    const loadMore = useCallback(async () => {
+        if (loadingMore || !hasMore) return;
+        setLoadingMore(true);
+        setLoadMoreError(null);
+        const token = requestToken.current;
+        try {
+            const page = await fetchMatchesPage(db, { themeId: selectedTheme, sortBy, cursor });
+            if (token !== requestToken.current) return; // filter changed while loading
+            setMatches(current => {
+                const seen = new Set(current.map(match => match.id));
+                return [...current, ...page.matches.filter(match => !seen.has(match.id))];
+            });
+            setCursor(page.cursor);
+            setHasMore(page.hasMore);
+        } catch (err) {
+            console.error("Browse/Explorer Load More Error:", err);
+            setLoadMoreError("Could not load more matches. Please try again.");
+        } finally {
+            setLoadingMore(false);
+        }
+    }, [cursor, db, hasMore, loadingMore, selectedTheme, sortBy]);
 
     return (
         <Box>
@@ -54,7 +82,8 @@ const BrowseDoublesTab = ({ db }) => {
             </Typography>
             <Divider sx={{ mb: 3 }} />
 
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 4 }}>
+            <Paper variant="outlined" sx={{ p: 2.5, mb: 4, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.82)' }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
                 <FormControl fullWidth>
                     <InputLabel id="explorer-theme-filter-label">Filter by Theme</InputLabel>
                     <Select
@@ -77,6 +106,7 @@ const BrowseDoublesTab = ({ db }) => {
                     </Select>
                 </FormControl>
             </Stack>
+            </Paper>
 
             {loading && <Box display="flex" justifyContent="center" py={6}><CircularProgress /></Box>}
             {error && <Alert severity="error" sx={{ my: 2 }}>{error}</Alert>}
@@ -84,14 +114,20 @@ const BrowseDoublesTab = ({ db }) => {
                 matches.length === 0 ? (
                     <Typography color="text.secondary" align="center" sx={{ fontStyle: 'italic', py: 4 }}>No matches found for this filter. Be the first to create one!</Typography>
                 ) : (
-                    <Grid container spacing={3}>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 3 }}>
                         {matches.map(match => (
-                            <Grid item xs={12} sm={6} md={4} key={match.id}>
-                                <MatchItem match={match} />
-                            </Grid>
+                            <Box key={match.id} sx={{ minWidth: 0, display: 'flex' }}><MatchItem match={match} onOpen={onOpenPair} /></Box>
                         ))}
-                    </Grid>
+                    </Box>
                 )
+            )}
+            {!loading && !error && hasMore && (
+                <Box textAlign="center" mt={4}>
+                    {loadMoreError && <Alert severity="error" sx={{ mb: 2 }}>{loadMoreError}</Alert>}
+                    <Button variant="outlined" onClick={loadMore} disabled={loadingMore}>
+                        {loadingMore ? 'Loading…' : 'Load more doppels'}
+                    </Button>
+                </Box>
             )}
         </Box>
     );

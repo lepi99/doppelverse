@@ -4,22 +4,32 @@
   "description": "A global community platform for matching and voting on celebrity and thematic look-alikes.",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/write-robots.mjs",
+    "sync:vocabulary": "node scripts/sync-face-vocabulary.mjs",
+    "build:animal-photos": "node scripts/build-animal-photos.mjs",
+    "fetch:celebrity-photos": "node scripts/fetch-celebrity-photos.mjs",
+    "normalize:characterization": "node scripts/normalize-characterization.mjs --write",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "vitest run",
+    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-doppelverse \"vitest run --config vitest.rules.config.mjs\""
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^7.3.2",
-    "firebase": "^11.6.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "firebase": "^11.10.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.19",
-    "next": "^14.2.3",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.3"
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "next": "^16.5.0",
+    "sharp": "^0.35.6",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.13.6"
   },
   "license": "Apache-2.0"
 }

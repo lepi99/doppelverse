@@ -1,140 +1,234 @@
+import React, { useState, useCallback, useEffect } from 'react';
+import { limit, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { buildKnownPeople, getCollectionRef, saveUserSuggestedMatch, THEMES } from '../utils/firestoreUtils.js';
+import { storage } from '../firebaseConfig.js';
+import { deleteUploadedMatchImage, uploadMatchImage } from '../utils/storageUtils.js';
+import PersonPicker from '../components/PersonPicker.jsx';
+import { Box, Typography, Divider, Card, CardContent, TextField, Button, FormControl, InputLabel, Select, MenuItem, Alert, CircularProgress } from '@mui/material';
 
-import React, { useState, useCallback } from 'react';
-import { saveUserSuggestedMatch, THEMES } from '../utils/firestoreUtils.js';
-import { fileToGenerativePart } from '../utils/apiUtils.js';
-import { Box, Typography, Divider, Grid, Card, CardContent, TextField, Button, FormControl, InputLabel, Select, MenuItem, Alert, CircularProgress } from '@mui/material';
+const emptyDetails = () => ({ knownFor: '', referenceUrl: '', tags: '' });
+const parseTags = (tags) => tags.split(',').map(tag => tag.trim()).filter(Boolean);
 
-// --- Suggest a Double Tab Component (User Submitter) ---
 const SuggestDoubleTab = ({ db, userId, authReady }) => {
+    const [firstName, setFirstName] = useState('');
+    const [secondName, setSecondName] = useState('');
     const [fileA, setFileA] = useState(null);
     const [fileB, setFileB] = useState(null);
-    const [famousName, setFamousName] = useState('');
+    const [imageA, setImageA] = useState('');
+    const [imageB, setImageB] = useState('');
+    const [firstDetails, setFirstDetails] = useState(emptyDetails);
+    const [secondDetails, setSecondDetails] = useState(emptyDetails);
     const [description, setDescription] = useState('');
     const [tags, setTags] = useState('');
     const [themeId, setThemeId] = useState('celebrity');
+    const [people, setPeople] = useState([]);
+    const [lookupLoading, setLookupLoading] = useState(true);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(false);
 
-    const canSubmit = fileA && fileB && famousName.trim() && description.trim() && authReady && !loading;
+    useEffect(() => {
+        if (!db) return undefined;
+
+        const peopleQuery = query(getCollectionRef(db), orderBy('timestamp', 'desc'), limit(300));
+        return onSnapshot(peopleQuery, (snapshot) => {
+            setPeople(buildKnownPeople(snapshot.docs.map(docSnapshot => docSnapshot.data())));
+            setLookupLoading(false);
+        }, (lookupError) => {
+            console.error('Failed to load existing people:', lookupError);
+            setError('Existing names could not be loaded. You can still enter a new person.');
+            setLookupLoading(false);
+        });
+    }, [db]);
+
+    const canSubmit = Boolean(
+        firstName.trim() &&
+        secondName.trim() &&
+        (fileA || imageA) &&
+        (fileB || imageB) &&
+        description.trim() &&
+        authReady &&
+        userId &&
+        !loading
+    );
 
     const handleSubmitDouble = useCallback(async () => {
         if (!canSubmit) return;
- 
+
         setLoading(true);
         setError(null);
         setSuccess(false);
- 
+        const uploadedImages = [];
+
         try {
-            // Convert both files to Base64
-            const famousImagePart = await fileToGenerativePart(fileA);
-            const candidateImagePart = await fileToGenerativePart(fileB);
- 
+            let firstImageUrl = imageA;
+            let secondImageUrl = imageB;
+            const thumbnails = {};
+
+            if (fileA) {
+                const uploaded = await uploadMatchImage(storage, userId, fileA, 'person-one');
+                uploadedImages.push(uploaded);
+                firstImageUrl = uploaded.url;
+                thumbnails.famous = uploaded.thumbUrl;
+            }
+            if (fileB) {
+                const uploaded = await uploadMatchImage(storage, userId, fileB, 'person-two');
+                uploadedImages.push(uploaded);
+                secondImageUrl = uploaded.url;
+                thumbnails.candidate = uploaded.thumbUrl;
+            }
+
+            const firstPerson = {
+                name: firstName.trim(),
+                knownFor: firstDetails.knownFor.trim(),
+                referenceUrl: firstDetails.referenceUrl.trim(),
+                tags: parseTags(firstDetails.tags),
+            };
+            const secondPerson = {
+                name: secondName.trim(),
+                knownFor: secondDetails.knownFor.trim(),
+                referenceUrl: secondDetails.referenceUrl.trim(),
+                tags: parseTags(secondDetails.tags),
+            };
             const matchId = await saveUserSuggestedMatch(
                 db,
                 userId,
                 authReady,
-                famousName,
-                candidateImagePart.inlineData.data,
-                famousImagePart.inlineData.data,
+                firstPerson,
+                secondPerson,
+                secondImageUrl,
+                firstImageUrl,
                 themeId,
                 tags,
-                description
+                description,
+                thumbnails
             );
- 
-            if (!matchId) throw new Error("Failed to save match data. Check Firestore write permissions.");
- 
+
+            if (!matchId) throw new Error('Failed to save match data. Check Firestore write permissions.');
+
             setSuccess(true);
-            // Reset form fields
             setFileA(null);
             setFileB(null);
-            setFamousName('');
+            setImageA('');
+            setImageB('');
+            setFirstName('');
+            setSecondName('');
+            setFirstDetails(emptyDetails());
+            setSecondDetails(emptyDetails());
             setDescription('');
             setTags('');
             setThemeId('celebrity');
- 
-        } catch (err) {
-            console.error("User Submitter Operation failed:", err);
-            setError(`Submission Error. Details: ${err.message}`);
+        } catch (submissionError) {
+            await Promise.allSettled(uploadedImages.map(image => deleteUploadedMatchImage(storage, image)));
+            console.error('User Submitter Operation failed:', submissionError);
+            setError(`Submission Error. Details: ${submissionError.message}`);
         } finally {
             setLoading(false);
         }
-    }, [fileA, fileB, famousName, description, tags, themeId, db, userId, authReady, canSubmit]);
+    }, [authReady, canSubmit, db, description, fileA, fileB, firstDetails, firstName, imageA, imageB, secondDetails, secondName, tags, themeId, userId]);
 
     return (
-        <Box>
+        <Box component="form" onSubmit={(event) => { event.preventDefault(); handleSubmitDouble(); }}>
             <Typography variant="h4" fontWeight="bold" color="text.primary" mb={2}>
                 Suggest a Doppel
             </Typography>
             <Typography variant="body1" color="text.secondary" mb={3}>
-                Know a great look-alike? Suggest a new match for the community to vote on!
+                Find or add both people, then tell the community why they look alike.
             </Typography>
             <Divider sx={{ mb: 3 }} />
+            {!userId && <Alert severity="info" sx={{ mb: 3 }}>Sign in to submit a doppel.</Alert>}
+            {lookupLoading && <Alert severity="info" sx={{ mb: 3 }}>Loading existing people…</Alert>}
 
-            <Grid container spacing={4}>
-                <Grid item xs={12} md={6}>
-                    <Card sx={{ bgcolor: 'secondary.lightest', border: '2px dashed', borderColor: 'secondary.light', borderRadius: 3, p: 2 }}>
-                        <CardContent>
-                            <Typography variant="h6" fontWeight="bold" mb={2}>1. Famous Person</Typography>
-                            <Button variant="contained" component="label" fullWidth>
-                                Upload Photo
-                                <input type="file" hidden accept="image/*" onChange={(e) => setFileA(e.target.files[0])} />
-                            </Button>
-                            {fileA && <Typography variant="caption" display="block" mt={1} noWrap>{fileA.name}</Typography>}
-                            {fileA && <Box component="img" src={URL.createObjectURL(fileA)} alt="Famous person preview" sx={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 2, mt: 2, boxShadow: 1 }} />}
-                            <TextField label="Name of Famous Person" value={famousName} onChange={(e) => setFamousName(e.target.value)} fullWidth margin="normal" required />
-                        </CardContent>
-                    </Card>
-                </Grid>
-                <Grid item xs={12} md={6}>
-                    <Card sx={{ bgcolor: 'primary.lightest', border: '2px dashed', borderColor: 'primary.light', borderRadius: 3, p: 2 }}>
-                        <CardContent>
-                            <Typography variant="h6" fontWeight="bold" mb={2}>2. The Doppel Match</Typography>
-                            <Button variant="contained" component="label" fullWidth>
-                                Upload Photo
-                                <input type="file" hidden accept="image/*" onChange={(e) => setFileB(e.target.files[0])} />
-                            </Button>
-                            {fileB && <Typography variant="caption" display="block" mt={1} noWrap>{fileB.name}</Typography>}
-                            {fileB && <Box component="img" src={URL.createObjectURL(fileB)} alt="Candidate double preview" sx={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 2, mt: 2, boxShadow: 1 }} />}
-                        </CardContent>
-                    </Card>
-                </Grid>
-            </Grid>
+            <Box
+                sx={{
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+                    gap: 3,
+                    alignItems: 'stretch',
+                }}
+            >
+                <PersonPicker
+                    position={1}
+                    name={firstName}
+                    file={fileA}
+                    selectedImageUrl={imageA}
+                    details={firstDetails}
+                    people={people}
+                    onNameChange={setFirstName}
+                    onFileChange={setFileA}
+                    onImageChange={setImageA}
+                    onDetailsChange={setFirstDetails}
+                />
+                <PersonPicker
+                    position={2}
+                    name={secondName}
+                    file={fileB}
+                    selectedImageUrl={imageB}
+                    details={secondDetails}
+                    people={people}
+                    onNameChange={setSecondName}
+                    onFileChange={setFileB}
+                    onImageChange={setImageB}
+                    onDetailsChange={setSecondDetails}
+                />
+            </Box>
 
-            <Box mt={4}>
-                <Grid container spacing={3}>
-                    <Grid item xs={12} sm={6}>
+            <Card variant="outlined" sx={{ mt: 3, borderRadius: 3, boxShadow: 0 }}>
+                <CardContent sx={{ p: { xs: 2, sm: 3 }, '&:last-child': { pb: { xs: 2, sm: 3 } } }}>
+                    <Typography variant="h6" fontWeight="bold" mb={0.5}>Match Details</Typography>
+                    <Typography variant="body2" color="text.secondary" mb={2.5}>
+                        These details apply to the pair.
+                    </Typography>
+                    <Box
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
+                            gap: 2.5,
+                        }}
+                    >
                         <FormControl fullWidth>
-                            <InputLabel id="suggest-theme-label">3. Primary Category</InputLabel>
-                            <Select labelId="suggest-theme-label" value={themeId} label="3. Primary Category" onChange={(e) => setThemeId(e.target.value)}>
+                            <InputLabel id="suggest-theme-label">Primary Category</InputLabel>
+                            <Select labelId="suggest-theme-label" value={themeId} label="Primary Category" onChange={(event) => setThemeId(event.target.value)}>
                                 {Object.entries(THEMES).map(([id, theme]) => (
                                     <MenuItem key={id} value={id}>{theme.name}</MenuItem>
                                 ))}
                             </Select>
                         </FormControl>
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                        <TextField label="4. Related Tags (comma-separated)" value={tags} onChange={(e) => setTags(e.target.value)} fullWidth placeholder="e.g., Football, Portugal, Funny" />
-                    </Grid>
-                    <Grid item xs={12}>
-                        <TextField label="5. Your Description/Reason" value={description} onChange={(e) => setDescription(e.target.value)} fullWidth multiline rows={3} placeholder="Explain why they are a great match!" required />
-                    </Grid>
-                </Grid>
-            </Box>
+                        <TextField
+                            label="Related Tags"
+                            value={tags}
+                            onChange={(event) => setTags(event.target.value)}
+                            fullWidth
+                            placeholder="Football, Portugal, Funny"
+                            helperText="Separate tags with commas."
+                        />
+                        <TextField
+                            label="Why are they a great match?"
+                            value={description}
+                            onChange={(event) => setDescription(event.target.value)}
+                            fullWidth
+                            multiline
+                            minRows={4}
+                            placeholder="Describe the features or details that make this a convincing doppel..."
+                            required
+                            sx={{ gridColumn: { sm: '1 / -1' } }}
+                        />
+                    </Box>
+                </CardContent>
+            </Card>
 
-            <Button onClick={handleSubmitDouble} variant="contained" size="large" fullWidth sx={{ mt: 4, py: 1.5, fontWeight: 'bold' }} disabled={!canSubmit}>
-                {loading ? 'Submitting...' : 'Submit Double for Voting'}
+            <Button type="submit" variant="contained" size="large" fullWidth sx={{ mt: 3, py: 1.5, fontWeight: 'bold' }} disabled={!canSubmit}>
+                {loading ? 'Submitting…' : 'Submit Doppel for Voting'}
             </Button>
 
-            {/* --- Feedback Section --- */}
             {loading && (
                 <Box textAlign="center" py={4}>
                     <CircularProgress />
-                    <Typography color="primary" fontWeight="bold" mt={2}>Submitting your double to the community...</Typography>
+                    <Typography color="primary" fontWeight="bold" mt={2}>Submitting your match to the community…</Typography>
                 </Box>
             )}
             {error && <Alert severity="error" sx={{ mt: 3 }}>{error}</Alert>}
-            {success && <Alert severity="success" sx={{ mt: 3 }}>Success! Your double has been submitted and is ready for voting!</Alert>}
+            {success && <Alert severity="success" sx={{ mt: 3 }}>Your doppel has been submitted and is ready for voting.</Alert>}
         </Box>
     );
 };

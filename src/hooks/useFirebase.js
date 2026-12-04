@@ -1,6 +1,6 @@
 // src/hooks/useFirebase.js
 import { useState, useEffect } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
+import { onAuthStateChanged, getIdTokenResult, getRedirectResult } from 'firebase/auth';
 import { auth, db } from '../firebaseConfig';
 
 /**
@@ -10,14 +10,38 @@ import { auth, db } from '../firebaseConfig';
 export const useFirebase = () => {
     const [user, setUser] = useState(() => auth.currentUser);
     const [authReady, setAuthReady] = useState(false);
+    const [authError, setAuthError] = useState('');
+    const [isAdmin, setIsAdmin] = useState(false);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            setUser(user);
-            setAuthReady(true);
+        let mounted = true;
+        const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
+            setUser(nextUser);
+            setIsAdmin(false);
+            if (nextUser) {
+                try {
+                    const token = await getIdTokenResult(nextUser);
+                    setIsAdmin(token.claims.admin === true);
+                } catch (error) {
+                    console.error('Failed to read authentication claims:', error);
+                }
+            }
+            if (mounted) setAuthReady(true);
         });
-        return () => unsubscribe();
+        getRedirectResult(auth)
+            .then((result) => {
+                if (mounted && result?.user) setUser(result.user);
+            })
+            .catch((error) => {
+                if (!mounted) return;
+                console.error('Google redirect login failed:', error);
+                setAuthError(error.message || 'Google sign-in could not be completed.');
+            });
+        return () => {
+            mounted = false;
+            unsubscribe();
+        };
     }, []);
 
-    return { db, user, authReady };
+    return { db, user, userId: user?.uid ?? null, authReady, authError, isAdmin };
 };

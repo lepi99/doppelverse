@@ -1,7 +1,7 @@
 [
     {    "name": "Keanu Reeves",
     "type": "Human",
-    "photo": "/images/humans/keanu_reeves.jpg",
+    "photo": "/people/keanu_reeves.jpg",
     "photo_credit": "",
     "features": {
   "Face/Head Shape": {

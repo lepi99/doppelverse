@@ -1,0 +1,13 @@
+{
+  "_comment": "Maps an animal name from public/characterization.json to its source photo in assets/animals-original/. Only animals with a clearly matching photo are listed. confidence: high = unmistakable, medium = right species but worth a glance. credit is shown next to the photo; blank means the source is unknown.",
+  "Chicken":          { "source": "AI Birds.jpg", "confidence": "high", "credit": "AI-generated image" },
+  "Goat":             { "source": "patti-black-4ZFpxPP-Bo0-unsplash.jpg", "confidence": "high", "credit": "Patti Black / Unsplash" },
+  "Horse":            { "source": "Equine Photographer - Head-On Black Background.jpg", "confidence": "high", "credit": "" },
+  "Tiger":            { "source": "pexels-bharath-kumar-venkatesh-1417371218-29937799.jpg", "confidence": "high", "credit": "Bharath Kumar Venkatesh / Pexels" },
+  "Pig":              { "source": "pexels-daniel-droscher-513971217-18408992.jpg", "confidence": "high", "credit": "Daniel Droscher / Pexels" },
+  "Collie":           { "source": "pexels-jedrzej-koralewski-14125120-17065676.jpg", "confidence": "high", "credit": "Jedrzej Koralewski / Pexels" },
+  "French Bulldog":   { "source": "pexels-pixabay-160846.jpg", "confidence": "high", "credit": "Pixabay / Pexels" },
+  "Cow":              { "source": "pexels-szafran-34238230.jpg", "confidence": "medium", "credit": "Szafran / Pexels" },
+  "Sheep":            { "source": "elsi-C9zNIwmOqm8-unsplash.jpg", "confidence": "medium", "credit": "Elsi / Unsplash" },
+  "German Shepherd":  { "source": "pexels-jhelmuth-12205099.jpg", "confidence": "medium", "credit": "J Helmuth / Pexels" }
+}

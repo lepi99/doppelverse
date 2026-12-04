@@ -1,5 +1,5 @@
 ##dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
 
@@ -11,12 +11,19 @@
 ##production artifacts
 /coverage
 /build
+/public/robots.txt
 
 ##logs
 npm-debug.log
 yarn-error.log
 .npm/
 .yarn/
+
+## Firebase CLI local caches
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
 
 ## Environment variables (keep local credentials out of Git)
 .env*

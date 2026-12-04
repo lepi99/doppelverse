@@ -1,0 +1,221 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isOwner(data) {
+      return signedIn() && data.createdBy == request.auth.uid;
+    }
+
+    function hasValidCreateAudit() {
+      return request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function hasValidUpdateAudit() {
+      return request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    function validVoteCounters(oldCounts, newCounts) {
+      let oldUp = oldCounts.get("up", 0);
+      let oldDown = oldCounts.get("down", 0);
+      let oldLike = oldCounts.get("like", 0);
+      let newUp = newCounts.get("up", 0);
+      let newDown = newCounts.get("down", 0);
+      let newLike = newCounts.get("like", 0);
+      return newUp >= 0
+        && newDown >= 0
+        && newLike >= 0
+        && (newUp - oldUp) + (newDown - oldDown) + (newLike - oldLike) >= -1
+        && (newUp - oldUp) + (newDown - oldDown) + (newLike - oldLike) <= 1
+        && newCounts.keys().hasOnly(["up", "down", "like"]);
+    }
+
+    function isReactionWriteFor(pairId) {
+      let likePath = /databases/$(database)/documents/votes/$("pair_" + pairId + "_" + request.auth.uid + "_like");
+      let upPath = /databases/$(database)/documents/votes/$("pair_" + pairId + "_" + request.auth.uid + "_up");
+      return (existsAfter(likePath)
+          && getAfter(likePath).data.userId == request.auth.uid)
+        || (existsAfter(upPath)
+          && getAfter(upPath).data.userId == request.auth.uid);
+    }
+
+    match /artifacts/{appId}/public/data/doubles_ratings/{matchId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.creatorId == request.auth.uid
+        && request.resource.data.votes == 0
+        && request.resource.data.votedBy == []
+        && request.resource.data.id == matchId;
+
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["votes", "votedBy", "voteCounts"])
+        && (request.resource.data.votes == resource.data.votes
+          || request.resource.data.votes == resource.data.votes + 1)
+        && validVoteCounters(resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}), request.resource.data.voteCounts)
+        && request.resource.data.voteCounts is map;
+
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.creatorId == request.auth.uid);
+    }
+
+    match /entities/{entityId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.id == entityId
+        && request.resource.data.normalizedName is string
+        && hasValidCreateAudit();
+      allow update: if isAdmin()
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "displayName", "normalizedName", "knownFor", "referenceUrl",
+            "tagIds", "photoIds", "primaryPhotoId", "updatedBy", "updatedAt"
+          ])
+          && hasValidUpdateAudit());
+      allow delete: if isAdmin();
+    }
+
+    match /photos/{photoId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.id == photoId
+        && request.resource.data.url is string
+        && hasValidCreateAudit();
+      allow update: if isAdmin()
+        || (signedIn()
+          && isOwner(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "featureProfile", "featureEmbedding", "featureModel",
+            "featureSchemaVersion", "featuresComputedAt",
+            "updatedBy", "updatedAt"
+          ])
+          && hasValidUpdateAudit());
+      allow delete: if isAdmin();
+    }
+
+    match /pairs/{pairId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.id == pairId
+        && request.resource.data.entityAId in request.resource.data.entityIds
+        && request.resource.data.entityBId in request.resource.data.entityIds
+        && request.resource.data.voteCounts == {"up": 0, "down": 0, "like": 0}
+        && hasValidCreateAudit();
+      allow update: if isAdmin()
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "voteCounts", "updatedBy", "updatedAt"
+          ])
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.updatedAt is timestamp
+          && validVoteCounters(
+            resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
+            request.resource.data.voteCounts
+          )
+          && isReactionWriteFor(pairId))
+        || (isOwner(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "featureScores", "featureModel", "featureSchemaVersion",
+            "featuresComparedAt", "updatedBy", "updatedAt"
+          ])
+          && hasValidUpdateAudit());
+      allow delete: if isAdmin();
+    }
+
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.id == commentId
+        && request.resource.data.body is string
+        && hasValidCreateAudit();
+      allow update: if (isOwner(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "body", "updatedBy", "updatedAt"
+        ])
+        && hasValidUpdateAudit()) || isAdmin();
+      allow delete: if isOwner(resource.data) || isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && userId == request.auth.uid
+        && request.resource.data.id == userId
+        && hasValidCreateAudit();
+      allow update: if signedIn()
+        && userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "displayName", "photoUrl", "updatedBy", "updatedAt"
+        ])
+        && hasValidUpdateAudit();
+      allow delete: if isAdmin();
+    }
+
+    match /votes/{voteId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.id == voteId
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.type in ["up", "down", "like"]
+        && request.resource.data.targetType in ["pair", "legacyMatch"]
+        && voteId == request.resource.data.targetType + "_" + request.resource.data.targetId
+          + "_" + request.resource.data.userId + "_" + request.resource.data.type
+        && hasValidCreateAudit();
+      allow update: if isAdmin();
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid)
+        || (signedIn() && voteId.matches("^.*_" + request.auth.uid + "_(up|down|like)$"));
+    }
+
+    match /reports/{reportId} {
+      allow read: if isAdmin() || isOwner(resource.data);
+      allow create: if signedIn()
+        && request.resource.data.id == reportId
+        && request.resource.data.status == "open"
+        && request.resource.data.reason is string
+        && hasValidCreateAudit();
+      allow update, delete: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.id == categoryId
+        && request.resource.data.name is string
+        && hasValidCreateAudit();
+      allow update, delete: if isAdmin();
+    }
+
+    match /tags/{tagId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.id == tagId
+        && request.resource.data.name is string
+        && hasValidCreateAudit();
+      allow update, delete: if isAdmin();
+    }
+
+    // Per-user quota counters are written only by Cloud Functions (Admin SDK).
+    match /rateLimits/{docId} {
+      allow read, write: if false;
+    }
+
+    match /characters/{characterId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

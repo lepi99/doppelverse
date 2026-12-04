@@ -1,8 +1,10 @@
 // src/firebaseConfig.js
 import { initializeApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
+import { getFunctions } from "firebase/functions";
 
 // Firebase web configuration is public client configuration, not authorization.
 // Keep values in local/deployment environment settings instead of source code.
@@ -26,9 +28,23 @@ if (missingConfig.length) {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
+// App Check proves requests come from this web app. Enable it by setting the reCAPTCHA v3
+// site key; then turn on enforcement in Firebase Console and ENFORCE_APP_CHECK for functions.
+const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+if (typeof window !== "undefined" && recaptchaSiteKey) {
+  if (process.env.NEXT_PUBLIC_APPCHECK_DEBUG_TOKEN) {
+    self.FIREBASE_APPCHECK_DEBUG_TOKEN = process.env.NEXT_PUBLIC_APPCHECK_DEBUG_TOKEN;
+  }
+  initializeAppCheck(app, {
+    provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+    isTokenAutoRefreshEnabled: true,
+  });
+}
+
 // Get references to the services
 const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
+const functions = getFunctions(app);
 
-export { auth, db, storage };
+export { auth, db, storage, functions };

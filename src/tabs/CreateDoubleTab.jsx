@@ -1,13 +1,62 @@
 import React, { useState, useCallback } from 'react';
 import { saveNewMatch, handleVote, THEMES } from '../utils/firestoreUtils.js';
-import { fileToGenerativePart, fetchWithRetry } from '../utils/apiUtils.js';
-import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Button, Alert, CircularProgress, Card, CardContent, Grid } from '@mui/material';
+import { fileToGenerativePart } from '../utils/apiUtils.js';
+import { httpsCallable } from 'firebase/functions';
+import { functions, storage } from '../firebaseConfig.js';
+import { deleteUploadedMatchImage, uploadMatchImage } from '../utils/storageUtils.js';
+import { AI_IMAGE_MAX_DIMENSION, resizeImage } from '../utils/imageUtils.js';
+import { useObjectUrl } from '../hooks/useObjectUrl.js';
+import AnimalMatchResults from '../components/AnimalMatchResults.jsx';
+import { ANIMAL_THEME_ID, CARTOON_THEME_ID, HISTORIC_THEME_ID, PAINTING_THEME_ID, PEOPLE_THEME_ID, STATUE_THEME_ID, findAnimalMatches, findCartoonMatches, findHistoricFigureMatches, findPaintingMatches, findPeopleMatches, findStatueMatches } from '../services/animalMatchService.js';
+import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Button, Alert, CircularProgress, Card, CardContent } from '@mui/material';
 
-// --- Configuration Constants ---
-const API_KEY = ""; // Placeholder for Gemini API Key
-const SIMILARITY_MODEL = 'gemini-1.5-flash';
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${SIMILARITY_MODEL}:generateContent?key=${API_KEY}`;
+// Cloud Function errors whose message is written for the user (the rest get a generic prefix).
+const USER_FACING_ERROR_CODES = new Set([
+    'functions/failed-precondition',
+    'functions/resource-exhausted',
+    'functions/invalid-argument',
+    'functions/unauthenticated',
+]);
 
+// Local-scoring modes: describe the face once, rank it against a static profile list, save nothing.
+const LOCAL_MODES = {
+    [ANIMAL_THEME_ID]: {
+        find: findAnimalMatches,
+        heading: 'Your animal look-alike',
+        loadingTitle: 'Finding your animal look-alike...',
+        loadingText: 'Describing your facial features and comparing them with the animals.',
+    },
+    [PEOPLE_THEME_ID]: {
+        find: findPeopleMatches,
+        heading: 'Your known-people look-alike',
+        loadingTitle: 'Finding your look-alike...',
+        loadingText: 'Describing your facial features and comparing them with the known people.',
+    },
+    [CARTOON_THEME_ID]: {
+        find: findCartoonMatches,
+        heading: 'Your cartoon look-alike',
+        loadingTitle: 'Finding your cartoon look-alike...',
+        loadingText: 'Describing your facial features and comparing them with the cartoons.',
+    },
+    [STATUE_THEME_ID]: {
+        find: findStatueMatches,
+        heading: 'Your statue look-alike',
+        loadingTitle: 'Finding your statue look-alike...',
+        loadingText: 'Describing your facial features and comparing them with the famous statues.',
+    },
+    [PAINTING_THEME_ID]: {
+        find: findPaintingMatches,
+        heading: 'Your painting look-alike',
+        loadingTitle: 'Finding your painting look-alike...',
+        loadingText: 'Describing your facial features and comparing them with the famous paintings.',
+    },
+    [HISTORIC_THEME_ID]: {
+        find: findHistoricFigureMatches,
+        heading: 'Your historic figure look-alike',
+        loadingTitle: 'Finding your historic figure look-alike...',
+        loadingText: 'Describing your facial features and comparing them with historic figures.',
+    },
+};
 
 // --- Create Your Double Tab Component (AI Matcher) ---
 const CreateDoubleTab = ({ db, userId, authReady }) => {
@@ -16,70 +65,77 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [result, setResult] = useState(null);
+    const [animalResult, setAnimalResult] = useState(null);
     const [themeId, setThemeId] = useState('celebrity');
+    const previewUrl = useObjectUrl(file);
+    const localMode = LOCAL_MODES[themeId];
 
     const handleFindDouble = useCallback(async () => {
-        if (!file || !authReady) {
-            setError(authReady ? "Please select an image." : "Database not ready.");
+        if (!file || !userId) {
+            setError(userId ? "Please select an image." : "Please sign in before finding a doppel.");
             return;
         }
         setLoading(true);
         setError(null);
         setResult(null);
+        setAnimalResult(null);
 
         try {
-            if (!API_KEY) {
-                throw new Error("API_KEY is not set. Please add your Gemini API key.");
+            // Local modes: describe the face, score it locally, and show the result without saving anything.
+            if (localMode) {
+                const { matches } = await localMode.find(functions, file);
+                setAnimalResult({ matches, heading: localMode.heading });
+                return;
             }
 
-            const imagePart = await fileToGenerativePart(file);
+            const aiImage = await resizeImage(file, { maxDimension: AI_IMAGE_MAX_DIMENSION });
+            const imagePart = await fileToGenerativePart(aiImage);
             const theme = THEMES[themeId];
-
-            const payload = {
-                contents: [{
-                    parts: [
-                        { text: theme.prompt },
-                        imagePart
-                    ]
-                }],
-                generationConfig: {
-                    responseMimeType: "application/json",
-                }
-            };
-
-            const apiResponse = await fetchWithRetry(API_URL, payload);
-            const responseText = apiResponse.candidates[0]?.content?.parts[0]?.text;
-            if (!responseText) throw new Error("Invalid response structure from API.");
-
-            const aiResult = JSON.parse(responseText);
-
-            const matchId = await saveNewMatch(db, userId, authReady, {
+            const findDoppel = httpsCallable(functions, 'findDoppel');
+            const apiResponse = await findDoppel({
                 themeId,
-                celebrityMatch: aiResult.celebrityMatch,
-                analysis: aiResult.analysis,
-                image: imagePart.inlineData.data,
+                imageBase64: imagePart.inlineData.data,
+                mimeType: imagePart.inlineData.mimeType,
             });
+            const aiResult = apiResponse.data;
+            const uploadedImage = await uploadMatchImage(storage, userId, file, 'ai-input');
+            try {
+                const matchId = await saveNewMatch(db, userId, authReady, {
+                    themeId,
+                    celebrityMatch: aiResult.celebrityMatch,
+                    analysis: aiResult.analysis,
+                    imageUrl: uploadedImage.url,
+                    thumbUrl: uploadedImage.thumbUrl,
+                    storagePath: uploadedImage.storagePath,
+                    featureProfile: aiResult.featureProfile,
+                    featureEmbedding: aiResult.featureEmbedding,
+                    featureModel: aiResult.featureModel,
+                });
 
-            setResult({
-                imageURL: URL.createObjectURL(file),
-                themeName: theme.name,
-                celebrityMatch: aiResult.celebrityMatch,
-                analysis: aiResult.analysis,
-                matchId: matchId,
-            });
-            setVotes(1);
+                setResult({
+                    imageURL: previewUrl || uploadedImage.url,
+                    themeName: theme.name,
+                    celebrityMatch: aiResult.celebrityMatch,
+                    analysis: aiResult.analysis,
+                    matchId: matchId,
+                });
+                setVotes(0);
+            } catch (saveError) {
+                await deleteUploadedMatchImage(storage, uploadedImage);
+                throw saveError;
+            }
 
         } catch (err) {
             console.error("AI Matcher Operation failed:", err);
-            setError(`Error finding double. Details: ${err.message}`);
+            setError(USER_FACING_ERROR_CODES.has(err.code) ? err.message : `Error finding doppel. Details: ${err.message}`);
         } finally {
             setLoading(false);
         }
-    }, [file, authReady, themeId, db, userId]);
+    }, [file, authReady, themeId, localMode, db, userId, previewUrl]);
 
     const handleVoteUp = useCallback(async () => {
         if (!result || votes > 1) return;
-        const voteResult = await handleVote(db, userId, result.matchId, votes);
+        const voteResult = await handleVote(db, userId, result.matchId);
         if (voteResult.success) {
             setVotes(voteResult.newVotes);
         }
@@ -91,14 +147,25 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                 Create Your Doppel
             </Typography>
             <Typography variant="body1" color="text.secondary" mb={3}>
-                Upload your photo and see which celebrity or theme you match with!
+                Upload your photo and see which celebrity, theme or animal you look like!
             </Typography>
             <Divider sx={{ mb: 3 }} />
+            {!userId && <Alert severity="info" sx={{ mb: 3 }}>Sign in to use the AI matcher and save your result.</Alert>}
 
-            <Grid container spacing={4}>
-                <Grid item xs={12} md={4}>
-                    <Card sx={{ bgcolor: 'primary.lightest', border: '2px dashed', borderColor: 'primary.light', borderRadius: 3, p: 2, height: '100%' }}>
-                    <CardContent>
+            <Box
+                sx={{
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', md: 'minmax(280px, 0.8fr) minmax(0, 1.5fr)' },
+                    gap: 3,
+                    alignItems: 'stretch',
+                }}
+            >
+                <Card variant="outlined" sx={{ borderRadius: 3, boxShadow: 0, overflow: 'visible' }}>
+                    <CardContent sx={{ p: { xs: 2, sm: 3 }, '&:last-child': { pb: { xs: 2, sm: 3 } } }}>
+                        <Typography variant="h6" fontWeight="bold">1. Choose Your Match Type</Typography>
+                        <Typography variant="body2" color="text.secondary" mb={2.5}>
+                            Select the category used to search for your closest look-alike.
+                        </Typography>
                         <FormControl fullWidth sx={{ mb: 3 }}>
                             <InputLabel id="themeSelector-label">Choose a Theme</InputLabel>
                             <Select
@@ -106,81 +173,138 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                                 id="themeSelector"
                                 value={themeId}
                                 label="Choose a Theme"
-                                onChange={e => { setThemeId(e.target.value); setResult(null); setError(null); }}
+                                onChange={e => { setThemeId(e.target.value); setResult(null); setAnimalResult(null); setError(null); }}
                             >
-                                {Object.entries(THEMES).filter(([, theme]) => theme.prompt).map(([id, theme]) => (
+                                <MenuItem value={ANIMAL_THEME_ID}>🐾 Animal look-alike (dogs, cats, dinosaurs…)</MenuItem>
+                                <MenuItem value={PEOPLE_THEME_ID}>🧑 Known people look-alike</MenuItem>
+                                <MenuItem value={CARTOON_THEME_ID}>🎨 Cartoon look-alike (public-domain characters)</MenuItem>
+                                <MenuItem value={STATUE_THEME_ID}>🗿 Statue look-alike (famous sculptures)</MenuItem>
+                                <MenuItem value={PAINTING_THEME_ID}>🖼️ Painting look-alike (famous paintings)</MenuItem>
+                                <MenuItem value={HISTORIC_THEME_ID}>🏛️ Historic figure look-alike (died 70+ years ago)</MenuItem>
+                                {Object.entries(THEMES).filter(([, theme]) => theme.aiEnabled).map(([id, theme]) => (
                                     <MenuItem key={id} value={id}>{theme.name}</MenuItem>
                                 ))}
                             </Select>
                         </FormControl>
-                        <Box mb={2}>
-                            <Button variant="contained" component="label" fullWidth>
-                                Upload Your Photo
-                                <input type="file" hidden accept="image/*" onChange={e => { setFile(e.target.files[0]); setError(null); setResult(null); }} />
-                            </Button>
-                            {file && <Typography variant="caption" display="block" mt={1} noWrap>{file.name}</Typography>}
-                            {file && <Box component="img" src={URL.createObjectURL(file)} alt="Your uploaded photo" sx={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 2, mt: 2, boxShadow: 1 }} />}
+                        <Typography variant="h6" fontWeight="bold">2. Add Your Photo</Typography>
+                        <Typography variant="body2" color="text.secondary" mb={2}>
+                            A clear, front-facing photo gives the best result.
+                        </Typography>
+                        <Button variant="outlined" component="label" fullWidth sx={{ py: 1.25 }}>
+                            {file ? 'Replace Photo' : 'Upload Your Photo'}
+                            <input type="file" hidden accept="image/jpeg,image/png,image/webp" onChange={e => { setFile(e.target.files?.[0] || null); setError(null); setResult(null); setAnimalResult(null); }} />
+                        </Button>
+                        <Typography variant="caption" color={file ? 'text.primary' : 'text.secondary'} display="block" mt={1} noWrap>
+                            {file?.name || 'JPEG, PNG or WebP'}
+                        </Typography>
+                        <Box
+                            sx={{
+                                height: 240,
+                                mt: 2,
+                                mb: 3,
+                                overflow: 'hidden',
+                                borderRadius: 2,
+                                bgcolor: 'grey.50',
+                                border: '1px solid',
+                                borderColor: 'divider',
+                                display: 'grid',
+                                placeItems: 'center',
+                            }}
+                        >
+                            {previewUrl ? (
+                                <Box component="img" src={previewUrl} alt="Your uploaded photo" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            ) : (
+                                <Typography variant="body2" color="text.secondary">Photo preview</Typography>
+                            )}
                         </Box>
                         <Button
                             variant="contained"
                             color="primary"
                             fullWidth
-                            sx={{ mt: 'auto', py: 1.5, fontWeight: 'bold' }}
+                            sx={{ py: 1.5, fontWeight: 'bold', minHeight: 48 }}
                             onClick={handleFindDouble}
-                            disabled={!file || loading || !authReady}
+                            disabled={!file || loading || !authReady || !userId}
                         >
-                            {loading ? 'Finding Double...' : 'Find My Doppel'}
+                            {loading ? 'Finding Doppel...' : 'Find My Doppel'}
                         </Button>
                     </CardContent>
-                    </Card>
-                </Grid>
-                <Grid item xs={12} md={8}>
+                </Card>
+                <Card variant="outlined" sx={{ borderRadius: 3, boxShadow: 0, minHeight: 260 }}>
+                    <CardContent sx={{ boxSizing: 'border-box', minHeight: '100%', p: { xs: 2, sm: 3 }, '&:last-child': { pb: { xs: 2, sm: 3 } }, display: 'flex', flexDirection: 'column' }}>
                     {loading && (
-                        <Box display="flex" flexDirection="column" alignItems="center" py={6}>
+                        <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" flex={1} py={6} textAlign="center">
                             <CircularProgress sx={{ mb: 2 }} />
-                            <Typography color="primary" fontWeight="bold">Analyzing image for similarity and generating content...</Typography>
+                            <Typography color="primary" fontWeight="bold">{localMode ? localMode.loadingTitle : 'Finding your doppel...'}</Typography>
+                            <Typography variant="body2" color="text.secondary" mt={1}>
+                                {localMode
+                                    ? localMode.loadingText
+                                    : 'Comparing the photo and preparing an explanation.'}
+                            </Typography>
                         </Box>
                     )}
                     {error && (
                         <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>
                     )}
+                    {!loading && !error && !result && !animalResult && (
+                        <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" flex={1} py={6} textAlign="center">
+                            <Typography variant="h6" fontWeight="bold" mb={1}>Your result will appear here</Typography>
+                            <Typography variant="body2" color="text.secondary" maxWidth={420}>
+                                Choose a theme and upload a photo, then let Doppelverse find your closest match.
+                            </Typography>
+                        </Box>
+                    )}
+                    {animalResult && !loading && (
+                        <AnimalMatchResults imageUrl={previewUrl} matches={animalResult.matches} heading={animalResult.heading} />
+                    )}
                     {result && (
-                        <Box id="result-display">
-                            <Typography variant="h6" fontWeight="bold" color="text.primary" mb={2}>Match Found!</Typography>
-                            <Grid container spacing={3} alignItems="center">
-                                <Grid item xs={12} sm={4}><Box component="img" src={result.imageURL} alt="Your uploaded photo" sx={{ width: '100%', borderRadius: 3, boxShadow: 2 }} /></Grid>
-                                <Box flex={1}>
-                                    <Typography variant="body1" color="text.secondary">
+                        <Box id="result-display" sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                            <Typography variant="overline" color="primary" fontWeight="bold">Match Found</Typography>
+                            <Typography variant="h5" fontWeight="bold" mb={2.5}>Meet your doppel</Typography>
+                            <Box
+                                sx={{
+                                    display: 'grid',
+                                    gridTemplateColumns: { xs: '1fr', sm: 'minmax(180px, 0.75fr) minmax(0, 1.25fr)' },
+                                    gap: 3,
+                                    alignItems: 'center',
+                                    flex: 1,
+                                }}
+                            >
+                                <Box component="img" src={result.imageURL} alt="Your uploaded photo" sx={{ width: '100%', height: { xs: 280, sm: '100%' }, maxHeight: 360, minHeight: 240, objectFit: 'cover', borderRadius: 2 }} />
+                                <Box>
+                                    <Typography variant="body2" color="text.secondary">
                                         Your look-alike in the <b style={{ color: '#7c3aed' }}>{result.themeName}</b> category is:
                                     </Typography>
-                                    <Typography variant="h4" fontWeight="bold" color="secondary" mt={1} mb={2}>{result.celebrityMatch}</Typography>
-                                    <Typography color="text.secondary" fontStyle="italic" mb={2}>{result.analysis}</Typography>
-                                    <Box display="flex" alignItems="center" gap={2} bgcolor="#f3f4f6" p={2} borderRadius={2} border={1} borderColor="#e0e7ff">
-                                        <Typography fontWeight="bold" color="text.primary">Is this a great match?</Typography>
+                                    <Typography variant="h4" fontWeight="bold" color="secondary.main" mt={1} mb={2}>{result.celebrityMatch}</Typography>
+                                    <Typography color="text.secondary" sx={{ lineHeight: 1.7 }} mb={3}>{result.analysis}</Typography>
+                                    <Box display="flex" flexDirection={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'stretch', sm: 'center' }} gap={2} bgcolor="grey.50" p={2} borderRadius={2} border={1} borderColor="divider">
+                                        <Typography fontWeight="bold" color="text.primary" flex={1}>Is this a great match?</Typography>
                                         <Button
                                             variant="contained"
                                             color="success"
                                             onClick={handleVoteUp}
-                                            disabled={votes > 1}
-                                            sx={{ borderRadius: 5, fontWeight: 'bold' }}
+                                            disabled={!userId || votes > 0}
+                                            sx={{
+                                                borderRadius: 5,
+                                                fontWeight: 'bold',
+                                                ...(votes > 0 && {
+                                                    '&.Mui-disabled': {
+                                                        color: 'success.contrastText',
+                                                        bgcolor: 'success.main',
+                                                        opacity: 1,
+                                                    },
+                                                }),
+                                            }}
                                         >
-                                            {votes > 1 ? `👍 Voted (${votes})` : `👍 Vote Up (${votes})`}
+                                            {votes > 0 ? `👍 Voted (${votes})` : `👍 Vote Up (${votes})`}
                                         </Button>
                                     </Box>
-                                </Box>
-                            </Grid>
-                            <Box p={2} bgcolor="#f3f4f6" borderRadius={2} mt={4} textAlign="center" border={1} borderColor="#e5e7eb">
-                                <Typography variant="caption" color="text.secondary" fontWeight="bold" textTransform="uppercase" letterSpacing={1} mb={1} display="block">
-                                    Advertisement
-                                </Typography>
-                                <Box id="real-adsense-unit" width="100%" maxWidth={400} mx="auto" height={64} bgcolor="#fff" display="flex" alignItems="center" justifyContent="center" color="text.secondary" fontSize={12} borderRadius={1}>
-                                    [AdSense Display Unit Code Goes Here]
                                 </Box>
                             </Box>
                         </Box>
                     )}
-                </Grid>
-            </Grid>
+                    </CardContent>
+                </Card>
+            </Box>
         </Box>
     );
 }

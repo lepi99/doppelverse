@@ -1,0 +1,330 @@
+const { onCall, onRequest, HttpsError } = require("firebase-functions/v2/https");
+const { defineSecret, defineBoolean, defineInt, defineString } = require("firebase-functions/params");
+const logger = require("firebase-functions/logger");
+const { initializeApp } = require("firebase-admin/app");
+const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
+const { sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount } = require("./lib");
+const faceVocabulary = require("./faceVocabulary.json");
+const { MIN_FEATURES, buildFaceSchema, buildFacePrompt, decodeFaceProfile, countFeatures } = require("./faceProfile");
+const { pairIdFromPath, renderPairHtml, renderNotFoundHtml } = require("./pageMeta");
+const { MAX_URLS, isListablePair, renderSitemap } = require("./siteFiles");
+
+initializeApp();
+
+const geminiApiKey = defineSecret("GEMINI_API_KEY");
+// Turn on once App Check is registered and the web client sends tokens.
+const enforceAppCheck = defineBoolean("ENFORCE_APP_CHECK", { default: false });
+const dailyLimit = defineInt("FIND_DOPPEL_DAILY_LIMIT", { default: 20 });
+// Public origin of the Hosting site; used for canonical URLs and to fetch the app shell.
+const siteUrl = defineString("SITE_URL", { default: "https://doppelverse.web.app" });
+const APP_ID = "default-double-finder-app";
+const MODEL = "gemini-2.5-flash";
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+const THEME_SUBJECTS = {
+  celebrity: "a famous global celebrity or iconic public figure",
+  football_player: "a professional football (soccer) player",
+  politician: "a well-known politician or historical figure",
+  cartoon: "a well-known cartoon or animated character",
+  meme: "a recognizable internet meme or humorous pop-culture concept",
+  "80s_icons": "a 1980s rock star or pop icon",
+  fantasy_scifi: "a character from a recognizable fantasy or science-fiction franchise",
+  art_history: "a subject from iconic art history or a prominent historical figure",
+  elections_pt_2025: "a recognizable figure connected with the Portuguese 2025 elections",
+  world_cup_squads: "a player recognizable from Football World Cup squads",
+  general: "a famous person or fictional character",
+};
+
+function parseGeminiResult(text) {
+  try {
+    const parsed = JSON.parse(text.replace(/^```json\s*/i, "").replace(/\s*```$/, ""));
+    if (typeof parsed.celebrityMatch !== "string" || typeof parsed.analysis !== "string") {
+      throw new Error("Missing expected fields");
+    }
+    const featureProfile = sanitizeFeatureProfile(parsed.featureProfile);
+    return {
+      celebrityMatch: parsed.celebrityMatch.trim().slice(0, 200),
+      analysis: parsed.analysis.trim().slice(0, 2000),
+      featureProfile,
+      featureModel: MODEL,
+      featureSchemaVersion: 1,
+    };
+  } catch (error) {
+    logger.error("Gemini returned invalid JSON", error);
+    throw new HttpsError("internal", "The matching service returned an invalid result.");
+  }
+}
+
+// Reserves one call from the user's daily quota; the counter doc is only reachable via the Admin SDK.
+async function consumeQuota(uid, limit) {
+  const db = getFirestore();
+  const now = new Date();
+  const ref = db.collection("rateLimits").doc(rateLimitDocId(uid, now));
+  const allowed = await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const next = nextQuotaCount(snap.exists ? snap.get("count") : 0, limit);
+    if (next === null) {
+      return false;
+    }
+    tx.set(ref, {
+      uid,
+      count: next,
+      updatedAt: FieldValue.serverTimestamp(),
+      // Pair with a Firestore TTL policy on `expiresAt` to clean these up automatically.
+      expiresAt: Timestamp.fromMillis(now.getTime() + 3 * 24 * 60 * 60 * 1000),
+    });
+    return true;
+  });
+  if (!allowed) {
+    throw new HttpsError("resource-exhausted", "Daily matching limit reached. Try again tomorrow.");
+  }
+  return ref;
+}
+
+async function refundQuota(ref) {
+  try {
+    await ref.update({ count: FieldValue.increment(-1) });
+  } catch (error) {
+    logger.warn("Failed to refund matching quota", error);
+  }
+}
+
+function requireSignIn(request, message) {
+  if (!request.auth) {
+    throw new HttpsError("unauthenticated", message);
+  }
+}
+
+function validateImagePayload({ imageBase64, mimeType }) {
+  if (typeof imageBase64 !== "string" || !ALLOWED_MIME_TYPES.has(mimeType)) {
+    throw new HttpsError("invalid-argument", "Upload a JPEG, PNG, or WebP image.");
+  }
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
+    throw new HttpsError("invalid-argument", "The uploaded image is invalid.");
+  }
+  const estimatedBytes = (imageBase64.length * 3) / 4;
+  if (estimatedBytes > MAX_IMAGE_BYTES) {
+    throw new HttpsError("invalid-argument", "The uploaded image must be smaller than 8 MB.");
+  }
+}
+
+// Reserves a daily call, runs the work, and gives the call back if the service failed.
+// Problems caused by the photo itself (failed-precondition) still count, so they cannot be
+// used to make unlimited free Gemini calls.
+async function withQuota(uid, work) {
+  const quotaRef = await consumeQuota(uid, dailyLimit.value());
+  try {
+    return await work();
+  } catch (error) {
+    if (error?.code !== "failed-precondition") {
+      await refundQuota(quotaRef);
+    }
+    throw error;
+  }
+}
+
+const callableOptions = {
+  region: "us-central1",
+  secrets: [geminiApiKey],
+  timeoutSeconds: 60,
+  memory: "256MiB",
+  maxInstances: 5,
+  enforceAppCheck,
+};
+
+exports.findDoppel = onCall(
+  callableOptions,
+  async (request) => {
+    requireSignIn(request, "Sign in before creating a doppel.");
+
+    const { themeId, imageBase64, mimeType } = request.data || {};
+    const subject = THEME_SUBJECTS[themeId];
+    if (!subject) {
+      throw new HttpsError("invalid-argument", "Choose a valid theme.");
+    }
+    validateImagePayload({ imageBase64, mimeType });
+
+    const prompt = [
+      `Compare the supplied face with ${subject}.`,
+      "Choose one recognizable match and briefly explain the visual resemblance.",
+      "Do not infer identity, ethnicity, age, health, or other sensitive attributes of the uploaded person.",
+      "Analyze only visible shape characteristics of the supplied image.",
+      "Return only JSON with celebrityMatch and analysis strings plus featureProfile.",
+      'featureProfile must contain zero-to-one numeric values for these visible categories: headShape, eyes, nose, cheeks, hair, facialHair, jaw, forehead, mouth, and ears.',
+    ].join(" ");
+
+    return withQuota(request.auth.uid, async () => {
+      const text = await callGemini({
+        prompt,
+        imageBase64,
+        mimeType,
+        generationConfig: { responseMimeType: "application/json" },
+      });
+      return parseGeminiResult(text);
+    });
+  },
+);
+
+const faceSchema = buildFaceSchema(faceVocabulary);
+const facePrompt = buildFacePrompt();
+
+// Describes the visible facial structure in the shared vocabulary (characterization_map.json);
+// the browser then scores it against the animal profiles.
+exports.describeFace = onCall(
+  callableOptions,
+  async (request) => {
+    requireSignIn(request, "Sign in before finding an animal look-alike.");
+
+    const { imageBase64, mimeType } = request.data || {};
+    validateImagePayload({ imageBase64, mimeType });
+
+    return withQuota(request.auth.uid, async () => {
+      const text = await callGemini({
+        prompt: facePrompt,
+        imageBase64,
+        mimeType,
+        generationConfig: { responseMimeType: "application/json", responseSchema: faceSchema.responseSchema },
+      });
+
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch (error) {
+        logger.error("Gemini returned invalid face JSON", error);
+        throw new HttpsError("internal", "The matching service returned an invalid result.");
+      }
+
+      if (parsed.faceVisible === false) {
+        throw new HttpsError("failed-precondition", "We couldn't find a clear face in that photo. Try a well-lit, front-facing photo.");
+      }
+      const profile = decodeFaceProfile(parsed, faceSchema.keyMap);
+      if (countFeatures(profile) < MIN_FEATURES) {
+        throw new HttpsError("failed-precondition", "We couldn't read enough facial features from that photo. Try a clearer, front-facing photo.");
+      }
+      return { profile, featureModel: MODEL, featureSchemaVersion: 1 };
+    });
+  },
+);
+
+// Sends the photo and prompt to Gemini and returns the text of the first answer.
+// GEMINI_API_BASE_URL exists only so tests can point this at a local fake; leave it unset in production.
+async function callGemini({ prompt, imageBase64, mimeType, generationConfig }) {
+  const baseUrl = process.env.GEMINI_API_BASE_URL || "https://generativelanguage.googleapis.com";
+  const response = await fetch(
+    `${baseUrl}/v1beta/models/${MODEL}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": geminiApiKey.value(),
+      },
+      body: JSON.stringify({
+        contents: [{
+          role: "user",
+          parts: [
+            { text: prompt },
+            { inlineData: { data: imageBase64, mimeType } },
+          ],
+        }],
+        generationConfig,
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    const detail = await response.text();
+    logger.error("Gemini request failed", { status: response.status, detail });
+    if (response.status === 429) {
+      throw new HttpsError("resource-exhausted", "The matching service is busy. Try again shortly.");
+    }
+    throw new HttpsError("internal", "The matching service is unavailable.");
+  }
+
+  const result = await response.json();
+  const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) {
+    logger.error("Gemini response omitted text", result);
+    throw new HttpsError("internal", "The matching service did not return a match.");
+  }
+  return text;
+}
+
+// Serves /sitemap.xml: the public tabs plus every listable pair. Hosting caches the
+// response, so Firestore is only read once per cache window. (robots.txt is static:
+// Cloud Functions always answers 404 for that path.)
+exports.sitemap = onRequest(
+  { region: "us-central1", memory: "256MiB", maxInstances: 2, timeoutSeconds: 60 },
+  async (req, res) => {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.set("Allow", "GET, HEAD").status(405).send("Method Not Allowed");
+      return;
+    }
+
+    try {
+      const snapshot = await getFirestore()
+        .collection(`artifacts/${APP_ID}/public/data/doubles_ratings`)
+        .orderBy("timestamp", "desc")
+        .select("timestamp", "moderation.status")
+        .limit(MAX_URLS)
+        .get();
+      const pairs = snapshot.docs
+        .filter((item) => isListablePair(item.id, item.data()))
+        .map((item) => ({ id: item.id, timestamp: item.get("timestamp") }));
+
+      res.set("Content-Type", "application/xml; charset=utf-8")
+        .set("Cache-Control", "public, max-age=3600, s-maxage=21600")
+        .send(renderSitemap(siteUrl.value(), pairs));
+    } catch (error) {
+      logger.error("Failed to render sitemap", error);
+      res.status(500).send("Unable to load the sitemap right now.");
+    }
+  },
+);
+
+let cachedShell = { html: null, fetchedAt: 0 };
+
+async function loadAppShell() {
+  const now = Date.now();
+  if (cachedShell.html && now - cachedShell.fetchedAt < 60 * 1000) {
+    return cachedShell.html;
+  }
+  const response = await fetch(`${siteUrl.value().replace(/\/+$/, "")}/index.html`);
+  if (!response.ok) {
+    throw new Error(`App shell request failed with ${response.status}`);
+  }
+  cachedShell = { html: await response.text(), fetchedAt: now };
+  return cachedShell.html;
+}
+
+// Serves the app shell with pair-specific title and Open Graph tags so shared links
+// get previews; the React app then takes over in the browser.
+exports.pairPage = onRequest(
+  { region: "us-central1", memory: "256MiB", maxInstances: 5, timeoutSeconds: 30 },
+  async (req, res) => {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.set("Allow", "GET, HEAD").status(405).send("Method Not Allowed");
+      return;
+    }
+
+    try {
+      const shell = await loadAppShell();
+      const pairId = pairIdFromPath(req.path);
+      const snapshot = pairId
+        ? await getFirestore().doc(`artifacts/${APP_ID}/public/data/doubles_ratings/${pairId}`).get()
+        : null;
+
+      res.set("Content-Type", "text/html; charset=utf-8");
+      if (!snapshot || !snapshot.exists) {
+        res.set("Cache-Control", "public, max-age=60, s-maxage=60").status(404)
+          .send(renderNotFoundHtml(shell));
+        return;
+      }
+      res.set("Cache-Control", "public, max-age=300, s-maxage=600")
+        .send(renderPairHtml(shell, snapshot.data(), siteUrl.value(), pairId));
+    } catch (error) {
+      logger.error("Failed to render pair page", error);
+      res.status(500).send("Unable to load this page right now.");
+    }
+  },
+);

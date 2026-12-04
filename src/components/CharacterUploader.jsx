@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { db, storage } from '../firebaseConfig'; // Adjust the import path
 import { collection, addDoc } from "firebase/firestore";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { validateImage } from '../utils/storageUtils';
 
 function CharacterUploader() {
   const [name, setName] = useState('');
@@ -14,8 +15,15 @@ function CharacterUploader() {
   const [successMessage, setSuccessMessage] = useState('');
 
   const handleFileChange = (e) => {
-    if (e.target.files[0]) {
-      setPhoto(e.target.files[0]);
+    const selectedPhoto = e.target.files[0];
+    if (!selectedPhoto) return;
+    try {
+      validateImage(selectedPhoto);
+      setPhoto(selectedPhoto);
+      setError(null);
+    } catch (validationError) {
+      setPhoto(null);
+      setError(validationError.message);
     }
   };
 
@@ -32,7 +40,8 @@ function CharacterUploader() {
 
     try {
       // 1. Upload photo to Firebase Storage
-      const photoRef = ref(storage, `images/${type.toLowerCase()}/${photo.name}`);
+      const fileExtension = photo.type.split('/')[1].replace('jpeg', 'jpg');
+      const photoRef = ref(storage, `images/${type.toLowerCase()}/${crypto.randomUUID()}.${fileExtension}`);
       const uploadResult = await uploadBytes(photoRef, photo);
       const photoURL = await getDownloadURL(uploadResult.ref);
 
@@ -97,7 +106,7 @@ function CharacterUploader() {
           <input
             type="file"
             onChange={handleFileChange}
-            accept="image/png, image/jpeg, image/jpg"
+            accept="image/png,image/jpeg,image/webp"
             required
             style={{ width: '100%', padding: '8px' }}
           />

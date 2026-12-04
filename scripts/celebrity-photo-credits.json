@@ -1,0 +1,142 @@
+{
+  "Zooey Deschanel": {
+    "slug": "zooey-deschanel",
+    "author": "Kevin Paul",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zooey_Deschanel_-_Song_Sung_Blue.jpg"
+  },
+  "Katy Perry": {
+    "slug": "katy-perry",
+    "author": "Colleen Sturtevant",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katy_Perry_2026_Tribeca_Film_Festival_(cropped).jpg"
+  },
+  "Natalie Portman": {
+    "slug": "natalie-portman",
+    "author": "Colleen Sturtevant",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NataliePortman.jpg"
+  },
+  "Keira Knightley": {
+    "slug": "keira-knightley",
+    "author": "The Standard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knightley_Bafta_2015_07.png"
+  },
+  "Will Ferrell": {
+    "slug": "will-ferrell",
+    "author": "Adam Chitayat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Will_Ferrell_at_the_2024_Toronto_International_Film_Festival_5_(cropped).jpg"
+  },
+  "Chad Smith": {
+    "slug": "chad-smith",
+    "author": "Stefan Brending (2eight)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_RiP_Red_Hot_Chili_Peppers_-_Chad_Smith_-_by_2eight_-_DSC0184.jpg"
+  },
+  "Amy Adams": {
+    "slug": "amy-adams",
+    "author": "Sara Komatsu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_(cropped).jpg"
+  },
+  "Isla Fisher": {
+    "slug": "isla-fisher",
+    "author": "Georges Biard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isla_Fisher_2013.jpg"
+  },
+  "Selena Gomez": {
+    "slug": "selena-gomez",
+    "author": "Frank Sun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_(cropped).jpg"
+  },
+  "Demi Lovato": {
+    "slug": "demi-lovato",
+    "author": "Frank Schwichtenberg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Demi_Lovato_(Red_carpet)_-_Global_Citizen_Festival_Hamburg_06.jpg"
+  },
+  "Ryan Reynolds": {
+    "slug": "ryan-reynolds",
+    "author": "Dick Thomas Johnson from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_(cropped).jpg"
+  },
+  "Nathan Fillion": {
+    "slug": "nathan-fillion",
+    "author": "Kevin Paul",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nathan_Fillion_at_San_Diego_Comic_Con_2026-5.jpg"
+  },
+  "Jessica Chastain": {
+    "slug": "jessica-chastain",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jessica_Chastain-64631_(cropped).jpg"
+  },
+  "Julianne Moore": {
+    "slug": "julianne-moore",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_(cropped_2).jpg"
+  },
+  "Mila Kunis": {
+    "slug": "mila-kunis",
+    "author": "Max Surprenant",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mila_Kunis_TIFF_2025_(cropped).jpg"
+  },
+  "Olivia Wilde": {
+    "slug": "olivia-wilde",
+    "author": "Kalai Ramu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_(cropped).jpg"
+  },
+  "Brad Pitt": {
+    "slug": "brad-pitt",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brad_Pitt-69858.jpg"
+  },
+  "Robert Redford": {
+    "slug": "robert-redford",
+    "author": "NBC Television",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tell_Them_Willie_Boy_Is_Here_%E2%80%93_Robert_Redford_photo.jpg"
+  },
+  "Matt Damon": {
+    "slug": "matt-damon",
+    "author": "PhilipRomano",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MattDamon-byPhilipRomano2.jpg"
+  },
+  "Mark Wahlberg": {
+    "slug": "mark-wahlberg",
+    "author": "U.S. Marine Corps photo by Sgt. Jorge A. Rosales",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mark_Wahlberg_2021.jpg"
+  }
+}

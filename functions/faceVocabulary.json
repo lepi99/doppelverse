@@ -1,0 +1,208 @@
+{
+  "Face/Head Shape": {
+    "Shape": [
+      "Long",
+      "Oval",
+      "Round",
+      "Square",
+      "Heart-shaped"
+    ]
+  },
+  "Eyes": {
+    "Size": [
+      "Small",
+      "Medium / Proportional",
+      "Large"
+    ],
+    "Shape": [
+      "Round",
+      "Almond-shaped",
+      "Deep-set",
+      "Downturned",
+      "Upturned"
+    ],
+    "Placement": [
+      "Wide-set",
+      "Close-set",
+      "Proportional"
+    ],
+    "Color": [
+      "Dark (Brown/Black)",
+      "Light (Blue/Gray)",
+      "Green/Hazel",
+      "Amber/Gold"
+    ]
+  },
+  "Nose": {
+    "Length": [
+      "Short",
+      "Medium / Proportional",
+      "Long"
+    ],
+    "Width": [
+      "Narrow / Slender",
+      "Medium",
+      "Broad / Wide"
+    ],
+    "Shape": [
+      "Button (Small and rounded)",
+      "Straight",
+      "Aquiline / Hooked (Prominent bridge)",
+      "Flat"
+    ]
+  },
+  "Cheeks & Cheekbones": {
+    "Cheeks": [
+      "Full / Round",
+      "Soft / Saggy",
+      "Dimpled"
+    ],
+    "Cheekbones": [
+      "Defined / High",
+      "Less Prominent / Soft"
+    ]
+  },
+  "Hair": {
+    "Length (Size)": [
+      "Bald / No Hair",
+      "Short",
+      "Medium",
+      "Long"
+    ],
+    "Density": [
+      "Thin / Sparse",
+      "Average",
+      "Thick / Dense"
+    ],
+    "Type": [
+      "Sleek / Straight",
+      "Wavy / Flowing",
+      "Curly / Fluffy",
+      "Wiry / Coarse",
+      "Spiky"
+    ],
+    "Color": [
+      "Black",
+      "Brown",
+      "Blonde",
+      "Red / Auburn",
+      "Gray / White",
+      "Other (dyed colors)"
+    ]
+  },
+  "Facial Hair": {
+    "Type": [
+      "Clean-shaven / No Facial Hair",
+      "Beard / Goatee",
+      "Mustache",
+      "Sideburns",
+      "Stubble"
+    ]
+  },
+  "Eyelashes": {
+    "Length (Size)": [
+      "Short",
+      "Average",
+      "Long"
+    ],
+    "Density (Sparse/Normal/Full)": [
+      "Sparse",
+      "Normal / Average",
+      "Full / Lush"
+    ],
+    "Curl": [
+      "Straight",
+      "Curled"
+    ]
+  },
+  "Teeth": {
+    "Prominence of Canine Teeth": [
+      "Sharp / Prominent",
+      "Rounded",
+      "Not Visible"
+    ],
+    "Front Teeth Shape/Alignment": [
+      "Straight / Symmetrical",
+      "Gapped",
+      "Rounded Edges",
+      "Square Edges"
+    ],
+    "Teeth Crowding/Spacing": [
+      "Crowded",
+      "Well-spaced",
+      "Proportional"
+    ]
+  },
+  "Jaw & Chin": {
+    "Jawline Shape": [
+      "Strong / Square",
+      "Defined / V-shaped",
+      "Rounded"
+    ],
+    "Chin": [
+      "Prominent",
+      "Rounded",
+      "Receding"
+    ]
+  },
+  "Forehead": {
+    "Height": [
+      "High",
+      "Average",
+      "Low"
+    ],
+    "Shape": [
+      "Rounded / Domed",
+      "Flat",
+      "Sloped"
+    ],
+    "Texture": [
+      "Smooth",
+      "Wrinkled"
+    ]
+  },
+  "Mouth": {
+    "Shape & Size": [
+      "Wide",
+      "Narrow",
+      "Full Lips",
+      "Thin Lips",
+      "Smile-like appearance"
+    ]
+  },
+  "Overall Jaw/Mouth Appearance": {
+    "Bite": [
+      "Underbite",
+      "Overbite",
+      "Proportional"
+    ]
+  },
+  "Ears (hears)": {
+    "Size": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "Shape": [
+      "Attached earlobes",
+      "Detached earlobes",
+      "Pointy",
+      "Rounded"
+    ]
+  },
+  "Expressive Face": {
+    "Common Expressions": [
+      "Raised eyebrows",
+      "Engaged / Intense look",
+      "\"Puppy-dog eyes\" (raised inner eyebrow)",
+      "Natural smile-like appearance"
+    ]
+  },
+  "Cranio-Facial Angle": {
+    "Profile Angle": [
+      "Flat Profile (similar to brachycephalic)",
+      "Average / Proportional Profile",
+      "Angled / Prominent Profile (similar to dolichocephalic)"
+    ]
+  }
+}

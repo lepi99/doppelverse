@@ -1,28 +1,34 @@
 import React, { useState, useEffect } from 'react';
 import { onSnapshot, query, limit, orderBy } from 'firebase/firestore';
 import { getCollectionRef } from '../utils/firestoreUtils.js';
+import { fetchCommentCounts } from '../utils/matchQueries.js';
 import MatchItem from '../components/MatchItem.jsx';
-import AnimalMatcher from '../components/AnimalMatcher.jsx';
-import { Box, Card, CardContent, Typography, Grid, Alert, Chip, Stack, Divider } from '@mui/material';
+import { Box, Card, CardContent, Typography, Alert, Chip, Stack } from '@mui/material';
+
+const ordinalRank = (rank) => {
+    const remainder = rank % 100;
+    if (remainder >= 11 && remainder <= 13) return `${rank}th`;
+    if (rank % 10 === 1) return `${rank}st`;
+    if (rank % 10 === 2) return `${rank}nd`;
+    if (rank % 10 === 3) return `${rank}rd`;
+    return `${rank}th`;
+};
 
 // --- Home & Leaderboard Tab Component ---
-const HomeTab = ({ db }) => {
+const HomeTab = ({ db, onOpenPair, pairOpen = false }) => {
     const [topDoubles, setTopDoubles] = useState([]);
     const [recentDoubles, setRecentDoubles] = useState([]);
     const [error, setError] = useState(null);
-    const [testHumanProfile, setTestHumanProfile] = useState(null);
+    const [commentCounts, setCommentCounts] = useState({});
 
     useEffect(() => {
         if (!db) return;
 
-        // Top Doubles Listener
-        // NOTE: We fetch 50 documents and sort client-side, matching the original implementation's constraint
-        const topDoublesQuery = query(getCollectionRef(db), limit(50));
+        const topDoublesQuery = query(getCollectionRef(db), orderBy("votes", "desc"), limit(10));
         const unsubscribeTop = onSnapshot(topDoublesQuery, (snapshot) => {
             let matches = [];
             snapshot.forEach((doc) => matches.push(doc.data()));
-            matches.sort((a, b) => b.votes - a.votes);
-            setTopDoubles(matches.slice(0, 10)); // Display top 10
+            setTopDoubles(matches);
             setError(null);
         }, (err) => {
             console.error("Top Doubles Listener Error:", err);
@@ -39,31 +45,24 @@ const HomeTab = ({ db }) => {
             console.error("Recent Doubles Listener Error:", err);
             // Don't overwrite the main error
         });
-
         return () => {
             unsubscribeTop();
             unsubscribeRecent();
         };
     }, [db]);
 
-    // Temporary effect to load a human profile for testing the AnimalMatcher
+    // Count comments only for the pairs on screen, not the whole collection.
+    const visiblePairIds = [...new Set([...topDoubles, ...recentDoubles].map(match => match.id))].sort().join(',');
     useEffect(() => {
-        async function loadHumanProfileForTest() {
-            try {
-                const humansResponse = await fetch('/humans_characterization.json');
-                if (!humansResponse.ok) {
-                    throw new Error('Failed to fetch human profiles for test.');
-                }
-                const allHumans = await humansResponse.json();
-                if (allHumans && allHumans.length > 0) {
-                    setTestHumanProfile(allHumans[0]); // Load the first profile (Keanu) for testing
-                }
-            } catch (e) {
-                console.error("Error loading human profile for test:", e);
-            }
-        }
-        loadHumanProfileForTest();
-    }, []);
+        if (!db || !visiblePairIds || pairOpen) return undefined;
+        let cancelled = false;
+        fetchCommentCounts(db, visiblePairIds.split(','))
+            .then(counts => {
+                if (!cancelled) setCommentCounts(counts);
+            })
+            .catch(err => console.error('Comment count error:', err));
+        return () => { cancelled = true; };
+    }, [db, visiblePairIds, pairOpen]);
 
     const renderLeaderboardList = (matches, title) => {
         if (error) return <Alert severity="error" sx={{ my: 2 }}>{error}</Alert>;
@@ -72,17 +71,42 @@ const HomeTab = ({ db }) => {
         return (
             <Stack spacing={2}>
                 {matches.map((match, index) => {
+                    const rank = index === 0 || Number(matches[index - 1].votes || 0) !== Number(match.votes || 0)
+                        ? index + 1
+                        : 1 + matches.findIndex(item => Number(item.votes || 0) === Number(match.votes || 0));
+                    const rankLabel = ordinalRank(rank);
                     const rankColors = {
                         0: { color: 'warning', borderColor: 'warning.main' }, // 1st place
                         1: { color: 'default', borderColor: 'grey.500' },     // 2nd place
                         2: { color: 'secondary', borderColor: 'secondary.dark' } // 3rd place
                     };
-                    const rankStyle = rankColors[index] || { color: 'default', borderColor: 'grey.300' };
+                    const rankStyle = rankColors[rank - 1] || { color: 'default', borderColor: 'grey.300' };
 
                     return (
-                        <Card key={match.id} variant="outlined" sx={{ display: 'flex', alignItems: 'center', p: 1.5, boxShadow: 1, borderLeft: 4, borderColor: rankStyle.borderColor }}>
-                            <Chip label={`#${index + 1}`} color={rankStyle.color} sx={{ fontWeight: 'bold', fontSize: '1rem', mr: 2, minWidth: '40px' }} />
-                            <MatchItem match={match} isHome={true} />
+                        <Card key={match.id} variant="outlined" sx={{ position: 'relative', display: 'flex', alignItems: 'center', p: 1.5, boxShadow: 1, borderLeft: 4, borderColor: rankStyle.borderColor }}>
+                            <Chip
+                                label={rankLabel}
+                                color={rankStyle.color}
+                                size="small"
+                                aria-label={`Rank ${ordinalRank(rank)}`}
+                                title={`Ranked ${ordinalRank(rank)} by votes`}
+                                sx={{
+                                    position: 'absolute',
+                                    top: 8,
+                                    right: 8,
+                                    zIndex: 1,
+                                    fontWeight: 'bold',
+                                    fontSize: '0.75rem',
+                                    height: 22,
+                                    '& .MuiChip-label': {
+                                        maxWidth: 'none',
+                                        overflow: 'visible',
+                                        textOverflow: 'clip',
+                                        whiteSpace: 'nowrap'
+                                    }
+                                }}
+                            />
+                            <MatchItem match={match} isHome onOpen={onOpenPair} commentCount={commentCounts[match.id] || 0} />
                         </Card>
                     );
                 })}
@@ -111,10 +135,15 @@ const HomeTab = ({ db }) => {
             </Card>
 
             {/* Dashboard Cards */}
-            <Grid container spacing={4}>
+            <Box
+                sx={{
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+                    gap: 3,
+                }}
+            >
                 {/* Leaderboard Card */}
-                <Grid item xs={12} md={6}>
-                    <Card sx={{ borderRadius: 4, boxShadow: 2, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                    <Card sx={{ borderRadius: 3, boxShadow: 2, height: '100%', display: 'flex', flexDirection: 'column', borderTop: 4, borderColor: 'primary.main' }}>
                         <CardContent>
                             <Typography variant="h5" fontWeight="bold" color="primary" mb={1}>
                                 🥇 Top 10 Voted Doppels
@@ -122,14 +151,12 @@ const HomeTab = ({ db }) => {
                             <Typography variant="body2" color="text.secondary" mb={2}>
                                 Ranked by community votes across all themes.
                             </Typography>
-                            {renderLeaderboardList(topDoubles, 'doubles voted on')}
+                            {renderLeaderboardList(topDoubles, 'doppels voted on')}
                         </CardContent>
                     </Card>
-                </Grid>
 
                 {/* Recent Doubles Card */}
-                <Grid item xs={12} md={6}>
-                    <Card sx={{ borderRadius: 4, boxShadow: 2, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                    <Card sx={{ borderRadius: 3, boxShadow: 2, height: '100%', display: 'flex', flexDirection: 'column', borderTop: 4, borderColor: 'secondary.main' }}>
                         <CardContent>
                             <Typography variant="h5" fontWeight="bold" color="secondary" mb={1}>
                                 ✨ Recently Added Doppels
@@ -143,19 +170,13 @@ const HomeTab = ({ db }) => {
                                     {recentDoubles.length === 0
                                         ? <Typography color="text.secondary" align="center" sx={{ fontStyle: 'italic', py: 2 }}>Loading recent matches...</Typography>
                                         : recentDoubles.map(match => (
-                                            <MatchItem key={match.id} match={match} isHome={true} />
+                                            <Card key={match.id} variant="outlined" sx={{ display: 'flex', p: 1.5, boxShadow: 1, borderLeft: 4, borderColor: 'secondary.light' }}>
+                                                <MatchItem match={match} isHome onOpen={onOpenPair} commentCount={commentCounts[match.id] || 0} />
+                                            </Card>
                                         ))}
                                 </Stack>}
                         </CardContent>
                     </Card>
-                </Grid>
-            </Grid>
-
-            {/* Temporary Test Section for AnimalMatcher */}
-            <Divider sx={{ my: 4 }} />
-            <Box>
-                <Typography variant="h4" gutterBottom>Animal Matcher Test</Typography>
-                {testHumanProfile ? <AnimalMatcher humanProfile={testHumanProfile} /> : <Typography>Loading test profile...</Typography>}
             </Box>
 
         </Box>

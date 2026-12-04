@@ -1,0 +1,66 @@
+{
+  "_comment": "Celebrity pairs that are often compared to each other (opinion, just for fun). `file` is the Wikimedia Commons file name of an openly licensed portrait (the lead image of the person's Wikipedia article). Run `npm run fetch:celebrity-photos` to download them, then `npm run seed:celebrity-pairs` to publish the pairs.",
+  "themeId": "celebrity",
+  "pairs": [
+    {
+      "first": { "name": "Zooey Deschanel", "knownFor": "Actress and singer (New Girl, She & Him)", "wikipedia": "Zooey Deschanel", "file": "Zooey_Deschanel_-_Song_Sung_Blue.jpg" },
+      "second": { "name": "Katy Perry", "knownFor": "Pop singer", "wikipedia": "Katy Perry", "file": "Katy_Perry_2026_Tribeca_Film_Festival_(cropped).jpg" },
+      "description": "Dark hair, bangs, big blue eyes and porcelain skin: the two are famously mistaken for each other.",
+      "tags": ["actress", "singer", "bangs", "blue eyes"]
+    },
+    {
+      "first": { "name": "Natalie Portman", "knownFor": "Actress (Black Swan, Star Wars)", "wikipedia": "Natalie Portman", "file": "NataliePortman.jpg" },
+      "second": { "name": "Keira Knightley", "knownFor": "Actress (Pride & Prejudice, Pirates of the Caribbean)", "wikipedia": "Keira Knightley", "file": "Knightley_Bafta_2015_07.png" },
+      "description": "Cast as the queen and her handmaiden in The Phantom Menace, they were famously hard to tell apart: dark hair, fine features and expressive brows.",
+      "tags": ["actress", "dark hair", "star wars"]
+    },
+    {
+      "first": { "name": "Will Ferrell", "knownFor": "Comedian and actor (Anchorman, Elf)", "wikipedia": "Will Ferrell", "file": "Will_Ferrell_at_the_2024_Toronto_International_Film_Festival_5_(cropped).jpg" },
+      "second": { "name": "Chad Smith", "knownFor": "Drummer of the Red Hot Chili Peppers", "wikipedia": "Chad Smith", "file": "2016_RiP_Red_Hot_Chili_Peppers_-_Chad_Smith_-_by_2eight_-_DSC0184.jpg" },
+      "description": "The comedian and the Red Hot Chili Peppers drummer are so alike that they staged a famous drum-off to settle who is the real one.",
+      "tags": ["comedian", "musician", "drum-off"]
+    },
+    {
+      "first": { "name": "Amy Adams", "knownFor": "Actress (Arrival, Enchanted)", "wikipedia": "Amy Adams", "file": "Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_(cropped).jpg" },
+      "second": { "name": "Isla Fisher", "knownFor": "Actress (Wedding Crashers, Confessions of a Shopaholic)", "wikipedia": "Isla Fisher", "file": "Isla_Fisher_2013.jpg" },
+      "description": "Two red-haired actresses with fair skin and warm smiles who are regularly confused with one another.",
+      "tags": ["actress", "red hair"]
+    },
+    {
+      "first": { "name": "Selena Gomez", "knownFor": "Singer and actress", "wikipedia": "Selena Gomez", "file": "Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_(cropped).jpg" },
+      "second": { "name": "Demi Lovato", "knownFor": "Singer and actress", "wikipedia": "Demi Lovato", "file": "Demi_Lovato_(Red_carpet)_-_Global_Citizen_Festival_Hamburg_06.jpg" },
+      "description": "Childhood friends who co-starred on Barney & Friends, with similar dark hair, brown eyes and face shape; fans often swap their photos.",
+      "tags": ["singer", "actress", "barney & friends"]
+    },
+    {
+      "first": { "name": "Ryan Reynolds", "knownFor": "Actor (Deadpool, Free Guy)", "wikipedia": "Ryan Reynolds", "file": "Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_(cropped).jpg" },
+      "second": { "name": "Nathan Fillion", "knownFor": "Actor (Castle, Firefly)", "wikipedia": "Nathan Fillion", "file": "Nathan_Fillion_at_San_Diego_Comic_Con_2026-5.jpg" },
+      "description": "Same cheeky grin, strong jaw and short brown hair; fans regularly joke that they could be brothers.",
+      "tags": ["actor", "comedy", "strong jaw"]
+    },
+    {
+      "first": { "name": "Jessica Chastain", "knownFor": "Actress (Zero Dark Thirty, The Eyes of Tammy Faye)", "wikipedia": "Jessica Chastain", "file": "Jessica_Chastain-64631_(cropped).jpg" },
+      "second": { "name": "Julianne Moore", "knownFor": "Actress (Still Alice, Far from Heaven)", "wikipedia": "Julianne Moore", "file": "Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_(cropped_2).jpg" },
+      "description": "Red hair, a pale complexion and similar features have led to years of comparisons between the two.",
+      "tags": ["actress", "red hair"]
+    },
+    {
+      "first": { "name": "Mila Kunis", "knownFor": "Actress (Black Swan, That '70s Show)", "wikipedia": "Mila Kunis", "file": "Mila_Kunis_TIFF_2025_(cropped).jpg" },
+      "second": { "name": "Olivia Wilde", "knownFor": "Actress and director (House, Booksmart)", "wikipedia": "Olivia Wilde", "file": "Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_(cropped).jpg" },
+      "description": "Striking light eyes, high cheekbones and strong brows make these two a classic lookalike comparison.",
+      "tags": ["actress", "light eyes", "cheekbones"]
+    },
+    {
+      "first": { "name": "Brad Pitt", "knownFor": "Actor (Fight Club, Once Upon a Time in Hollywood)", "wikipedia": "Brad Pitt", "file": "Brad_Pitt-69858.jpg" },
+      "second": { "name": "Robert Redford", "knownFor": "Actor and director (Butch Cassidy and the Sundance Kid)", "wikipedia": "Robert Redford", "file": "Tell_Them_Willie_Boy_Is_Here_–_Robert_Redford_photo.jpg" },
+      "description": "Pitt was widely hailed as the next Robert Redford: golden-blond hair, a square jaw and the same easy charm.",
+      "tags": ["actor", "blond", "square jaw"]
+    },
+    {
+      "first": { "name": "Matt Damon", "knownFor": "Actor (Good Will Hunting, The Martian)", "wikipedia": "Matt Damon", "file": "MattDamon-byPhilipRomano2.jpg" },
+      "second": { "name": "Mark Wahlberg", "knownFor": "Actor (The Departed, Ted)", "wikipedia": "Mark Wahlberg", "file": "Mark_Wahlberg_2021.jpg" },
+      "description": "Short brown hair, a square face and a similar build: the two Boston-area stars are regularly mixed up.",
+      "tags": ["actor", "short hair", "square face"]
+    }
+  ]
+}
