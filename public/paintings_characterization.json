@@ -2890,5 +2890,220 @@
       "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
       "Hair": { "Color": ["Black"] }
     }
+  },
+  {
+    "name": "Jean-Baptiste Belley (Girodet)",
+    "type": "Painting",
+    "photo": "/paintings/jean-baptiste-belley-girodet.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Anne-Louis_Girodet_De_Roucy-Trioson_-_Portrait_of_J._B._Belley,_Deputy_for_Saint-Domingue_-_WGA09508.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Short"], "Type": ["Curly / Fluffy"], "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Portrait d'une femme noire (Benoist)",
+    "type": "Painting",
+    "photo": "/paintings/portrait-of-a-black-woman-benoist.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Marie-Guillemine_Benoist_-_Portrait_of_a_Negress_-_WGA01885.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Dido Elizabeth Belle (Scone Palace portrait)",
+    "type": "Painting",
+    "photo": "/paintings/dido-elizabeth-belle.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Dido_Elizabeth_Belle.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Omai (Reynolds drawing)",
+    "type": "Painting",
+    "photo": "/paintings/omai-reynolds.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Joshua_Reynolds_–_Omai_of_the_Friendly_Isles.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Long"], "Type": ["Sleek / Straight"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Mehmed II (Gentile Bellini)",
+    "type": "Painting",
+    "photo": "/paintings/mehmed-ii-bellini.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Bellini,_Gentile_-_Portrait_of_Mehmed_II_-_National_Gallery,_London.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Tipu Sultan (Mysore miniature)",
+    "type": "Painting",
+    "photo": "/paintings/tipu-sultan.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Tipu_Sultan,_a_portrait_c.1790.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Receding"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Alexander Pushkin (Kiprensky)",
+    "type": "Painting",
+    "photo": "/paintings/pushkin-kiprensky.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Orest_Kiprensky_-_Портрет_поэта_А.С.Пушкина_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Medium"], "Type": ["Curly / Fluffy"], "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Sideburns"] }
+    }
+  },
+  {
+    "name": "Tāmati Wāka Nene (Lindauer)",
+    "type": "Painting",
+    "photo": "/paintings/tamati-waka-nene-lindauer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Gottfried_Lindauer_-_Tamati_Waka_Nene_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Length (Size)": ["Medium"], "Type": ["Wavy / Flowing"], "Color": ["Gray / White"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Sequoyah (Henry Inman)",
+    "type": "Painting",
+    "photo": "/paintings/sequoyah-inman.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Henry_Inman_-_Sequoyah_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Sideburns"] }
+    }
+  },
+  {
+    "name": "Joseph Brant (Gilbert Stuart)",
+    "type": "Painting",
+    "photo": "/paintings/joseph-brant-stuart.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Joseph_Brant_by_Gilbert_Stuart_1786.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Muhammad Ali Pasha (David Wilkie)",
+    "type": "Painting",
+    "photo": "/paintings/muhammad-ali-pasha-wilkie.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Mehmet_Alí,_pachá_de_Egipto,_por_David_Wilkie.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] }
+    }
+  },
+  {
+    "name": "Portrait of a Lady (Raja Ravi Varma)",
+    "type": "Painting",
+    "photo": "/paintings/portrait-of-a-lady-ravi-varma.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Portrait_of_a_Lady_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Type": ["Sleek / Straight"], "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Empress Dowager Cixi (court portrait)",
+    "type": "Painting",
+    "photo": "/paintings/cixi-court-portrait.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:The_Portrait_of_the_Qing_Dynasty_Cixi_Imperial_Dowager_Empress_of_China_by_an_Imperial_Painter_3.JPG",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Type": ["Sleek / Straight"], "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Kamehameha I (Louis Choris)",
+    "type": "Painting",
+    "photo": "/paintings/kamehameha-i-choris.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Louis_Choris_(1795-1828)_-_Kamehameha,_King_of_the_Sandwich_Islands_by_Louis_Choris,_(Russian),_pen_and_watercolor.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Length (Size)": ["Short"], "Type": ["Sleek / Straight"], "Color": ["Gray / White"] }
+    }
   }
 ]
