@@ -149,23 +149,25 @@ image under `public/` once you have verified its license; otherwise an emoji sho
 (busts, heads, and standing figures). Only shape features and a stone or bronze colour
 proxy (`Skin Color`) are scored, because marble has no natural eye or hair colour. The
 feature values are estimates from the sculptures' appearance, not measurements, so treat
-them as approximate. Entries have no photos yet and show a 🗿 placeholder.
+them as approximate. Only a few have photos (public-domain Commons files with a credit
+link); the rest show a 🗿 placeholder.
 
 ## Painting look-alike
 
 **Painting look-alike** works like the statue option, scored against
 `public/paintings_characterization.json`: famous paintings whose face is clearly visible.
-The current list is a reliable subset of about 23 portraits, not the 1000 requested; the
-feature values are estimates from memory of each painting, not measurements. Entries have
-no photos yet and show a 🖼️ placeholder.
+The current list has 216 portraits, not the 1000 requested. Photos come from Wikimedia
+Commons (public domain or CC0) with a credit link; the features were checked against the
+images in a review pass, but they are still visual estimates, not measurements. Entries
+without a photo show a 🖼️ placeholder.
 
 ## Historic figure look-alike
 
 **Historic figure look-alike** works like the painting option, scored against
 `public/historic_figures_characterization.json`: 500 historic people who died 70+ years
 ago (1955 or earlier, a fixed cutoff). Each entry has a `died` year. The
-feature values and death years are estimates from memory, not measurements, and the photos
-are not yet filled in. Entries show a 🏛️ placeholder.
+feature values and death years are estimates from memory, not measurements. Most entries
+have a Wikimedia Commons photo with a credit link; the rest show a 🏛️ placeholder.
 
 ## Known people look-alike
 

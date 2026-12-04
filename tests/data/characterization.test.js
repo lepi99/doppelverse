@@ -183,6 +183,39 @@ describe('historic_figures_characterization.json (historic figures, died 1955 or
   });
 });
 
+describe.each([
+  ['cartoons', 'public/cartoons_characterization.json'],
+  ['statues', 'public/statues_characterization.json'],
+  ['paintings', 'public/paintings_characterization.json'],
+  ['historic_figures', 'public/historic_figures_characterization.json'],
+])('%s photos and credits', (dir, file) => {
+  const entries = read(file);
+  const withPhoto = entries.filter((entry) => entry.photo);
+
+  it('has some photos', () => {
+    expect(withPhoto.length).toBeGreaterThan(0);
+  });
+
+  it('points every photo at an existing file in its own folder, used by one entry only', () => {
+    const photos = withPhoto.map((entry) => entry.photo);
+    expect(new Set(photos).size).toBe(photos.length);
+    for (const entry of withPhoto) {
+      expect(entry.photo.startsWith(`/${dir}/`), `${entry.name}: ${entry.photo}`).toBe(true);
+      expect(existsSync(`public${entry.photo}`), `${entry.name}: ${entry.photo}`).toBe(true);
+    }
+  });
+
+  it('gives every photo a Wikimedia Commons file credit, and no credit without a photo', () => {
+    for (const entry of entries) {
+      if (!entry.photo) {
+        expect(entry.photo_credit, `${entry.name} has a credit but no photo`).toBeFalsy();
+        continue;
+      }
+      expect(entry.photo_credit, entry.name).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:\S+$/);
+    }
+  });
+});
+
 describe('humans_characterization.json (known people)', () => {
   const people = read('public/humans_characterization.json');
 
