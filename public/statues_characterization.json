@@ -1,0 +1,2548 @@
+[
+  {
+    "name": "Venus de Milo",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Doryphoros (Spear Bearer)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Augustus of Prima Porta",
+    "type": "Statue",
+    "photo": "/statues/augustus-of-prima-porta.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Antinous (Capitoline)",
+    "type": "Statue",
+    "photo": "/statues/antinous-capitoline.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Antinous_imperial_cult_Louvre_Ma1781.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Apollo Belvedere",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Hermes with the Infant Dionysus",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Laocoön and His Sons (Laocoön head)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Riace Warrior A",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Riace Warrior B",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Charioteer of Delphi",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Homer (Hellenistic bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Socrates (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Plato (Vatican bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Sophocles (Lateran bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Julius Caesar (Capitoline bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Commodus as Hercules (bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Dying Gaul (head)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Marcus Aurelius (equestrian statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Seated statue of Gudea",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Khafre (Chephren) statue",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Rahotep (statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Nofret (statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Seated Scribe",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Nefertiti bust",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Akhenaten Colossus",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Ramesses II Colossus (Memphis)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Hatshepsut (seated statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "David (Michelangelo)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Pietà (Michelangelo, St Peter's)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Moses (Michelangelo)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Rondanini Pietà",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "David (Donatello, bronze)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "David (Verrocchio, bronze)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Gattamelata (Donatello)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Bartolomeo Colleoni (Verrocchio)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Bernini David",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Louis XIV (Bernini bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "The Thinker (Rodin)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Statue of Liberty",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Christ the Redeemer (Rio de Janeiro)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Abraham Lincoln (Lincoln Memorial)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "George Washington (Houdon bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Voltaire (Houdon, seated)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Diderot (Houdon bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Psyche Revived by Cupid's Kiss (Canova)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Napoleon as Mars the Peacemaker (Canova)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Peter the Great (Bronze Horseman)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Alexander Pushkin (Moscow statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Winston Churchill (Parliament Square)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Nelson Mandela (Parliament Square)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Great Buddha of Kamakura",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Downturned"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Leshan Giant Buddha",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Downturned"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Vairocana Buddha (Longmen Grottoes)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Downturned"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Olmec colossal head (San Lorenzo)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Moai (Ahu Tongariki, Easter Island)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Ife bronze head",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Nok terracotta head",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Wide-set"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Bamberg Rider (Bamberg Cathedral)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Uta of Naumburg",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Smiling Angel of Reims",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Upturned"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Pericles (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Demosthenes (Vatican bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Aristotle (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Euripides (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Seneca the Younger (Naples bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Stubble"] }
+    }
+  },
+  {
+    "name": "Hippocrates (Roman bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Epicurus (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Golden Mask of Tutankhamun",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Mask of Agamemnon",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Alexander the Great (Pergamon bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Caracalla (Capitoline bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Stubble"] }
+    }
+  },
+  {
+    "name": "Septimius Severus (bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Cosimo I de' Medici (Bandinelli bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Pope Paul III (Guglielmo della Porta bronze)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Cardinal Scipione Borghese (Bernini bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Costanza Bonarelli (Bernini bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Cardinal Richelieu (Bernini bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Charles I of England (Bernini bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] }
+    }
+  },
+  {
+    "name": "Pope Urban VIII (Bernini bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Dante Alighieri (Florence, Santa Croce)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Mount Rushmore (Washington, Jefferson, Roosevelt, Lincoln)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Martin Luther King Jr. (Stone of Hope)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Thomas Jefferson (Jefferson Memorial)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Benjamin Franklin (Philadelphia statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Johann Wolfgang von Goethe (Weimar statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Friedrich Schiller (Weimar statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Johann Sebastian Bach (Leipzig statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Mahatma Gandhi (Parliament Square)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Queen Victoria (Marble Statue, Kensington)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Ludwig van Beethoven (Bonn monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Simón Bolívar (Caracas equestrian)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Benito Juárez (Mexico City monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Sor Juana Inés de la Cruz (Mexico City statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Sitting Bull (Bismarck, ND statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Pocahontas (Jamestown statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Florence Nightingale (London statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Frederick Douglass (Rochester statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Harriet Tubman (Auburn, NY statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Hadrian (Louvre bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Marcus Aurelius (Capitoline bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Livia Drusilla (Prima Porta bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Zeus of Otricoli (bust)",
+    "type": "Statue",
+    "photo": "/statues/zeus-of-otricoli-bust.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Zeus_Otricoli_Pio-Clementino_Inv257.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Dionysus (Hellenistic bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Lady of Elche (Iberian bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Lady of Baza (Iberian bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Terracotta Warrior (Xi'an)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Seated Buddha of Sarnath",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Olmec colossal head (La Venta, Head 1)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Brutus (Michelangelo bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Lorenzo de' Medici (Michelangelo tomb statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Donatello's St. George (Orsanmichele)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Joan of Arc (Reims statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Charles de Gaulle (Champs-Élysées statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Eleanor Roosevelt (Riverside Park statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Franklin D. Roosevelt (FDR Memorial, Washington)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Jean-Jacques Rousseau (Geneva statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Molière (Paris, Comédie-Française statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Émile Zola (Paris monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Johannes Gutenberg (Mainz monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Nicolaus Copernicus (Warsaw statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Galileo Galilei (Florence, Uffizi statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Leonardo da Vinci (Piazza della Scala, Milan)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Desiderius Erasmus (Rotterdam statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Frédéric Chopin (Warsaw, Łazienki Park)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Jan Hus (Prague, Old Town Square)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Hans Christian Andersen (Copenhagen, Rådhuspladsen)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Henrik Ibsen (Bergen statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Rembrandt van Rijn (Amsterdam, Rembrandtplein)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Caligula (Torlonia bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Cicero (Capitoline bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Virgil (Naples bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Ovid (Sulmona statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Petrarch (Padua statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Giovanni Boccaccio (Certaldo statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Miguel de Cervantes (Madrid, Plaza de España)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Wolfgang Amadeus Mozart (Salzburg statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Franz Schubert (Vienna, Stadtpark statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Antonín Dvořák (Prague, Dvořák monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Carlos Gardel (Buenos Aires, Abasto statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Pablo Neruda (Isla Negra statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Gabriela Mistral (Vicuña statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Trajan (Ostia bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Antoninus Pius (Vatican bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Nero (Torlonia bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Tiberius (Louvre bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Vespasian (Vatican bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Pompey the Great (Ny Carlsberg bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Scipio Africanus (Capitoline bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Cleopatra VII (Vatican bust)",
+    "type": "Statue",
+    "photo": "/statues/cleopatra-vii-vatican-bust.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Cleopatra_Bertin_Louvre_RF3717.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Sappho (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Herodotus (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Thucydides (Roman copy bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Archimedes (Naples bust)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Confucius (Qufu statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Mustafa Kemal Atatürk (Ankara statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Ho Chi Minh (Ho Chi Minh City statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Mark Twain (Hartford statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Franz Liszt (Budapest statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Johannes Brahms (Hamburg monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Giuseppe Verdi (Milan, Piazza Verdi)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Giacomo Puccini (Lucca statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Antonio Vivaldi (Venice statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "José Martí (Havana, Parque Central statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Giotto di Bondone (Florence, Uffizi statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Gautama Buddha (Gandharan head)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Saint Peter (Vatican bronze statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Robert Burns (Ayr statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "William Shakespeare (Stratford-upon-Avon statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Isaac Newton (Trinity College statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Charles Darwin (Shrewsbury statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Adam Smith (Edinburgh statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Oliver Cromwell (Westminster statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Emmeline Pankhurst (Westminster statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Sir Walter Scott (Edinburgh Scott Monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Fyodor Dostoevsky (Moscow statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Leo Tolstoy (Moscow statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Nikolai Gogol (Moscow statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Mikhail Lomonosov (Moscow statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Albert Einstein (Washington, Einstein Memorial)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Marie Curie (Warsaw statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Nikola Tesla (Belgrade statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Sigmund Freud (Vienna statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Johann Strauss II (Vienna, Stadtpark statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "Martin Luther (Worms Reformation Monument)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Ulrich Zwingli (Zürich statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "John Calvin (Geneva, Reformation Wall)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Immanuel Kant (Kaliningrad statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Alexander von Humboldt (Berlin, Humboldt University statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Sojourner Truth (Battle Creek statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Sun Yat-sen (Taipei, Sun Yat-sen Memorial Hall statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] }
+    }
+  },
+  {
+    "name": "José de San Martín (Buenos Aires equestrian statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Victor Hugo (Paris, Place Victor Hugo statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Jean de La Fontaine (Paris, Luxembourg Gardens statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Chiang Kai-shek (Taipei, Chiang Kai-shek Memorial Hall statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Vincent van Gogh (Zundert statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Jules Verne (Nantes statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Mother Teresa (Skopje statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Anne Frank (Frankfurt statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] }
+    }
+  },
+  {
+    "name": "Rumi (Konya, Mevlana statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Thomas Masaryk (Prague Castle statue)",
+    "type": "Statue",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  }
+]
