@@ -1,0 +1,2894 @@
+[
+  {
+    "name": "Mona Lisa (Leonardo da Vinci)",
+    "type": "Painting",
+    "photo": "/paintings/mona-lisa-leonardo-da-vinci.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Girl with a Pearl Earring (Vermeer)",
+    "type": "Painting",
+    "photo": "/paintings/girl-with-a-pearl-earring-vermeer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Bandaged Ear (van Gogh)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-with-bandaged-ear-van-gogh.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Self-Portrait_with_a_Bandaged_Ear_-_Vincent_van_Gogh.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Facial Hair": { "Type": ["Stubble"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Thorn Necklace (Frida Kahlo)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "American Gothic (Grant Wood)",
+    "type": "Painting",
+    "photo": "/paintings/american-gothic-grant-wood.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_(1930).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Self-Portrait (Albrecht Dürer, 1500)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Type": ["Wavy / Flowing"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "The Birth of Venus (Botticelli)",
+    "type": "Painting",
+    "photo": "/paintings/the-birth-of-venus-botticelli.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Long"], "Type": ["Wavy / Flowing"], "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Venus of Urbino (Titian)",
+    "type": "Painting",
+    "photo": "/paintings/venus-of-urbino-titian.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Tiziano's_Venere_di_Urbino_(from_The_History_BLog).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Infanta Margarita (Las Meninas, Velázquez)",
+    "type": "Painting",
+    "photo": "/paintings/infanta-margarita-las-meninas-velazquez.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Diego_Rodriguez_de_Silva_y_Velázquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Duchess of Alba (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Madame X (Sargent)",
+    "type": "Painting",
+    "photo": "/paintings/madame-x-sargent.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Sargent_MadameX.jpeg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Portrait of Adele Bloch-Bauer I (Klimt)",
+    "type": "Painting",
+    "photo": "/paintings/portrait-of-adele-bloch-bauer-i-klimt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt,_1907,_Adele_Bloch-Bauer_I,_Neue_Galerie_New_York.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Henry VIII (Holbein)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Red / Auburn"] }
+    }
+  },
+  {
+    "name": "The Laughing Cavalier (Frans Hals)",
+    "type": "Painting",
+    "photo": "/paintings/the-laughing-cavalier-frans-hals.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Frans_Hals_–_The_Laughing_Cavalier.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Athenaeum Portrait of George Washington (Gilbert Stuart)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Eleonora of Toledo with her son (Bronzino)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Man with a Glove (Titian)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Portrait of Baldassare Castiglione (Raphael)",
+    "type": "Painting",
+    "photo": "/paintings/portrait-of-baldassare-castiglione-raphael.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Baldassare_Castiglione,_by_Raffaello_Sanzio,_from_C2RMF_retouched.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Portrait of Federico da Montefeltro (Piero della Francesca)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Bacchus (Caravaggio)",
+    "type": "Painting",
+    "photo": "/paintings/bacchus-caravaggio.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Baco,_por_Caravaggio.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Type": ["Curly / Fluffy"], "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Jeanne Hébuterne (Modigliani)",
+    "type": "Painting",
+    "photo": "/paintings/jeanne-hebuterne-modigliani.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani,_1919,_Jeanne_Hébuterne,_oil_on_canvas,_91.4_x_73_cm,_Metropolitan_Museum_of_Art.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Almond-shaped"], "Placement": ["Close-set"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-portrait as David with the Head of Goliath (Caravaggio)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Sunflower (Van Dyck)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache", "Beard / Goatee"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Self-Portrait (Rembrandt, 1659, National Gallery London)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Aristotle with a Bust of Homer (Rembrandt)",
+    "type": "Painting",
+    "photo": "/paintings/aristotle-with-a-bust-of-homer-rembrandt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Average"], "Type": ["Wavy / Flowing"], "Color": ["Gray / White"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Philip IV of Spain (Velázquez, Prado)",
+    "type": "Painting",
+    "photo": "/paintings/philip-iv-of-spain-velazquez-prado.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Philip_IV_of_Spain.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Average"], "Type": ["Wavy / Flowing"], "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Juan de Pareja (Velázquez)",
+    "type": "Painting",
+    "photo": "/paintings/juan-de-pareja-velazquez.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Retrato_de_Juan_Pareja,_by_Diego_Velázquez.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Curly / Fluffy"], "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Dr. Arrieta (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Average"], "Type": ["Sleek / Straight"], "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Doña Isabel de Porcel (Goya)",
+    "type": "Painting",
+    "photo": "/paintings/dona-isabel-de-porcel-goya.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Doña_Isabel_de_Porcel_by_Francisco_de_Goya.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Curly / Fluffy"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Cropped Hair (Frida Kahlo)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Judith I (Klimt)",
+    "type": "Painting",
+    "photo": "/paintings/judith-i-klimt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Judith_1_(cropped).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Curly / Fluffy"], "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "The Ambassadors (Jean de Dinteville, Holbein)",
+    "type": "Painting",
+    "photo": "/paintings/the-ambassadors-jean-de-dinteville-holbein.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait (Raphael, c. 1506, Uffizi)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "La Fornarina (Raphael)",
+    "type": "Painting",
+    "photo": "/paintings/la-fornarina-raphael.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_La_Fornarina_(ca._1519-1520).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Ginevra de' Benci (Leonardo da Vinci)",
+    "type": "Painting",
+    "photo": "/paintings/ginevra-de-benci-leonardo-da-vinci.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Ginevra_de'_Benci_-_National_Gallery_of_Art.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Curly / Fluffy"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Lady with an Ermine (Leonardo da Vinci)",
+    "type": "Painting",
+    "photo": "/paintings/lady-with-an-ermine-leonardo-da-vinci.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Arnolfini Portrait (Jan van Eyck)",
+    "type": "Painting",
+    "photo": "/paintings/arnolfini-portrait-jan-van-eyck.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Average"], "Type": ["Sleek / Straight"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Man in a Red Turban (Jan van Eyck)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Stubble"] }
+    }
+  },
+  {
+    "name": "A Young Girl (Petrus Christus)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Portrait of a Man with an Arrow (Hans Memling)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Average"], "Type": ["Sleek / Straight"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Man in a Blue Sleeve (Titian)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Self-Portrait (El Greco, c. 1600)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Average"], "Type": ["Sleek / Straight"], "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Le Chapeau de Paille (Susanna Fourment, Rubens)",
+    "type": "Painting",
+    "photo": "/paintings/le-chapeau-de-paille-susanna-fourment-rubens.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Portrait_of_Susanna_Lunden_by_Peter_Paul_Rubens.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "The Merry Drinker (Frans Hals)",
+    "type": "Painting",
+    "photo": "/paintings/the-merry-drinker-frans-hals.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Frans_Hals_002.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Average"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "The Milkmaid (Vermeer)",
+    "type": "Painting",
+    "photo": "/paintings/the-milkmaid-vermeer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Hendrickje Stoffels (Rembrandt)",
+    "type": "Painting",
+    "photo": "/paintings/hendrickje-stoffels-rembrandt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Hendrickje_Stoffels_au_béret_de_velours_-_Rembrandt_-_Musée_du_Louvre_Peintures_INV_1751_;_MR_941_-_photo_2.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Madame Moitessier (Ingres)",
+    "type": "Painting",
+    "photo": "/paintings/madame-moitessier-ingres.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Dominique_Ingres_-_Mme_Moitessier.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Madame Récamier (David)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Curly / Fluffy"], "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Olympia (Manet)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Émile Zola (Manet)",
+    "type": "Painting",
+    "photo": "/paintings/emile-zola-manet.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Édouard_Manet_-_Emile_Zola.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Arrangement in Grey and Black No. 1 (Whistler's Mother)",
+    "type": "Painting",
+    "photo": "/paintings/arrangement-in-grey-and-black-no-1-whistler-s-mother.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Whistlers_Mother_high_res.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Average"], "Type": ["Sleek / Straight"], "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Madame Cézanne in a Red Armchair (Cézanne)",
+    "type": "Painting",
+    "photo": "/paintings/madame-cezanne-in-a-red-armchair-cezanne.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Madame_Cézanne_dans_un_fauteuil_rouge,_par_Paul_Cézanne.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Downturned"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Portrait of Dr. Gachet (van Gogh)",
+    "type": "Painting",
+    "photo": "/paintings/portrait-of-dr-gachet-van-gogh.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Bildnis_Doktor_Gachet.jpeg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Downturned"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Facial Hair": { "Type": ["Mustache", "Sideburns"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Portrait of Joseph Roulin (van Gogh)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Halo and Snake (Gauguin)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-with-halo-and-snake-gauguin.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Self-Portrait_with_Halo_and_Snake.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Pope Innocent X (Velázquez)",
+    "type": "Painting",
+    "photo": "/paintings/pope-innocent-x-velazquez.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Innocent_X_(by_Circle_of_Diego_Velázquez)_-_National_Gallery_of_Art.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Pope Julius II (Raphael)",
+    "type": "Painting",
+    "photo": "/paintings/pope-julius-ii-raphael.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Ritratto_di_Papa_Giulio_II_(National_Gallery,_London).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Gray / White"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Charles V with a Hound (Titian)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Cardinal Richelieu (Philippe de Champaigne)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Louis XIV (Rigaud)",
+    "type": "Painting",
+    "photo": "/paintings/louis-xiv-rigaud.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Portrait_of_Louis_XIV_of_France_in_Coronation_Robes_(by_Hyacinthe_Rigaud)_-_Louvre_Museum.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Marie Antoinette with a Rose (Vigée Le Brun)",
+    "type": "Painting",
+    "photo": "/paintings/marie-antoinette-with-a-rose-vigee-le-brun.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vigée-Lebrun_-_Marie-Antoinette_dit_«_à_la_Rose_»_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Type": ["Curly / Fluffy"], "Color": ["Gray / White"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait in a Straw Hat (Vigée Le Brun)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-in-a-straw-hat-vigee-le-brun.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vigée-Lebrun.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Madame de Pompadour (Boucher)",
+    "type": "Painting",
+    "photo": "/paintings/madame-de-pompadour-boucher.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Madame_de_Pompadour_1759_-_François_Boucher.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Mrs Siddons (Gainsborough)",
+    "type": "Painting",
+    "photo": "/paintings/mrs-siddons-gainsborough.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_015.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Gray / White"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "The Blue Boy (Gainsborough)",
+    "type": "Painting",
+    "photo": "/paintings/the-blue-boy-gainsborough.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_The_Blue_Boy_(c._1770).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Pinkie (Thomas Lawrence)",
+    "type": "Painting",
+    "photo": "/paintings/pinkie-thomas-lawrence.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Thomas_Lawrence_-_Sarah_Goodin_Barrett_Moulton,_Pinkie_(1794).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Type": ["Curly / Fluffy"], "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Thomas Carlyle (Whistler)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Cigarette (Munch)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-with-cigarette-munch.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Munch_SelfBurningCigarette.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Raised Bare Shoulder (Schiele)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Wally (Schiele)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Chaim Soutine (Modigliani)",
+    "type": "Painting",
+    "photo": "/paintings/chaim-soutine-modigliani.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Chaim_Soutine_(1917).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Dora Maar (Picasso)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "The Weeping Woman (Picasso)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Woman with a Hat (Matisse)",
+    "type": "Painting",
+    "photo": "/paintings/woman-with-a-hat-matisse.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Matisse-Woman-with-a-Hat.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Diego and I (Frida Kahlo)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Self-Portrait (Edward Hopper)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Woman with a Pearl Necklace (Vermeer)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Young Woman with a Water Pitcher (Vermeer)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "A Lady Writing (Vermeer)",
+    "type": "Painting",
+    "photo": "/paintings/lady-writing-a-letter-vermeer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_A_Lady_Writing_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Malle Babbe (Frans Hals)",
+    "type": "Painting",
+    "photo": "/paintings/malle-babbe-frans-hals.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Malle_Babbe_-_Gemäldegalerie_Berlin_-_5245583.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Pablo de Valladolid (Velázquez)",
+    "type": "Painting",
+    "photo": "/paintings/pablo-de-valladolid-velazquez.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Pablo_de_Valladolid,_por_Diego_Velázquez.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Duke of Wellington (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Girl with a Red Hat (Vermeer)",
+    "type": "Painting",
+    "photo": "/paintings/girl-with-a-red-hat-vermeer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Vermeer_-_Girl_with_a_Red_Hat.JPG",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Woman Holding a Balance (Vermeer)",
+    "type": "Painting",
+    "photo": "/paintings/woman-holding-a-balance-vermeer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Woman_Holding_a_Balance_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Girl Reading a Letter at an Open Window (Vermeer)",
+    "type": "Painting",
+    "photo": "/paintings/girl-reading-a-letter-at-an-open-window-vermeer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_van_Delft_-_Brieflezend_meisje_bij_het_venster_(ca._1657-59).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "The Lacemaker (Vermeer)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Saskia van Uylenburgh (Rembrandt)",
+    "type": "Painting",
+    "photo": "/paintings/saskia-van-uylenburgh-rembrandt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Halbfigur_einer_Frau_mit_Barett,_Saskia_van_Uylenburgh_-_Gemäldegalerie_Berlin_-_5139038.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait at 34 (Rembrandt)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Two Circles (Rembrandt)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-with-two-circles-rembrandt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Rembrandt_Self-portrait_(Kenwood).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Color": ["Gray / White"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Beret and Turned-Up Collar (Rembrandt)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-with-beret-and-turned-up-collar-rembrandt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Type": ["Curly / Fluffy"], "Color": ["Gray / White"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Titus Reading (Rembrandt)",
+    "type": "Painting",
+    "photo": "/paintings/titus-reading-rembrandt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmenszoon_van_Rijn_-_Titus_van_Rijn,_the_Artist’s_Son,_Reading_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Length (Size)": ["Medium"], "Type": ["Curly / Fluffy"], "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Maria Trip (Frans Hals)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Willem van Heythuysen (Frans Hals)",
+    "type": "Painting",
+    "photo": "/paintings/willem-van-heythuysen-frans-hals.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Frans_Hals_042.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Isaac Massa (Frans Hals)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Anne of Cleves (Holbein)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Sir Thomas More (Holbein)",
+    "type": "Painting",
+    "photo": "/paintings/sir-thomas-more-holbein.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Hans_Holbein,_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Thomas Cromwell (Holbein)",
+    "type": "Painting",
+    "photo": "/paintings/thomas-cromwell-holbein.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Cromwell,Thomas(1EEssex)01.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Erasmus (Holbein)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Charles I in Three Positions (Van Dyck)",
+    "type": "Painting",
+    "photo": "/paintings/charles-i-in-three-positions-van-dyck.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_Van_Dyck_-_Charles_I_(1600-49)_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Helena Fourment in a Fur Wrap (Rubens)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Louis-François Bertin (Ingres)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Madame Rivière (Ingres)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "The Desperate Man (Courbet)",
+    "type": "Painting",
+    "photo": "/paintings/the-desperate-man-courbet.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Le_Désespéré_(1843).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Boy Bitten by a Lizard (Caravaggio)",
+    "type": "Painting",
+    "photo": "/paintings/boy-bitten-by-a-lizard-caravaggio.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Boy_Bitten_by_a_Lizard.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Ranuccio Farnese (Titian)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Lodovico Capponi (Bronzino)",
+    "type": "Painting",
+    "photo": "/paintings/lodovico-capponi-bronzino.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Angelo_Bronzino_055.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Self-Portrait in a Convex Mirror (Parmigianino)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-in-a-convex-mirror-parmigianino.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Parmigianino_Selfportrait.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Hieronymus Holzschuher (Dürer)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "The Merchant Georg Gisze (Holbein)",
+    "type": "Painting",
+    "photo": "/paintings/the-merchant-georg-gisze-holbein.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Der_Kaufmann_Georg_Gisze_(1497-1562)_-_Gemäldegalerie_Berlin_-_5248570.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Battista Sforza (Piero della Francesca)",
+    "type": "Painting",
+    "photo": "/paintings/battista-sforza-piero-della-francesca.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Portraits_of_the_Duke_and_Duchess_of_Urbino,_Federico_da_Montefeltro_and_Battista_Sforza_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Blonde"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "The Milkmaid of Bordeaux (Goya)",
+    "type": "Painting",
+    "photo": "/paintings/the-milkmaid-of-bordeaux-goya.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Goya_MilkMaid.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Don Manuel Osorio Manrique de Zúñiga (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Ludovico Ariosto (Titian)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Old Man and His Grandson (Ghirlandaio)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Broad / Wide"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Simonetta Vespucci (Piero di Cosimo)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Condottiero (Antonello da Messina)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Young Man Holding a Medal (Botticelli)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Bindo Altoviti (Raphael)",
+    "type": "Painting",
+    "photo": "/paintings/bindo-altoviti-raphael.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Length (Size)": ["Long"], "Type": ["Wavy / Flowing"], "Color": ["Blonde"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Tommaso Inghirami (Raphael)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "La Bella (Titian)",
+    "type": "Painting",
+    "photo": "/paintings/la-bella-titian.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Tiziano_Vecellio_(Pieve_di_Cadore_1488-90_-_Venezia_1576)_-_Ritratto_di_gentildonna_(La_Bella)_-_18_-_Galleria_Palatina.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Blonde"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Flora (Titian)",
+    "type": "Painting",
+    "photo": "/paintings/flora-titian.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Flora_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Red / Auburn"] }
+    }
+  },
+  {
+    "name": "Philip II of Spain (Titian)",
+    "type": "Painting",
+    "photo": "/paintings/philip-ii-of-spain-titian.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Philip_II.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Laura de' Dianti (Titian)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Elizabeth I (Armada Portrait)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Red / Auburn"] }
+    }
+  },
+  {
+    "name": "Francis I of France (Jean Clouet)",
+    "type": "Painting",
+    "photo": "/paintings/francis-i-of-france-jean-clouet.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Jean_Clouet_-_Portrait_de_François_Ier_(1494-1547),_roi_de_France_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Jane Seymour (Holbein)",
+    "type": "Painting",
+    "photo": "/paintings/jane-seymour-holbein.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_Jane_Seymour,_Queen_of_England_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Christina of Denmark (Holbein)",
+    "type": "Painting",
+    "photo": "/paintings/christina-of-denmark-holbein.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Hans_the_Younger_Holbein_-_Christina_of_Denmark,_Duchess_of_Milan_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Catharina Hooft (Frans Hals)",
+    "type": "Painting",
+    "photo": "/paintings/catharina-hooft-frans-hals.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Hals,_Frans_-_Catharina_Hooft_mit_ihrer_Amme_-_Gemäldegalerie_Berlin.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Woman in Blue Reading a Letter (Vermeer)",
+    "type": "Painting",
+    "photo": "/paintings/woman-in-blue-reading-a-letter-vermeer.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Vermeer,_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Young Woman Powdering Herself (Seurat)",
+    "type": "Painting",
+    "photo": "/paintings/young-woman-powdering-herself-seurat.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Young_Woman_Powdering_Herself_Georges_Seurat.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Marchesa Elena Grimaldi (Van Dyck)",
+    "type": "Painting",
+    "photo": "/paintings/marchesa-elena-grimaldi-van-dyck.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Anthonis_van_Dyck_016.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Lady Elizabeth Thimbleby (Van Dyck)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Teresa Sureda (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Madame de Verninac (David)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Princesse de Broglie (Ingres)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Comtesse d'Haussonville (Ingres)",
+    "type": "Painting",
+    "photo": "/paintings/comtesse-d-haussonville-ingres.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_Comtesse_d'Haussonville_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Berthe Morisot with a Fan (Manet)",
+    "type": "Painting",
+    "photo": "/paintings/berthe-morisot-with-a-fan-manet.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_Manet_Lille_2918.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Mademoiselle Irène Cahen d'Anvers (Renoir)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Mrs Hugh Hammersley (Sargent)",
+    "type": "Painting",
+    "photo": "/paintings/mrs-hugh-hammersley-sargent.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Mrs_Hugh_Hammersley.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Lady Agnew of Lochnaw (Sargent)",
+    "type": "Painting",
+    "photo": "/paintings/lady-agnew-of-lochnaw-sargent.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_(1892).jpeg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Emilie Flöge (Klimt)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Gertrude Stein (Picasso)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Ambroise Vollard (Picasso)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Madame Matisse (The Green Stripe, Matisse)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Cosimo I de' Medici in Armour (Bronzino)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Ippolito de' Medici (Titian)",
+    "type": "Painting",
+    "photo": "/paintings/ippolito-de-medici-titian.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Portrait_of_Cardinal_Ippolito_de'_Medici_in_a_Hungarian_Costume_(by_Titian)_-_Palazzo_Pitti,_Florence.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Beard / Goatee", "Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Lucrezia Panciatichi (Bronzino)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Maddalena Doni (Raphael)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Agnolo Doni (Raphael)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Self-Portrait (Jacques-Louis David, 1794)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Spectacles (Chardin)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Gilles (Watteau)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Mademoiselle Charlotte du Val d'Ognes (Ingres)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "L'Arlésienne (Madame Ginoux, van Gogh)",
+    "type": "Painting",
+    "photo": "/paintings/l-arlesienne-madame-ginoux-van-gogh.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Van_gogh_-_L'Arlésienne_(portrait_of_Madame_Ginoux)_(1890)_Kroller_Muller_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] }
+    }
+  },
+  {
+    "name": "Patience Escalier (van Gogh)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Madame Roulin and Her Baby (van Gogh)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Grey Felt Hat (van Gogh)",
+    "type": "Painting",
+    "photo": "/paintings/self-portrait-with-grey-felt-hat-van-gogh.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Zelfportret_met_grijze_vilthoed_-_s0016V1962_-_Van_Gogh_Museum.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Père Tanguy (van Gogh)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Self-Portrait with Black Dog (Courbet)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Portrait of Modest Mussorgsky (Repin)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Girl with Peaches (Serov)",
+    "type": "Painting",
+    "photo": "/paintings/girl-with-peaches-serov.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Valentin_Serov_-_Девочка_с_персиками._Портрет_В.С.Мамонтовой_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Self-Portrait in a Green Bugatti (de Lempicka)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Sonja Knips (Klimt)",
+    "type": "Painting",
+    "photo": "/paintings/sonja-knips-klimt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Sonja_Knips_-_4403_-_Österreichische_Galerie_Belvedere.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Fritza Riedler (Klimt)",
+    "type": "Painting",
+    "photo": "/paintings/fritza-riedler-klimt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Fritza_Riedler_-_3379_-_Österreichische_Galerie_Belvedere.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Eduard Kosmack (Schiele)",
+    "type": "Painting",
+    "photo": "/paintings/eduard-kosmack-schiele.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Egon_Schiele_-_Eduard_Kosmack_-_4702_-_Österreichische_Galerie_Belvedere.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Cornelis van der Geest (Van Dyck)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Self-Portrait (Judith Leyster)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Perdita: Mary Robinson (Reynolds)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Georgiana, Duchess of Devonshire (Gainsborough)",
+    "type": "Painting",
+    "photo": "/paintings/georgiana-duchess-of-devonshire-gainsborough.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_Lady_Georgiana_Cavendish.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Queen Charlotte (Ramsay)",
+    "type": "Painting",
+    "photo": "/paintings/queen-charlotte-ramsay.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_Queen_Charlotte_(Indianapolis_Museum_of_Art).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Ellen Terry as Lady Macbeth (Sargent)",
+    "type": "Painting",
+    "photo": "/paintings/ellen-terry-as-lady-macbeth-sargent.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Ellen_Terry_as_Lady_Macbeth.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Mrs Richard Brinsley Sheridan (Gainsborough)",
+    "type": "Painting",
+    "photo": "/paintings/mrs-richard-brinsley-sheridan-gainsborough.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Mrs._Richard_Brinsley_Sheridan_.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Empress Josephine (Gérard)",
+    "type": "Painting",
+    "photo": "/paintings/empress-josephine-gerard.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Baron_François_Gérard_-_Joséphine_in_coronation_costume_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Marguerite Gachet at the Piano (van Gogh)",
+    "type": "Painting",
+    "photo": "/paintings/marguerite-gachet-at-the-piano-van-gogh.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Mademoiselle_Gachet_au_piano.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Adeline Ravoux (van Gogh)",
+    "type": "Painting",
+    "photo": "/paintings/adeline-ravoux-van-gogh.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Adeline_Ravoux_-_1958.31_-_Cleveland_Museum_of_Art.tif",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Mademoiselle Dihau at the Piano (Degas)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Yvette Guilbert (Toulouse-Lautrec)",
+    "type": "Painting",
+    "photo": "/paintings/yvette-guilbert-toulouse-lautrec.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_Yvette_Guilbert.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Red / Auburn"] }
+    }
+  },
+  {
+    "name": "Girl Arranging Her Hair (Cassatt)",
+    "type": "Painting",
+    "photo": "/paintings/girl-arranging-her-hair-cassatt.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_Girl_Arranging_Her_Hair_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Red / Auburn"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Dr. Pozzi at Home (Sargent)",
+    "type": "Painting",
+    "photo": "/paintings/dr-pozzi-at-home-sargent.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Pozzi,_Samuel_-_Par_Sargent.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Arrangement in Black: Lady Meux (Whistler)",
+    "type": "Painting",
+    "photo": "/paintings/arrangement-in-black-lady-meux-whistler.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Lady_Valerie_Maux01.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Hermine Gallia (Klimt)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Paul Guillaume (Modigliani)",
+    "type": "Painting",
+    "photo": "/paintings/paul-guillaume-modigliani.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Meijer de Haan (Gauguin)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Red / Auburn"] }
+    }
+  },
+  {
+    "name": "The Painter and His Pug (Hogarth)",
+    "type": "Painting",
+    "photo": "/paintings/the-painter-and-his-pug-hogarth.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:The_Painter_and_His_Pug_by_William_Hogarth.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Lady with a Squirrel and a Starling (Holbein)",
+    "type": "Painting",
+    "photo": "/paintings/lady-with-a-squirrel-and-a-starling-holbein.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Lady_with_a_Squirrel_by_Hans_Holbein_the_Younger_in_the_National_Gallery.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Long"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Marquesa de Pontejos (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "María Teresa de Vallabriga (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Ferdinand VII of Spain (Goya)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Jan Six (Rembrandt)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Antea (Parmigianino)",
+    "type": "Painting",
+    "photo": "/paintings/antea-parmigianino.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Antea_-_Parmigianino_-_Museo_di_Capodimonte_Q_108.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Pietro Aretino (Titian)",
+    "type": "Painting",
+    "photo": "/paintings/pietro-aretino-titian.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Portrait_of_Pietro_Aretino_(by_Titian)_-_The_Frick_Collection.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Brown"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Jacopo Strada (Titian)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  },
+  {
+    "name": "Portrait of Trabuc (van Gogh)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Wrinkled"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Isabella Brant (Rubens)",
+    "type": "Painting",
+    "photo": "/paintings/isabella-brant-rubens.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Isabella_Brant_as_Glycera_-_38.1616_-_Museum_of_Fine_Arts.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Olga in an Armchair (Picasso)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Jaime Sabartés (Picasso)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Deep-set"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Facial Hair": { "Type": ["Beard / Goatee"] },
+      "Hair": { "Color": ["Gray / White"] }
+    }
+  },
+  {
+    "name": "Greta Moll (Matisse)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Blonde"] }
+    }
+  },
+  {
+    "name": "Emma, Lady Hamilton as Ariadne (Romney)",
+    "type": "Painting",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Brown"] }
+    }
+  },
+  {
+    "name": "Ayuba Suleiman Diallo (William Hoare)",
+    "type": "Painting",
+    "photo": "/paintings/ayuba-suleiman-diallo-hoare.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:William_Hoare_of_Bath_-_Portrait_of_Ayuba_Suleiman_Diallo,_(1701-1773).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Ira Aldridge (Shevchenko)",
+    "type": "Painting",
+    "photo": "/paintings/ira-aldridge-shevchenko.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Portrait_of_Ira_Aldridge,_by_Taras_Shevchenko_(1858).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Hair": { "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Skin & Facial Texture": { "Skin Color": ["Dark"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "Sor Juana Inés de la Cruz (Miguel de Herrera)",
+    "type": "Painting",
+    "photo": "/paintings/sor-juana-ines-de-la-cruz.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Sor_Juana_Inés_de_la_Cruz,_1732_-_Fray_Miguel_de_Herrera.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Thin Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Light"], "Facial Texture": ["Smooth"] }
+    }
+  },
+  {
+    "name": "La Malinche (Donna Marina)",
+    "type": "Painting",
+    "photo": "/paintings/la-malinche.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:MOM_D093_Donna_Marina_(La_Malinche).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Skin & Facial Texture": { "Skin Color": ["Medium"], "Facial Texture": ["Smooth"] },
+      "Hair": { "Color": ["Black"] }
+    }
+  }
+]
