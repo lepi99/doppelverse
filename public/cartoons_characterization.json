@@ -1,0 +1,354 @@
+[
+  {
+    "name": "Gertie the Dinosaur",
+    "type": "Animal Cartoon",
+    "photo": "/cartoons/gertie-the-dinosaur.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Gertie_the_Dinosaur_poster.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Round"], "Placement": ["Wide-set"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Flat"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Angled / Prominent Profile (similar to dolichocephalic)"] }
+    }
+  },
+  {
+    "name": "Krazy Kat",
+    "type": "Animal Cartoon",
+    "photo": "/cartoons/krazy-kat.png",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Krazy_Kat_1.png",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Heart-shaped"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Wide-set"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Ears (hears)": { "Size": ["Large"], "Shape": ["Pointy"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Popeye",
+    "type": "Comic Strip",
+    "photo": "/cartoons/popeye.png",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Popeye_and_Olive_Oyl_-_First_shared_panel.png",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Square"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Deep-set"], "Placement": ["Close-set"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Straight"] },
+      "Jaw & Chin": { "Jawline Shape": ["Strong / Square"], "Chin": ["Prominent"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Olive Oyl",
+    "type": "Comic Strip",
+    "photo": "/cartoons/olive-oyl.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Olive_Oyl_1919.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Long"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Aquiline / Hooked (Prominent bridge)"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Prominent"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Average"], "Type": ["Sleek / Straight"], "Color": ["Black"] },
+      "Facial Hair": { "Type": ["Clean-shaven / No Facial Hair"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Angled / Prominent Profile (similar to dolichocephalic)"] }
+    }
+  },
+  {
+    "name": "Little Nemo",
+    "type": "Comic Strip",
+    "photo": "/cartoons/little-nemo.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Little_Nemo_1907-09-29.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Wide-set"], "Color": ["Light (Blue/Gray)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Brown"] },
+      "Ears (hears)": { "Size": ["Small"], "Shape": ["Rounded"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "The Yellow Kid",
+    "type": "Comic Strip",
+    "photo": "/cartoons/the-yellow-kid.jpeg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:YellowKid.jpeg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Wide-set"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Broad / Wide"], "Shape": ["Flat"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Hair": { "Length (Size)": ["Bald / No Hair"] },
+      "Ears (hears)": { "Size": ["Large"], "Shape": ["Detached earlobes"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Buster Brown",
+    "type": "Comic Strip",
+    "photo": "/cartoons/buster-brown.png",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Buster_Brown_alone_mod_color.png",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"], "Color": ["Light (Blue/Gray)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Blonde"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Brer Rabbit",
+    "type": "Storybook",
+    "photo": "/cartoons/brer-rabbit.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Brer_Rabbit_and_the_Tar_Baby.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Small"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Engaged / Intense look"] },
+      "Ears (hears)": { "Size": ["Large"], "Shape": ["Pointy"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Peter Rabbit",
+    "type": "Storybook",
+    "photo": "/cartoons/peter-rabbit.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:An-Original-Illustration-Of-Peter-Rabbit-From-1902-Author-Beatrix-Potter.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Button (Small and rounded)"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Ears (hears)": { "Size": ["Large"], "Shape": ["Pointy"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Puss in Boots",
+    "type": "Storybook",
+    "photo": "/cartoons/puss-in-boots.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Gertrude_Jekyll_-_Puss-in-Boots.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Wide-set"], "Color": ["Green/Hazel"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Facial Hair": { "Type": ["Mustache"] },
+      "Ears (hears)": { "Size": ["Small"], "Shape": ["Pointy"] },
+      "Expressive Face": { "Common Expressions": ["\"Puppy-dog eyes\" (raised inner eyebrow)"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Pinocchio",
+    "type": "Storybook",
+    "photo": "/cartoons/pinocchio.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Pinocchio.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Long"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Average"], "Type": ["Spiky"], "Color": ["Brown"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Natural smile-like appearance"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Max and Moritz",
+    "type": "Storybook",
+    "photo": "/cartoons/max-and-moritz.png",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Max_und_Moritz_(Busch)_029.png",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Close-set"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Wide"] },
+      "Hair": { "Length (Size)": ["Short"], "Density": ["Average"], "Type": ["Spiky"], "Color": ["Black"] },
+      "Ears (hears)": { "Size": ["Large"], "Shape": ["Pointy"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Engaged / Intense look"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Snow White",
+    "type": "Fairy Tale Princess",
+    "photo": "/cartoons/snow-white.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Grimms_Fairy_Tales_-_Snow_White_-_Anne_Anderson.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Eyelashes": { "Length (Size)": ["Long"], "Density (Sparse/Normal/Full)": ["Normal / Average"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Button (Small and rounded)"] },
+      "Cheeks & Cheekbones": { "Cheeks": ["Full / Round"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Sleek / Straight"], "Color": ["Black"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Natural smile-like appearance"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Cinderella",
+    "type": "Fairy Tale Princess",
+    "photo": "/cartoons/cinderella.png",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Frontispiece_from_Fairy_tales_of_Charles_Perrault_(Clarke,_1922).png",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Heart-shaped"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"], "Color": ["Light (Blue/Gray)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Natural smile-like appearance"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Sleeping Beauty (Briar Rose)",
+    "type": "Fairy Tale Princess",
+    "photo": "/cartoons/sleeping-beauty.png",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:The_sleeping_beauty_and_other_fairy_tales_-_inset_illustration_at_page_047.png",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"], "Color": ["Light (Blue/Gray)"] },
+      "Eyelashes": { "Length (Size)": ["Long"], "Density (Sparse/Normal/Full)": ["Full / Lush"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Narrow"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Blonde"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Rapunzel",
+    "type": "Fairy Tale Princess",
+    "photo": "/cartoons/rapunzel.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Otto_Ubbelohde_-_Rapunzel.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Round"], "Placement": ["Proportional"], "Color": ["Green/Hazel"] },
+      "Nose": { "Length": ["Short"], "Width": ["Medium"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Blonde"] },
+      "Ears (hears)": { "Size": ["Medium"], "Shape": ["Rounded"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "The Little Mermaid",
+    "type": "Fairy Tale Princess",
+    "photo": "/cartoons/little-mermaid.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Little_Mermaid_-_mermaids_treasures_-_Edmund_Dulac_for_Andersen.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Heart-shaped"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Wide-set"], "Color": ["Light (Blue/Gray)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Blonde"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Natural smile-like appearance"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Thumbelina",
+    "type": "Storybook",
+    "photo": "/cartoons/thumbelina.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Eleanor_Vere_Boyle_Thumbelina.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Round"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Wide-set"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Medium"], "Density": ["Average"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] },
+      "Ears (hears)": { "Size": ["Small"], "Shape": ["Rounded"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Princess Ozma",
+    "type": "Fairy Tale Princess",
+    "photo_credit": "",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Medium / Proportional"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Black"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Natural smile-like appearance"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Princess Irene",
+    "type": "Fairy Tale Princess",
+    "photo": "/cartoons/princess-irene.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:The_princess_and_the_goblin_(1920)_(14773193073).jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Round"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Button (Small and rounded)"] },
+      "Mouth": { "Shape & Size": ["Smile-like appearance"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Brown"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Scheherazade",
+    "type": "Fairy Tale Princess",
+    "photo": "/cartoons/scheherazade.jpg",
+    "photo_credit": "https://commons.wikimedia.org/wiki/File:Georges_Auriol_-_Scheherazade_-_2014.285_-_Cleveland_Museum_of_Art.jpg",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Oval"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Eyelashes": { "Length (Size)": ["Long"], "Density (Sparse/Normal/Full)": ["Full / Lush"] },
+      "Nose": { "Length": ["Medium / Proportional"], "Width": ["Medium"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Black"] },
+      "Jaw & Chin": { "Jawline Shape": ["Defined / V-shaped"], "Chin": ["Rounded"] },
+      "Expressive Face": { "Common Expressions": ["Engaged / Intense look"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  },
+  {
+    "name": "Badroulbadour",
+    "type": "Fairy Tale Princess",
+    "photo_credit": "",
+    "features": {
+      "Face/Head Shape": { "Shape": ["Heart-shaped"] },
+      "Eyes": { "Size": ["Large"], "Shape": ["Almond-shaped"], "Placement": ["Proportional"], "Color": ["Dark (Brown/Black)"] },
+      "Nose": { "Length": ["Short"], "Width": ["Narrow / Slender"], "Shape": ["Straight"] },
+      "Mouth": { "Shape & Size": ["Full Lips"] },
+      "Hair": { "Length (Size)": ["Long"], "Density": ["Thick / Dense"], "Type": ["Wavy / Flowing"], "Color": ["Black"] },
+      "Jaw & Chin": { "Jawline Shape": ["Rounded"], "Chin": ["Rounded"] },
+      "Cranio-Facial Angle": { "Profile Angle": ["Average / Proportional Profile"] }
+    }
+  }
+]
