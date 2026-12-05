@@ -4,6 +4,7 @@ import { fetchRecentMatches } from '../utils/matchQueries.js';
 import { storage } from '../firebaseConfig.js';
 import { deleteUploadedMatchImage, uploadMatchImage } from '../utils/storageUtils.js';
 import PersonPicker from '../components/PersonPicker.jsx';
+import PhotoPrivacyNotice from '../components/PhotoPrivacyNotice.jsx';
 import { Box, Typography, Divider, Card, CardContent, TextField, Button, FormControl, InputLabel, Select, MenuItem, Alert, CircularProgress } from '@mui/material';
 
 const emptyDetails = () => ({ knownFor: '', referenceUrl: '', tags: '' });
@@ -147,6 +148,7 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
             </Typography>
             <Divider sx={{ mb: 3 }} />
             {!userId && <Alert severity="info" sx={{ mb: 3 }}>Sign in to submit a doppel.</Alert>}
+            <PhotoPrivacyNotice mode="publish" sx={{ mb: 3 }} />
             {lookupLoading && <Alert severity="info" sx={{ mb: 3 }}>Loading existing people…</Alert>}
 
             <Box

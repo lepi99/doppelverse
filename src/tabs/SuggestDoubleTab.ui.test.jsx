@@ -50,6 +50,7 @@ describe('SuggestDoubleTab', () => {
     it('asks signed-out visitors to sign in and keeps submit disabled', async () => {
         render(<SuggestDoubleTab db={db} userId={null} authReady />);
         expect(screen.getByText('Sign in to submit a doppel.')).toBeInTheDocument();
+        expect(screen.getByTestId('photo-privacy-notice')).toHaveTextContent(/shown publicly/);
         expect(submitButton()).toBeDisabled();
         await waitFor(() => expect(screen.queryByText(/Loading existing people/)).not.toBeInTheDocument());
     });

@@ -7,6 +7,7 @@ import { deleteUploadedMatchImage, uploadMatchImage } from '../utils/storageUtil
 import { AI_IMAGE_MAX_DIMENSION, resizeImage } from '../utils/imageUtils.js';
 import { useObjectUrl } from '../hooks/useObjectUrl.js';
 import AnimalMatchResults from '../components/AnimalMatchResults.jsx';
+import PhotoPrivacyNotice from '../components/PhotoPrivacyNotice.jsx';
 import { ANIMAL_THEME_ID, CARTOON_THEME_ID, HISTORIC_THEME_ID, PAINTING_THEME_ID, PEOPLE_THEME_ID, STATUE_THEME_ID, findAnimalMatches, findCartoonMatches, findHistoricFigureMatches, findPaintingMatches, findPeopleMatches, findStatueMatches } from '../services/animalMatchService.js';
 import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Button, Alert, CircularProgress, Card, CardContent } from '@mui/material';
 
@@ -191,6 +192,7 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                         <Typography variant="body2" color="text.secondary" mb={2}>
                             A clear, front-facing photo gives the best result.
                         </Typography>
+                        <PhotoPrivacyNotice mode={localMode ? 'analyze' : 'save'} />
                         <Button variant="outlined" component="label" fullWidth sx={{ py: 1.25 }}>
                             {file ? 'Replace Photo' : 'Upload Your Photo'}
                             <input type="file" hidden accept="image/jpeg,image/png,image/webp" onChange={e => { setFile(e.target.files?.[0] || null); setError(null); setResult(null); setAnimalResult(null); }} />
