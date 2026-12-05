@@ -1,0 +1,4 @@
+# Firebase web API key from the initial commit of src/firebaseConfig.js. Firebase web
+# API keys are public client configuration (they ship in the browser bundle) and are
+# protected by Security Rules, App Check, and key restrictions, not by secrecy.
+6ac3e5bc99d58e64aaa33726bf8f5a9427f5188e:src/firebaseConfig.js:gcp-api-key:9
