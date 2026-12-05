@@ -242,6 +242,9 @@ npm --prefix functions run lint
 
 `npm run lint` checks the app (`src/`, `pages/`, scripts, tests) with ESLint,
 including the React hooks rules; the Cloud Functions have their own config.
+`npm test` runs two Vitest projects: fast node unit tests, and React Testing
+Library component tests (`src/**/*.ui.test.jsx`, jsdom) that mock Firebase.
+Run one with `npx vitest run --project unit` or `--project ui`.
 CI runs these checks, with the rules tests in a separate parallel job.
 `npm run test:rules` runs the Firestore and Storage security-rules tests against
 the Firebase emulators, which need Java (JDK 21+) and the Firebase CLI. CI pins
