@@ -235,13 +235,26 @@ service cloud.firestore {
         || (signedIn() && voteId.matches("^.*_" + request.auth.uid + "_(up|down|like)$"));
     }
 
+    // Reports are created by signed-in users (one per user and target) and closed by admins
+    // through the moderateReport Cloud Function.
     match /reports/{reportId} {
       allow read: if isAdmin() || isOwner(resource.data);
       allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          "id", "targetType", "targetId", "pairId", "targetLabel", "reason", "details", "status",
+          "createdBy", "createdAt", "updatedBy", "updatedAt"
+        ])
         && request.resource.data.id == reportId
+        && request.resource.data.targetType in ["pair", "comment"]
+        && request.resource.data.targetId is string
+        && request.resource.data.targetId.matches("^[A-Za-z0-9_-]{1,128}$")
+        && request.resource.data.pairId is string
+        && request.resource.data.pairId.matches("^[A-Za-z0-9_-]{1,128}$")
+        && reportId == request.resource.data.targetType + "_" + request.resource.data.targetId + "_" + request.auth.uid
         && request.resource.data.status == "open"
-        && request.resource.data.reason is string
-        && request.resource.data.reason.size() <= 2000
+        && request.resource.data.reason in ["inappropriate", "harassment", "privacy", "copyright", "spam", "other"]
+        && maxLen(request.resource.data, "targetLabel", 300)
+        && maxLen(request.resource.data, "details", 1000)
         && hasValidCreateAudit();
       allow update, delete: if isAdmin();
     }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
 import { getCollectionRef } from '../utils/firestoreUtils.js';
+import { isHiddenByModeration } from '../utils/moderation.js';
 import { pairPath, pairTitle, parseLocation, TAB_TITLES, tabPath } from '../utils/routes.js';
 
 /**
@@ -36,13 +37,13 @@ export function useRoute({ db, authReady, isAdmin }) {
 
     // Load the pair named by a /pair/:id URL.
     useEffect(() => {
-        if (!pendingPairId || !db) return undefined;
+        if (!pendingPairId || !db || !authReady) return undefined;
         if (selectedPair?.id === pendingPairId) return undefined;
         let cancelled = false;
         getDoc(doc(getCollectionRef(db), pendingPairId))
             .then((snapshot) => {
                 if (cancelled) return;
-                if (snapshot.exists()) {
+                if (snapshot.exists() && (isAdmin || !isHiddenByModeration(snapshot.data()))) {
                     setSelectedPair({ id: snapshot.id, ...snapshot.data() });
                     setPairError('');
                 } else {
@@ -59,11 +60,11 @@ export function useRoute({ db, authReady, isAdmin }) {
                 setPendingPairId(null);
             });
         return () => { cancelled = true; };
-    }, [db, pendingPairId, selectedPair?.id]);
+    }, [db, authReady, isAdmin, pendingPairId, selectedPair?.id]);
 
     // Admin-only tabs fall back to home once we know the user is not an admin.
     useEffect(() => {
-        if (authReady && !isAdmin && (activeTab === 'upload' || activeTab === 'visualize')) {
+        if (authReady && !isAdmin && (activeTab === 'upload' || activeTab === 'visualize' || activeTab === 'moderation')) {
             setActiveTabState('home');
             window.history.replaceState(null, '', tabPath('home'));
         }

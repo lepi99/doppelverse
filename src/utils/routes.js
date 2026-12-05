@@ -5,6 +5,7 @@ export const TAB_PATHS = Object.freeze({
     double: '/suggest',
     upload: '/admin/upload',
     visualize: '/admin/visualize',
+    moderation: '/admin/moderation',
 });
 
 export const TAB_TITLES = Object.freeze({
@@ -14,6 +15,7 @@ export const TAB_TITLES = Object.freeze({
     double: 'Suggest a doppel | Doppelverse',
     upload: 'Upload | Doppelverse',
     visualize: 'Visualize DB | Doppelverse',
+    moderation: 'Moderation | Doppelverse',
 });
 
 const PAIR_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;

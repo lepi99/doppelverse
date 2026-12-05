@@ -65,7 +65,7 @@ without a code change.
 The app is a static export served by Firebase Hosting. Views have shareable URLs
 handled client-side with the History API (`src/hooks/useRoute.js`,
 `src/utils/routes.js`): `/`, `/browse`, `/create`, `/suggest`, `/admin/upload`,
-`/admin/visualize`, and `/pair/<id>` (opens a pair's detail dialog). The back
+`/admin/visualize`, `/admin/moderation`, and `/pair/<id>` (opens a pair's detail dialog). The back
 button, deep links, and the pair dialog's **Share** button all use these URLs.
 
 Hosting rewrites `/pair/**` to the `pairPage` Cloud Function, which returns the
@@ -250,7 +250,7 @@ or legacy `doubles_ratings` document is only accepted together with the
 caller's own deterministic vote document, the total may only grow when the
 caller had no reaction before (so one user cannot add +1 repeatedly), and
 `votedBy` may only gain or lose the caller's own uid. Free-text fields have
-size limits (comments and reports 2000 characters, names and tags 200, entity
+size limits (comments 2000 characters, report details 1000, names and tags 200, entity
 `knownFor` 500, `referenceUrl` 2000). These are covered by
 `tests/rules/firestore.rules.test.js`.
 
@@ -261,6 +261,30 @@ code. Deploy Firestore rules, indexes, and Storage rules with:
 ```sh
 firebase deploy --only firestore,storage
 ```
+
+## Moderation and reports
+
+Signed-in users can **Report** a doppel (button in the pair dialog) or a comment
+(button on each comment from someone else). A report picks a reason and optional
+details and is stored in `reports` under the id `<targetType>_<targetId>_<uid>`, so a
+user can report a target only once; the Firestore rules check the id, the reason list,
+the field set, and the size limits.
+
+Admins get a **Moderation** tab (`/admin/moderation`) with the open reports, newest
+first (needs the `reports` `status` + `createdAt` index in `firestore.indexes.json`).
+**Dismiss** closes one report. **Remove doppel** / **Delete comment** calls the
+`moderateReport` Cloud Function, which requires the `admin` claim and, in one
+transaction, hides the pair (`moderation.status: "removed"` on the `pairs` and
+`doubles_ratings` documents, `isVisible: false` on the pair) or deletes the comment, and
+closes every open report about that target. Clients cannot write moderation fields.
+
+Removed pairs disappear from Home, Browse, and Suggest (filtered in the app, because
+Firestore rules cannot filter list queries), from `sitemap.xml`, and `pairPage` answers
+404 for them, so shared links stop previewing. Admins can still open one by its URL and
+see a warning. Raw Firestore reads still return the document, so the photos behind a
+removed pair stay in Storage until you delete them by hand.
+
+Deploy the new function together with the rules: `firebase deploy --only firestore,functions`.
 
 ## Validation
 

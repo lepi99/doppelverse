@@ -250,3 +250,58 @@ describe('users', () => {
     await assertFails(setDoc(doc(asUser('u2'), 'users/u1'), profile));
   });
 });
+
+describe('reports', () => {
+  const id = 'pair_p1_u1';
+  const report = (overrides = {}) => ({
+    id,
+    targetType: 'pair',
+    targetId: 'p1',
+    pairId: 'p1',
+    targetLabel: 'A vs. B',
+    reason: 'spam',
+    details: 'looks fake',
+    status: 'open',
+    ...audit('u1'),
+    ...overrides,
+  });
+
+  it('lets a signed-in user file a report about a pair or a comment', async () => {
+    await assertSucceeds(setDoc(doc(asUser('u1'), `reports/${id}`), report()));
+    await assertSucceeds(setDoc(doc(asUser('u1'), 'reports/comment_c1_u1'), report({
+      id: 'comment_c1_u1', targetType: 'comment', targetId: 'c1',
+    })));
+    await assertFails(setDoc(doc(asGuest(), `reports/${id}`), report()));
+  });
+
+  it('requires the deterministic id, a known reason and a valid target', async () => {
+    const db = asUser('u1');
+    await assertFails(setDoc(doc(db, 'reports/random'), report({ id: 'random' })));
+    await assertFails(setDoc(doc(db, `reports/${id}`), report({ reason: 'because' })));
+    await assertFails(setDoc(doc(db, `reports/${id}`), report({ targetType: 'photo' })));
+    await assertFails(setDoc(doc(db, `reports/${id}`), report({ status: 'resolved' })));
+    await assertFails(setDoc(doc(db, `reports/${id}`), report({ extra: 'field' })));
+    await assertFails(setDoc(doc(db, `reports/${id}`), report({ details: 'x'.repeat(1001) })));
+    await assertFails(setDoc(doc(asUser('u2'), `reports/${id}`), report()));
+  });
+
+  it('does not let a user report the same target twice or edit a report', async () => {
+    await seed(`reports/${id}`, report());
+    await assertFails(setDoc(doc(asUser('u1'), `reports/${id}`), report({ reason: 'other' })));
+    await assertFails(updateDoc(doc(asUser('u1'), `reports/${id}`), { status: 'dismissed' }));
+    await assertFails(deleteDoc(doc(asUser('u1'), `reports/${id}`)));
+  });
+
+  it('only shows a report to its author and admins', async () => {
+    await seed(`reports/${id}`, report());
+    await assertSucceeds(getDoc(doc(asUser('u1'), `reports/${id}`)));
+    await assertFails(getDoc(doc(asUser('u2'), `reports/${id}`)));
+    await assertFails(getDoc(doc(asGuest(), `reports/${id}`)));
+    await assertSucceeds(getDoc(doc(asUser('a1', { admin: true }), `reports/${id}`)));
+  });
+
+  it('lets admins close a report', async () => {
+    await seed(`reports/${id}`, report());
+    await assertSucceeds(updateDoc(doc(asUser('a1', { admin: true }), `reports/${id}`), { status: 'dismissed' }));
+  });
+});

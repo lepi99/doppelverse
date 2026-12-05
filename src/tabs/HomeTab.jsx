@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { onSnapshot, query, limit, orderBy } from 'firebase/firestore';
 import { getCollectionRef } from '../utils/firestoreUtils.js';
 import { fetchCommentCounts } from '../utils/matchQueries.js';
+import { withoutHiddenMatches } from '../utils/moderation.js';
 import MatchItem from '../components/MatchItem.jsx';
 import { Box, Card, CardContent, Typography, Alert, Chip, Stack } from '@mui/material';
 
@@ -28,7 +29,7 @@ const HomeTab = ({ db, onOpenPair, pairOpen = false }) => {
         const unsubscribeTop = onSnapshot(topDoublesQuery, (snapshot) => {
             let matches = [];
             snapshot.forEach((doc) => matches.push(doc.data()));
-            setTopDoubles(matches);
+            setTopDoubles(withoutHiddenMatches(matches));
             setError(null);
         }, (err) => {
             console.error("Top Doubles Listener Error:", err);
@@ -40,7 +41,7 @@ const HomeTab = ({ db, onOpenPair, pairOpen = false }) => {
         const unsubscribeRecent = onSnapshot(recentDoublesQuery, (snapshot) => {
             let matches = [];
             snapshot.forEach((doc) => matches.push(doc.data()));
-            setRecentDoubles(matches);
+            setRecentDoubles(withoutHiddenMatches(matches));
         }, (err) => {
             console.error("Recent Doubles Listener Error:", err);
             // Don't overwrite the main error

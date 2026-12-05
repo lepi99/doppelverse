@@ -26,6 +26,7 @@ describe('parseLocation', () => {
         expect(parseLocation('/suggest')).toEqual({ tab: 'double', pairId: null });
         expect(parseLocation('/admin/upload')).toEqual({ tab: 'upload', pairId: null });
         expect(parseLocation('/admin/visualize')).toEqual({ tab: 'visualize', pairId: null });
+        expect(parseLocation('/admin/moderation')).toEqual({ tab: 'moderation', pairId: null });
     });
 
     it('extracts pair ids', () => {

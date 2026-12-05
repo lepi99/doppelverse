@@ -46,6 +46,12 @@ export const TAB_THEMES = {
         mid: '#cffafe',
         background: 'linear-gradient(135deg, #f7feff 0%, #ecfeff 52%, #eff6ff 100%)',
     },
+    moderation: {
+        accent: '#dc2626',
+        soft: '#fef2f2',
+        mid: '#fee2e2',
+        background: 'linear-gradient(135deg, #fffafa 0%, #fef2f2 52%, #fff7ed 100%)',
+    },
 };
 
 // Order here is the order of the tab bar; adminOnly tabs are hidden for other users.
@@ -56,4 +62,5 @@ export const TABS = [
     { value: 'double', label: 'Suggest a Doppel', mobileLabel: 'Suggest', icon: '💡' },
     { value: 'upload', label: 'Upload', mobileLabel: 'Upload', icon: '📤', adminOnly: true },
     { value: 'visualize', label: 'Visualize DB', mobileLabel: 'Visualize', icon: '📊', adminOnly: true },
+    { value: 'moderation', label: 'Moderation', mobileLabel: 'Reports', icon: '🚩', adminOnly: true },
 ];

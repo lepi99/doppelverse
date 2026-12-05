@@ -7,7 +7,8 @@ const { sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount, refundedQuotaCou
 const faceVocabulary = require("./faceVocabulary.json");
 const { MIN_FEATURES, buildFaceSchema, buildFacePrompt, decodeFaceProfile, countFeatures } = require("./faceProfile");
 const { pairIdFromPath, renderPairHtml, renderNotFoundHtml } = require("./pageMeta");
-const { MAX_URLS, isListablePair, renderSitemap } = require("./siteFiles");
+const { MAX_URLS, isHiddenPair, isListablePair, renderSitemap } = require("./siteFiles");
+const { parseModerationRequest, isActionableReport, reportResolution, removedPairModeration } = require("./moderation");
 
 initializeApp();
 
@@ -286,6 +287,85 @@ async function callGemini({ prompt, imageBase64, mimeType, generationConfig }) {
   return text;
 }
 
+// Admin-only: closes a report and, for "remove", takes the reported content down. Moderation fields are
+// written here (Admin SDK) so clients can never hide or restore content themselves.
+exports.moderateReport = onCall(
+  { region: "us-central1", timeoutSeconds: 30, memory: "256MiB", maxInstances: 2, enforceAppCheck },
+  async (request) => {
+    requireSignIn(request, "Sign in to moderate reports.");
+    if (request.auth.token.admin !== true) {
+      throw new HttpsError("permission-denied", "Only admins can moderate reports.");
+    }
+    const parsed = parseModerationRequest(request.data);
+    if (!parsed.ok) {
+      throw new HttpsError("invalid-argument", parsed.message);
+    }
+
+    const { reportId, action, note } = parsed;
+    const uid = request.auth.uid;
+    const db = getFirestore();
+    const reportRef = db.collection("reports").doc(reportId);
+
+    const closedCount = await db.runTransaction(async (tx) => {
+      const reportSnap = await tx.get(reportRef);
+      if (!reportSnap.exists) {
+        throw new HttpsError("not-found", "That report no longer exists.");
+      }
+      const report = reportSnap.data();
+      if (report.status !== "open") {
+        throw new HttpsError("failed-precondition", "That report was already handled.");
+      }
+      if (!isActionableReport(report)) {
+        throw new HttpsError("failed-precondition", "That report has an unsupported target.");
+      }
+
+      // All reads come before any write. Removing content also closes every other open report about it.
+      const reports = [reportRef];
+      let targetWrites = [];
+      if (action === "remove") {
+        const siblings = await tx.get(
+          db.collection("reports")
+            .where("targetType", "==", report.targetType)
+            .where("targetId", "==", report.targetId)
+            .where("status", "==", "open"),
+        );
+        siblings.docs.filter((item) => item.id !== reportId).forEach((item) => reports.push(item.ref));
+
+        if (report.targetType === "pair") {
+          const refs = [
+            db.doc(`artifacts/${APP_ID}/public/data/doubles_ratings/${report.targetId}`),
+            db.collection("pairs").doc(report.targetId),
+          ];
+          const snaps = await Promise.all(refs.map((ref) => tx.get(ref)));
+          targetWrites = refs
+            .filter((ref, index) => snaps[index].exists)
+            .map((ref) => ({
+              ref,
+              data: {
+                ...removedPairModeration(uid, report.reason, FieldValue.serverTimestamp()),
+                ...(ref.parent.id === "pairs" ? { isVisible: false } : {}),
+              },
+            }));
+        }
+      }
+
+      for (const { ref, data } of targetWrites) {
+        tx.update(ref, data);
+      }
+      if (action === "remove" && report.targetType === "comment") {
+        tx.delete(db.collection("comments").doc(report.targetId));
+      }
+      for (const ref of reports) {
+        tx.update(ref, reportResolution(action, uid, note, FieldValue.serverTimestamp()));
+      }
+      return reports.length;
+    });
+
+    logger.info("Report moderated", { reportId, action, closedCount, by: uid });
+    return { closedCount };
+  },
+);
+
 // Serves /sitemap.xml: the public tabs plus every listable pair. Hosting caches the
 // response, so Firestore is only read once per cache window. (robots.txt is static:
 // Cloud Functions always answers 404 for that path.)
@@ -351,7 +431,7 @@ exports.pairPage = onRequest(
         : null;
 
       res.set("Content-Type", "text/html; charset=utf-8");
-      if (!snapshot || !snapshot.exists) {
+      if (!snapshot || !snapshot.exists || isHiddenPair(snapshot.data())) {
         res.set("Cache-Control", "public, max-age=60, s-maxage=60").status(404)
           .send(renderNotFoundHtml(shell));
         return;

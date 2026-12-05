@@ -9,6 +9,7 @@ import CreateDoubleTab from './tabs/CreateDoubleTab.jsx';
 import SuggestDoubleTab from './tabs/SuggestDoubleTab.jsx';
 import CharacterUploader from './components/CharacterUploader.jsx';
 import VisualizeTab from './tabs/VisualizeTab.jsx';
+import ModerationTab from './tabs/ModerationTab.jsx';
 import Auth from './components/Auth.jsx';
 import Logo from './components/Logo.jsx';
 import TabBar from './components/TabBar.jsx';
@@ -51,6 +52,8 @@ const App = () => {
                 return <CharacterUploader {...tabProps} />;
             case 'visualize':
                 return <VisualizeTab {...tabProps} />;
+            case 'moderation':
+                return <ModerationTab {...tabProps} />;
             default:
                 return <HomeTab {...tabProps} />;
         }

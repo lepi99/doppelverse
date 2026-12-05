@@ -26,7 +26,9 @@ import {
 } from '@mui/material';
 import { getNormalizedCollectionRef, handleVote } from '../utils/firestoreUtils.js';
 import { COLLECTIONS, newAuditFields } from '../utils/firestoreSchema.js';
+import { isHiddenByModeration } from '../utils/moderation.js';
 import { pairPath } from '../utils/routes.js';
+import ReportDialog from './ReportDialog.jsx';
 
 const VOTE_OPTIONS = [
     { type: 'like', label: 'Like', icon: '👍', reactionType: 'like' },
@@ -42,6 +44,7 @@ const PairDetailDialog = ({ match, open, onClose, db, userId }) => {
     const [votes, setVotes] = useState(match?.votes || 0);
     const [votedType, setVotedType] = useState(null);
     const [shareStatus, setShareStatus] = useState('');
+    const [reportTarget, setReportTarget] = useState(null);
 
     useEffect(() => {
         if (!open || !db || !match?.id) return undefined;
@@ -158,6 +161,7 @@ const PairDetailDialog = ({ match, open, onClose, db, userId }) => {
     };
 
     return (
+        <>
         <Dialog open={open} onClose={onClose} fullWidth maxWidth="md" scroll="paper">
             <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
                 <Box>
@@ -166,10 +170,23 @@ const PairDetailDialog = ({ match, open, onClose, db, userId }) => {
                 </Box>
                 <Stack direction="row" spacing={1} alignItems="center">
                     <Button size="small" variant="outlined" onClick={sharePair}>{shareStatus || 'Share'}</Button>
+                    <Button
+                        size="small"
+                        variant="outlined"
+                        color="inherit"
+                        disabled={!userId}
+                        title={userId ? undefined : 'Sign in to report'}
+                        onClick={() => setReportTarget({ targetType: 'pair', targetId: match.id, pairId: match.id, label: title })}
+                    >
+                        Report
+                    </Button>
                     <IconButton aria-label="Close pair details" onClick={onClose}>×</IconButton>
                 </Stack>
             </DialogTitle>
             <DialogContent dividers>
+                {isHiddenByModeration(match) && (
+                    <Alert severity="warning" sx={{ mb: 2 }}>This doppel was removed by moderators and is only visible to admins.</Alert>
+                )}
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}>
                     <Box>
                         <Box component="img" src={firstImage} alt={match.celebrityName} sx={{ width: '100%', height: 320, objectFit: 'cover', borderRadius: 2, bgcolor: 'grey.100' }} />
@@ -239,9 +256,25 @@ const PairDetailDialog = ({ match, open, onClose, db, userId }) => {
                     {comments.map(item => (
                         <Box key={item.id} sx={{ p: 2, borderRadius: 2, bgcolor: 'grey.50', border: '1px solid', borderColor: 'divider' }}>
                             <Typography variant="body2">{item.body}</Typography>
-                            <Typography variant="caption" color="text.secondary">
-                                {item.createdAt?.toDate ? item.createdAt.toDate().toLocaleString() : 'Just now'}
-                            </Typography>
+                            <Stack direction="row" alignItems="center" justifyContent="space-between">
+                                <Typography variant="caption" color="text.secondary">
+                                    {item.createdAt?.toDate ? item.createdAt.toDate().toLocaleString() : 'Just now'}
+                                </Typography>
+                                {userId && item.createdBy !== userId && (
+                                    <Button
+                                        size="small"
+                                        color="inherit"
+                                        onClick={() => setReportTarget({
+                                            targetType: 'comment',
+                                            targetId: item.id,
+                                            pairId: match.id,
+                                            label: item.body,
+                                        })}
+                                    >
+                                        Report
+                                    </Button>
+                                )}
+                            </Stack>
                         </Box>
                     ))}
                 </Stack>
@@ -265,6 +298,8 @@ const PairDetailDialog = ({ match, open, onClose, db, userId }) => {
                 {commentError && <Alert severity="error" sx={{ mt: 2 }}>{commentError}</Alert>}
             </DialogContent>
         </Dialog>
+        <ReportDialog target={reportTarget} db={db} userId={userId} onClose={() => setReportTarget(null)} />
+        </>
     );
 };
 

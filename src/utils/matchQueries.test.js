@@ -47,6 +47,20 @@ describe('fetchMatchesPage', () => {
         expect(result.matches).toHaveLength(2);
     });
 
+    it('drops moderated matches but still pages from the last fetched document', async () => {
+        mocks.getDocs.mockResolvedValue({
+            docs: [
+                { id: 'a', data: () => ({ id: 'a', moderation: { status: 'removed' } }) },
+                { id: 'b', data: () => ({ id: 'b', moderation: { status: 'pending' } }) },
+                { id: 'c', data: () => ({ id: 'c' }) },
+            ],
+        });
+        const result = await fetchMatchesPage({}, { pageSize: 2 });
+        expect(result.matches.map(match => match.id)).toEqual(['b']);
+        expect(result.hasMore).toBe(true);
+        expect(result.cursor.id).toBe('b');
+    });
+
     it('applies theme filter, sort order, and cursor', async () => {
         mocks.getDocs.mockResolvedValue(docsOf(0));
         const cursor = { id: 'last' };

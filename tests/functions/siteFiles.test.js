@@ -38,6 +38,16 @@ describe('isListablePair', () => {
     });
 });
 
+describe('isHiddenPair', () => {
+    it('treats rejected, removed and hidden pairs as hidden', () => {
+        for (const status of ['rejected', 'removed', 'hidden']) {
+            expect(siteFiles.isHiddenPair({ moderation: { status } })).toBe(true);
+        }
+        expect(siteFiles.isHiddenPair({ moderation: { status: 'approved' } })).toBe(false);
+        expect(siteFiles.isHiddenPair({})).toBe(false);
+    });
+});
+
 describe('renderRobots', () => {
     it('points to the sitemap and blocks admin paths', () => {
         const robots = renderRobots('https://site.example/');

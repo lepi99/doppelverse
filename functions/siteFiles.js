@@ -6,8 +6,12 @@ const HIDDEN_STATUSES = new Set(["rejected", "removed", "hidden"]);
 // The sitemap protocol allows at most 50,000 URLs per file.
 const MAX_URLS = 50000;
 
+function isHiddenPair(data) {
+  return HIDDEN_STATUSES.has(data?.moderation?.status);
+}
+
 function isListablePair(id, data) {
-  return PAIR_ID_PATTERN.test(id) && !HIDDEN_STATUSES.has(data?.moderation?.status);
+  return PAIR_ID_PATTERN.test(id) && !isHiddenPair(data);
 }
 
 function lastModified(timestamp) {
@@ -45,4 +49,4 @@ function renderRobots(siteUrl) {
   ].join("\n");
 }
 
-module.exports = { STATIC_PATHS, MAX_URLS, isListablePair, renderSitemap, renderRobots };
+module.exports = { STATIC_PATHS, MAX_URLS, isHiddenPair, isListablePair, renderSitemap, renderRobots };

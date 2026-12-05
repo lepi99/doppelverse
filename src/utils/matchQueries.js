@@ -1,5 +1,6 @@
 import { collection, getCountFromServer, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore';
 import { getCollectionRef } from './firestoreUtils.js';
+import { withoutHiddenMatches } from './moderation.js';
 
 export const PAGE_SIZE = 24;
 export const CHARACTERS_PAGE_SIZE = 48;
@@ -25,7 +26,7 @@ export async function fetchMatchesPage(db, { themeId = 'all', sortBy = 'votes', 
     const snapshot = await getDocs(query(getCollectionRef(db), ...constraints));
     const page = snapshot.docs.slice(0, pageSize);
     return {
-        matches: page.map(item => item.data()),
+        matches: withoutHiddenMatches(page.map(item => item.data())),
         cursor: page.length ? page[page.length - 1] : cursor,
         hasMore: snapshot.docs.length > pageSize,
     };
@@ -38,7 +39,7 @@ export async function fetchMatchesPage(db, { themeId = 'all', sortBy = 'votes', 
  */
 export async function fetchRecentMatches(db, maxCount = RECENT_MATCHES_LIMIT) {
     const snapshot = await getDocs(query(getCollectionRef(db), orderBy('timestamp', 'desc'), limit(maxCount)));
-    return snapshot.docs.map(item => item.data());
+    return withoutHiddenMatches(snapshot.docs.map(item => item.data()));
 }
 
 /**
