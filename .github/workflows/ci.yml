@@ -7,12 +7,38 @@ on:
 permissions:
   contents: read
 
+# Cancel superseded runs of the same branch or PR.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned so emulator behavior does not change under us; bump deliberately.
+  FIREBASE_TOOLS_VERSION: 14.17.0
+
 jobs:
   test:
+    name: Lint, unit tests, build
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_FIREBASE_API_KEY: ci-placeholder
       NEXT_PUBLIC_FIREBASE_PROJECT_ID: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm --prefix functions ci
+      - run: npm run lint
+      - run: npm --prefix functions run lint
+      - run: npm test
+      - run: npm run build
+
+  rules:
+    name: Firestore and Storage rules
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,8 +50,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
-      - run: npm --prefix functions ci
-      - run: npm test
-      - run: npm --prefix functions run lint
-      - run: npm run build
-      - run: npx --yes firebase-tools@latest --version && npx --yes firebase-tools@latest emulators:exec --only firestore,storage --project demo-doppelverse "npx vitest run --config vitest.rules.config.mjs"
+      - run: >-
+          npx --yes firebase-tools@${{ env.FIREBASE_TOOLS_VERSION }} emulators:exec
+          --only firestore,storage --project demo-doppelverse
+          "npx vitest run --config vitest.rules.config.mjs"

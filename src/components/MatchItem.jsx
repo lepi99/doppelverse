@@ -3,7 +3,7 @@ import { collection, doc, getDoc } from 'firebase/firestore';
 import { handleVote } from '../utils/firestoreUtils.js';
 import { isPlainLeftClick, pairPath } from '../utils/routes.js';
 import { useFirebase } from '../hooks/useFirebase.js';
-import { Card, CardContent, Typography, Chip, Box, Stack, Button, Divider } from '@mui/material';
+import { Card, Typography, Chip, Box, Stack, Button, Divider } from '@mui/material';
 
 
 /**

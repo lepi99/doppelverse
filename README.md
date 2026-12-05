@@ -233,14 +233,19 @@ firebase deploy --only firestore,storage
 Run the automated checks before deployment:
 
 ```sh
+npm run lint
 npm test
 npm run test:rules
 npm run build
 npm --prefix functions run lint
 ```
 
+`npm run lint` checks the app (`src/`, `pages/`, scripts, tests) with ESLint,
+including the React hooks rules; the Cloud Functions have their own config.
+CI runs these checks, with the rules tests in a separate parallel job.
 `npm run test:rules` runs the Firestore and Storage security-rules tests against
-the Firebase emulators, which need Java (JDK 21+) and the Firebase CLI.
+the Firebase emulators, which need Java (JDK 21+) and the Firebase CLI. CI pins
+the CLI version in `.github/workflows/ci.yml` (`FIREBASE_TOOLS_VERSION`).
 
 Environment files are ignored by Git. A GitHub Actions secret scan runs on
 pushes and pull requests to help catch credentials before merging.

@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
+    "lint": "eslint .",
     "test:rules": "firebase emulators:exec --only firestore,storage --project demo-doppelverse \"vitest run --config vitest.rules.config.mjs\""
   },
   "dependencies": {
@@ -23,7 +24,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@firebase/rules-unit-testing": "^4.0.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^15.15.0",
     "next": "^16.5.0",
     "sharp": "^0.35.6",
     "vitest": "^5.1.2"
