@@ -279,7 +279,9 @@ export const saveUserSuggestedMatch = async (db, userId, authReady, firstPerson,
                     pairId: matchId,
                     url,
                     role,
-                    storagePath: null,
+                    storagePath: role === 'entityA'
+                        ? thumbnails.famousStoragePath || null
+                        : thumbnails.candidateStoragePath || null,
                     featureProfile: normalizeFeatureScores(
                         role === 'entityA'
                             ? firstPerson.featureProfile

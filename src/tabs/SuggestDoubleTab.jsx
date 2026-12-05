@@ -86,12 +86,14 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
                 uploadedImages.push(uploaded);
                 firstImageUrl = uploaded.url;
                 thumbnails.famous = uploaded.thumbUrl;
+                thumbnails.famousStoragePath = uploaded.storagePath;
             }
             if (fileB) {
                 const uploaded = await uploadMatchImage(storage, userId, fileB, 'person-two');
                 uploadedImages.push(uploaded);
                 secondImageUrl = uploaded.url;
                 thumbnails.candidate = uploaded.thumbUrl;
+                thumbnails.candidateStoragePath = uploaded.storagePath;
             }
 
             const firstPerson = buildPerson(firstName, firstDetails);

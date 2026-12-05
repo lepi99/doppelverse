@@ -190,7 +190,11 @@ describe('saveUserSuggestedMatch', () => {
       'https://example.com/ada.jpg',
       'celebrity',
       'Pioneers, Women in tech',
-      'A convincing look-alike pair.'
+      'A convincing look-alike pair.',
+      {
+        famousStoragePath: 'matches/user-1/ada.jpg',
+        candidateStoragePath: 'matches/user-1/grace.jpg',
+      }
     );
 
     const writtenPaths = firestoreMock.writes.map(write => write.ref.path);
@@ -216,6 +220,14 @@ describe('saveUserSuggestedMatch', () => {
       featureScores: {},
       moderation: { status: 'pending' },
     });
+    expect(
+      firestoreMock.writes
+        .filter(write => write.ref.path.startsWith('photos/'))
+        .map(write => write.data.storagePath)
+    ).toEqual(expect.arrayContaining([
+      'matches/user-1/ada.jpg',
+      'matches/user-1/grace.jpg',
+    ]));
   });
 
   describe('combined vote totals', () => {

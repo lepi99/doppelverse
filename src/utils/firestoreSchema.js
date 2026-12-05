@@ -10,7 +10,7 @@ export const COLLECTIONS = Object.freeze({
     tags: 'tags',
 });
 
-export const VOTE_TYPES = Object.freeze(['up', 'down', 'like']);
+export const VOTE_TYPES = Object.freeze(['up', 'like']);
 export const FEATURE_SCHEMA_VERSION = 1;
 export const FEATURE_KEYS = Object.freeze([
     'headShape',

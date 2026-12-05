@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+    VOTE_TYPES,
     calculatePairFeatureScores,
     entityIdForName,
     normalizeEntityName,
@@ -20,6 +21,7 @@ describe('normalized Firestore identifiers', () => {
     });
 
     it('creates stable photo and vote IDs', () => {
+        expect(VOTE_TYPES).toEqual(['up', 'like']);
         expect(photoIdFor('entity-1', 'https://example.com/photo.jpg'))
             .toBe(photoIdFor('entity-1', 'https://example.com/photo.jpg'));
         expect(voteDocumentId('pair', 'pair-1', 'user-1', 'up'))

@@ -224,7 +224,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.id == voteId
         && request.resource.data.userId == request.auth.uid
-        && request.resource.data.type in ["up", "down", "like"]
+        && request.resource.data.type in ["up", "like"]
         && request.resource.data.targetType in ["pair", "legacyMatch"]
         && voteId == request.resource.data.targetType + "_" + request.resource.data.targetId
           + "_" + request.resource.data.userId + "_" + request.resource.data.type
