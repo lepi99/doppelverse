@@ -58,7 +58,7 @@ bundle.
 
 Gemini calls time out after 25 seconds and are retried once (with backoff) on
 timeouts, network errors, 429s, and 5xx responses. The model defaults to
-`gemini-2.5-flash`; set the `GEMINI_MODEL` function parameter to change it
+`gemini-3.5-flash-lite`; set the `GEMINI_MODEL` function parameter to change it
 without a code change.
 ## Routing and link previews
 

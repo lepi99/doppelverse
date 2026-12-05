@@ -19,7 +19,7 @@ const dailyLimit = defineInt("FIND_DOPPEL_DAILY_LIMIT", { default: 20 });
 const siteUrl = defineString("SITE_URL", { default: "https://doppelverse.web.app" });
 const APP_ID = "default-double-finder-app";
 // Gemini model used for matching; override with the GEMINI_MODEL function parameter.
-const geminiModel = defineString("GEMINI_MODEL", { default: "gemini-2.5-flash" });
+const geminiModel = defineString("GEMINI_MODEL", { default: "gemini-3.5-flash-lite" });
 // Two attempts of up to 25s plus backoff stay inside the 60s callable timeout.
 const GEMINI_ATTEMPTS = 2;
 const GEMINI_TIMEOUT_MS = 25 * 1000;
