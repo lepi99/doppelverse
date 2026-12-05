@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { deleteDoc, doc, getDoc, setDoc, setLogLevel, Timestamp, updateDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, setDoc, setLogLevel, Timestamp, updateDoc, writeBatch } from 'firebase/firestore';
 
 let env;
 
@@ -101,12 +101,91 @@ describe('legacy doubles_ratings', () => {
     await assertFails(setDoc(doc(asUser('u1'), `${path}-bad`), { ...match, id: 'm1-bad', votes: 5 }));
   });
 
-  it('allows a single vote increment but not larger jumps or other fields', async () => {
+  const voteDoc = (type) => ({
+    id: `legacyMatch_m1_u2_${type}`,
+    userId: 'u2',
+    type,
+    targetType: 'legacyMatch',
+    targetId: 'm1',
+    ...audit('u2'),
+  });
+  const castVote = (db, type, counts, extra = {}) => {
+    const batch = writeBatch(db);
+    batch.set(doc(db, `votes/legacyMatch_m1_u2_${type}`), voteDoc(type));
+    batch.update(doc(db, path), { votes: 1, votedBy: ['u2'], voteCounts: counts, ...extra });
+    return batch.commit();
+  };
+
+  it('allows one increment backed by the caller\'s own vote doc', async () => {
+    await seed(path, match);
+    await assertSucceeds(castVote(asUser('u2'), 'up', { ...noVotes, up: 1 }));
+  });
+
+  it('rejects counter changes without a vote doc, larger jumps, or other fields', async () => {
     await seed(path, match);
     const db = asUser('u2');
-    await assertSucceeds(updateDoc(doc(db, path), { votes: 1, voteCounts: { ...noVotes, up: 1 } }));
-    await assertFails(updateDoc(doc(db, path), { votes: 1, voteCounts: { ...noVotes, up: 5 } }));
+    await assertFails(updateDoc(doc(db, path), { votes: 1, voteCounts: { ...noVotes, up: 1 } }));
+    await assertFails(castVote(db, 'up', { ...noVotes, up: 5 }));
     await assertFails(updateDoc(doc(db, path), { creatorId: 'u2' }));
+  });
+
+  it('rejects a second increment from a user who already reacted', async () => {
+    await seed(path, { ...match, votes: 1, votedBy: ['u2'], voteCounts: { ...noVotes, up: 1 } });
+    await seed('votes/legacyMatch_m1_u2_up', voteDoc('up'));
+    await assertFails(updateDoc(doc(asUser('u2'), path), { votes: 2, voteCounts: { ...noVotes, up: 2 } }));
+  });
+
+  it('lets a user switch reaction without changing the total', async () => {
+    await seed(path, { ...match, votes: 1, votedBy: ['u2'], voteCounts: { ...noVotes, up: 1 } });
+    await seed('votes/legacyMatch_m1_u2_up', voteDoc('up'));
+    const db = asUser('u2');
+    const batch = writeBatch(db);
+    batch.delete(doc(db, 'votes/legacyMatch_m1_u2_up'));
+    batch.set(doc(db, 'votes/legacyMatch_m1_u2_like'), voteDoc('like'));
+    batch.update(doc(db, path), { votedBy: [], voteCounts: { ...noVotes, like: 1 } });
+    await assertSucceeds(batch.commit());
+  });
+
+  it('does not let a voter add other uids to votedBy', async () => {
+    await seed(path, match);
+    await assertFails(castVote(asUser('u2'), 'up', { ...noVotes, up: 1 }, { votedBy: ['u2', 'u3'] }));
+  });
+});
+
+describe('pairs voting', () => {
+  const pair = { id: 'p1', entityAId: 'a', entityBId: 'b', entityIds: ['a', 'b'], ...audit('u1'), voteCounts: noVotes };
+  const reaction = (uid, type) => ({
+    id: `pair_p1_${uid}_${type}`,
+    userId: uid,
+    type,
+    targetType: 'pair',
+    targetId: 'p1',
+    ...audit(uid),
+  });
+  const bump = (db, counts) => updateDoc(doc(db, 'pairs/p1'), {
+    voteCounts: counts,
+    updatedBy: 'u2',
+    updatedAt: Timestamp.now(),
+  });
+
+  it('allows a first reaction backed by the caller\'s vote doc', async () => {
+    await seed('pairs/p1', pair);
+    const db = asUser('u2');
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'votes/pair_p1_u2_up'), reaction('u2', 'up'));
+    batch.update(doc(db, 'pairs/p1'), { voteCounts: { ...noVotes, up: 1 }, updatedBy: 'u2', updatedAt: Timestamp.now() });
+    await assertSucceeds(batch.commit());
+  });
+
+  it('rejects counter changes with no vote doc', async () => {
+    await seed('pairs/p1', pair);
+    await assertFails(bump(asUser('u2'), { ...noVotes, up: 1 }));
+  });
+
+  it('rejects repeated increments once the caller has reacted', async () => {
+    await seed('pairs/p1', { ...pair, voteCounts: { ...noVotes, up: 1 } });
+    await seed('votes/pair_p1_u2_up', reaction('u2', 'up'));
+    await assertFails(bump(asUser('u2'), { ...noVotes, up: 2 }));
   });
 });
 
@@ -130,6 +209,17 @@ describe('votes', () => {
     await seed('votes/pair_p1_u1_up', vote('u1'));
     await assertFails(deleteDoc(doc(asUser('u2'), 'votes/pair_p1_u1_up')));
     await assertSucceeds(deleteDoc(doc(asUser('u1'), 'votes/pair_p1_u1_up')));
+  });
+});
+
+describe('size limits', () => {
+  it('rejects oversized comments and entity text', async () => {
+    const db = asUser('u1');
+    await assertFails(setDoc(doc(db, 'comments/c1'), { id: 'c1', body: 'x'.repeat(2001), ...audit('u1') }));
+    await assertSucceeds(setDoc(doc(db, 'comments/c2'), { id: 'c2', body: 'x'.repeat(2000), ...audit('u1') }));
+    await assertFails(setDoc(doc(db, 'entities/e1'), {
+      id: 'e1', normalizedName: 'someone', knownFor: 'x'.repeat(501), ...audit('u1'),
+    }));
   });
 });
 

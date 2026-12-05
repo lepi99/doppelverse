@@ -28,6 +28,18 @@ service cloud.firestore {
         && request.resource.data.createdAt == resource.data.createdAt;
     }
 
+    // Optional string fields must stay under a size cap so documents cannot be bloated.
+    function maxLen(data, field, limit) {
+      return !(field in data) || (data[field] is string && data[field].size() <= limit);
+    }
+
+    function validEntityText(data) {
+      return maxLen(data, "displayName", 200)
+        && maxLen(data, "normalizedName", 200)
+        && maxLen(data, "knownFor", 500)
+        && maxLen(data, "referenceUrl", 2000);
+    }
+
     function validVoteCounters(oldCounts, newCounts) {
       let oldUp = oldCounts.get("up", 0);
       let oldDown = oldCounts.get("down", 0);
@@ -43,13 +55,39 @@ service cloud.firestore {
         && newCounts.keys().hasOnly(["up", "down", "like"]);
     }
 
-    function isReactionWriteFor(pairId) {
-      let likePath = /databases/$(database)/documents/votes/$("pair_" + pairId + "_" + request.auth.uid + "_like");
-      let upPath = /databases/$(database)/documents/votes/$("pair_" + pairId + "_" + request.auth.uid + "_up");
+    // Vote docs have deterministic ids, so a counter change can be tied to the caller's own vote doc.
+    function reactionPath(targetType, targetId, type) {
+      return /databases/$(database)/documents/votes/$(targetType + "_" + targetId + "_" + request.auth.uid + "_" + type);
+    }
+
+    function isReactionWriteFor(targetType, targetId) {
+      let likePath = reactionPath(targetType, targetId, "like");
+      let upPath = reactionPath(targetType, targetId, "up");
       return (existsAfter(likePath)
           && getAfter(likePath).data.userId == request.auth.uid)
         || (existsAfter(upPath)
           && getAfter(upPath).data.userId == request.auth.uid);
+    }
+
+    // A counter may only grow when the caller had no reaction before, so one user cannot add +1 repeatedly.
+    function isFirstReaction(targetType, targetId) {
+      return !exists(reactionPath(targetType, targetId, "like"))
+        && !exists(reactionPath(targetType, targetId, "up"));
+    }
+
+    function voteCountersTotal(counts) {
+      return counts.get("up", 0) + counts.get("down", 0) + counts.get("like", 0);
+    }
+
+    function validReactionIncrease(targetType, targetId, oldCounts, newCounts) {
+      return voteCountersTotal(newCounts) <= voteCountersTotal(oldCounts)
+        || isFirstReaction(targetType, targetId);
+    }
+
+    // votedBy may only gain or lose the caller's own uid.
+    function validVotedBy(oldVoters, newVoters) {
+      return newVoters.toSet().difference(oldVoters.toSet()).hasOnly([request.auth.uid])
+        && oldVoters.toSet().difference(newVoters.toSet()).hasOnly([request.auth.uid]);
     }
 
     match /artifacts/{appId}/public/data/doubles_ratings/{matchId} {
@@ -65,8 +103,15 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["votes", "votedBy", "voteCounts"])
         && (request.resource.data.votes == resource.data.votes
           || request.resource.data.votes == resource.data.votes + 1)
+        && request.resource.data.voteCounts is map
         && validVoteCounters(resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}), request.resource.data.voteCounts)
-        && request.resource.data.voteCounts is map;
+        && validReactionIncrease(
+          "legacyMatch", matchId,
+          resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
+          request.resource.data.voteCounts
+        )
+        && validVotedBy(resource.data.votedBy, request.resource.data.votedBy)
+        && isReactionWriteFor("legacyMatch", matchId);
 
       allow delete: if isAdmin()
         || (signedIn() && resource.data.creatorId == request.auth.uid);
@@ -77,6 +122,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.id == entityId
         && request.resource.data.normalizedName is string
+        && validEntityText(request.resource.data)
         && hasValidCreateAudit();
       allow update: if isAdmin()
         || (signedIn()
@@ -84,6 +130,7 @@ service cloud.firestore {
             "displayName", "normalizedName", "knownFor", "referenceUrl",
             "tagIds", "photoIds", "primaryPhotoId", "updatedBy", "updatedAt"
           ])
+          && validEntityText(request.resource.data)
           && hasValidUpdateAudit());
       allow delete: if isAdmin();
     }
@@ -125,7 +172,12 @@ service cloud.firestore {
             resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
             request.resource.data.voteCounts
           )
-          && isReactionWriteFor(pairId))
+          && validReactionIncrease(
+            "pair", pairId,
+            resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
+            request.resource.data.voteCounts
+          )
+          && isReactionWriteFor("pair", pairId))
         || (isOwner(resource.data)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
             "featureScores", "featureModel", "featureSchemaVersion",
@@ -140,11 +192,14 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.id == commentId
         && request.resource.data.body is string
+        && request.resource.data.body.size() <= 2000
         && hasValidCreateAudit();
       allow update: if (isOwner(resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           "body", "updatedBy", "updatedAt"
         ])
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 2000
         && hasValidUpdateAudit()) || isAdmin();
       allow delete: if isOwner(resource.data) || isAdmin();
     }
@@ -186,6 +241,7 @@ service cloud.firestore {
         && request.resource.data.id == reportId
         && request.resource.data.status == "open"
         && request.resource.data.reason is string
+        && request.resource.data.reason.size() <= 2000
         && hasValidCreateAudit();
       allow update, delete: if isAdmin();
     }
@@ -195,6 +251,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.id == categoryId
         && request.resource.data.name is string
+        && request.resource.data.name.size() <= 200
         && hasValidCreateAudit();
       allow update, delete: if isAdmin();
     }
@@ -204,6 +261,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.id == tagId
         && request.resource.data.name is string
+        && request.resource.data.name.size() <= 200
         && hasValidCreateAudit();
       allow update, delete: if isAdmin();
     }
