@@ -1,10 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { Box, Grid, Card, CardMedia, CardContent, Typography, CircularProgress, Alert, Link } from '@mui/material';
+import React, { useState, useEffect, useCallback } from 'react';
+import { fetchCharactersPage } from '../utils/matchQueries.js';
+import { Box, Grid, Card, CardMedia, CardContent, Typography, CircularProgress, Alert, Link, Button } from '@mui/material';
 
 const VisualizeTab = ({ db, userId }) => {
     const [characters, setCharacters] = useState([]);
+    const [cursor, setCursor] = useState(null);
+    const [hasMore, setHasMore] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [loadingMore, setLoadingMore] = useState(false);
+    const [loadMoreError, setLoadMoreError] = useState(null);
     const [error, setError] = useState(null);
 
     useEffect(() => {
@@ -16,28 +20,49 @@ const VisualizeTab = ({ db, userId }) => {
             if (!userId) {
                 setLoading(false);
             }
-            return;
+            return undefined;
         }
 
-        const charactersCollection = collection(db, 'characters');
-        const q = query(charactersCollection, orderBy('name')); // Order by name for consistency
+        let cancelled = false;
+        // One-off paginated read: a live listener would re-read every character on each change.
+        fetchCharactersPage(db)
+            .then((page) => {
+                if (cancelled) return;
+                setCharacters(page.characters);
+                setCursor(page.cursor);
+                setHasMore(page.hasMore);
+            })
+            .catch((err) => {
+                if (cancelled) return;
+                console.error("Error fetching characters:", err);
+                setError("Failed to fetch characters from the database.");
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
 
-        const unsubscribe = onSnapshot(q, (snapshot) => {
-            const fetchedCharacters = snapshot.docs.map(doc => ({
-                id: doc.id,
-                ...doc.data()
-            }));
-            setCharacters(fetchedCharacters);
-            setLoading(false);
-        }, (err) => {
-            console.error("Error fetching characters:", err);
-            setError("Failed to fetch characters from the database.");
-            setLoading(false);
-        });
-
-        // Cleanup listener on unmount
-        return () => unsubscribe();
+        return () => { cancelled = true; };
     }, [db, userId]);
+
+    const loadMore = useCallback(async () => {
+        if (loadingMore || !hasMore) return;
+        setLoadingMore(true);
+        setLoadMoreError(null);
+        try {
+            const page = await fetchCharactersPage(db, { cursor });
+            setCharacters(current => {
+                const seen = new Set(current.map(char => char.id));
+                return [...current, ...page.characters.filter(char => !seen.has(char.id))];
+            });
+            setCursor(page.cursor);
+            setHasMore(page.hasMore);
+        } catch (err) {
+            console.error("Error loading more characters:", err);
+            setLoadMoreError("Could not load more characters. Please try again.");
+        } finally {
+            setLoadingMore(false);
+        }
+    }, [cursor, db, hasMore, loadingMore]);
 
     if (loading) {
         return (
@@ -64,7 +89,7 @@ const VisualizeTab = ({ db, userId }) => {
                 Visualize Database
             </Typography>
             <Typography variant="body1" color="text.secondary" mb={3}>
-                Here are all the characters currently in the database.
+                Here are the characters currently in the database, loaded in pages.
             </Typography>
             <Grid container spacing={3}>
                 {characters.length === 0 ? (
@@ -84,6 +109,14 @@ const VisualizeTab = ({ db, userId }) => {
                     ))
                 )}
             </Grid>
+            {hasMore && (
+                <Box textAlign="center" mt={4}>
+                    {loadMoreError && <Alert severity="error" sx={{ mb: 2 }}>{loadMoreError}</Alert>}
+                    <Button variant="outlined" onClick={loadMore} disabled={loadingMore}>
+                        {loadingMore ? 'Loading…' : 'Load more characters'}
+                    </Button>
+                </Box>
+            )}
         </Box>
     );
 };

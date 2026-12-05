@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { limit, onSnapshot, orderBy, query } from 'firebase/firestore';
-import { buildKnownPeople, getCollectionRef, saveUserSuggestedMatch, THEMES } from '../utils/firestoreUtils.js';
+import { buildKnownPeople, saveUserSuggestedMatch, THEMES } from '../utils/firestoreUtils.js';
+import { fetchRecentMatches } from '../utils/matchQueries.js';
 import { storage } from '../firebaseConfig.js';
 import { deleteUploadedMatchImage, uploadMatchImage } from '../utils/storageUtils.js';
 import PersonPicker from '../components/PersonPicker.jsx';
@@ -27,19 +27,28 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(false);
 
+    const [peopleVersion, setPeopleVersion] = useState(0);
+
+    // One-off read of existing people for the name suggestions; refreshed after a successful submit.
     useEffect(() => {
         if (!db) return undefined;
+        let cancelled = false;
 
-        const peopleQuery = query(getCollectionRef(db), orderBy('timestamp', 'desc'), limit(300));
-        return onSnapshot(peopleQuery, (snapshot) => {
-            setPeople(buildKnownPeople(snapshot.docs.map(docSnapshot => docSnapshot.data())));
-            setLookupLoading(false);
-        }, (lookupError) => {
-            console.error('Failed to load existing people:', lookupError);
-            setError('Existing names could not be loaded. You can still enter a new person.');
-            setLookupLoading(false);
-        });
-    }, [db]);
+        fetchRecentMatches(db)
+            .then((matches) => {
+                if (!cancelled) setPeople(buildKnownPeople(matches));
+            })
+            .catch((lookupError) => {
+                if (cancelled) return;
+                console.error('Failed to load existing people:', lookupError);
+                setError('Existing names could not be loaded. You can still enter a new person.');
+            })
+            .finally(() => {
+                if (!cancelled) setLookupLoading(false);
+            });
+
+        return () => { cancelled = true; };
+    }, [db, peopleVersion]);
 
     const canSubmit = Boolean(
         firstName.trim() &&
@@ -107,6 +116,7 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
             if (!matchId) throw new Error('Failed to save match data. Check Firestore write permissions.');
 
             setSuccess(true);
+            setPeopleVersion(version => version + 1);
             setFileA(null);
             setFileB(null);
             setImageA('');

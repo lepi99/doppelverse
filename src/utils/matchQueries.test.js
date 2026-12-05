@@ -21,7 +21,7 @@ vi.mock('./firestoreUtils.js', () => ({
 }));
 
 import { query } from 'firebase/firestore';
-import { fetchCommentCounts, fetchMatchesPage } from './matchQueries.js';
+import { fetchCharactersPage, fetchCommentCounts, fetchMatchesPage, fetchRecentMatches } from './matchQueries.js';
 
 const docsOf = (count) => ({
     docs: Array.from({ length: count }, (_, index) => ({ id: `d${index}`, data: () => ({ id: `d${index}` }) })),
@@ -65,6 +65,42 @@ describe('fetchMatchesPage', () => {
 
     it('rejects unsupported sort fields', async () => {
         await expect(fetchMatchesPage({}, { sortBy: 'creatorId' })).rejects.toThrow('Unsupported sort field');
+    });
+});
+
+describe('fetchRecentMatches', () => {
+    it('reads the newest documents once with a bounded query', async () => {
+        mocks.getDocs.mockResolvedValue(docsOf(2));
+        const result = await fetchRecentMatches({}, 50);
+        expect(query.mock.calls[0].slice(1)).toEqual([
+            { type: 'orderBy', field: 'timestamp', dir: 'desc' },
+            { type: 'limit', n: 50 },
+        ]);
+        expect(result).toEqual([{ id: 'd0' }, { id: 'd1' }]);
+    });
+});
+
+describe('fetchCharactersPage', () => {
+    it('orders by name, pages with a cursor, and reports more pages', async () => {
+        mocks.getDocs.mockResolvedValue(docsOf(4));
+        const cursor = { id: 'prev' };
+        const result = await fetchCharactersPage({}, { cursor, pageSize: 3 });
+        expect(query.mock.calls[0][0]).toEqual({ type: 'collection', path: 'characters' });
+        expect(query.mock.calls[0].slice(1)).toEqual([
+            { type: 'orderBy', field: 'name', dir: undefined },
+            { type: 'startAfter', cursor },
+            { type: 'limit', n: 4 },
+        ]);
+        expect(result.characters.map(item => item.id)).toEqual(['d0', 'd1', 'd2']);
+        expect(result.cursor.id).toBe('d2');
+        expect(result.hasMore).toBe(true);
+    });
+
+    it('keeps the previous cursor when the page is empty', async () => {
+        mocks.getDocs.mockResolvedValue(docsOf(0));
+        const cursor = { id: 'last' };
+        const result = await fetchCharactersPage({}, { cursor });
+        expect(result).toEqual({ characters: [], cursor, hasMore: false });
     });
 });
 
