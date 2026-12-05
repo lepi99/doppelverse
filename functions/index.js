@@ -3,7 +3,7 @@ const { defineSecret, defineBoolean, defineInt, defineString } = require("fireba
 const logger = require("firebase-functions/logger");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
-const { sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount } = require("./lib");
+const { sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount, refundedQuotaCount, isRetryableStatus, retryDelayMs } = require("./lib");
 const faceVocabulary = require("./faceVocabulary.json");
 const { MIN_FEATURES, buildFaceSchema, buildFacePrompt, decodeFaceProfile, countFeatures } = require("./faceProfile");
 const { pairIdFromPath, renderPairHtml, renderNotFoundHtml } = require("./pageMeta");
@@ -18,7 +18,11 @@ const dailyLimit = defineInt("FIND_DOPPEL_DAILY_LIMIT", { default: 20 });
 // Public origin of the Hosting site; used for canonical URLs and to fetch the app shell.
 const siteUrl = defineString("SITE_URL", { default: "https://doppelverse.web.app" });
 const APP_ID = "default-double-finder-app";
-const MODEL = "gemini-2.5-flash";
+// Gemini model used for matching; override with the GEMINI_MODEL function parameter.
+const geminiModel = defineString("GEMINI_MODEL", { default: "gemini-2.5-flash" });
+// Two attempts of up to 25s plus backoff stay inside the 60s callable timeout.
+const GEMINI_ATTEMPTS = 2;
+const GEMINI_TIMEOUT_MS = 25 * 1000;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -47,7 +51,7 @@ function parseGeminiResult(text) {
       celebrityMatch: parsed.celebrityMatch.trim().slice(0, 200),
       analysis: parsed.analysis.trim().slice(0, 2000),
       featureProfile,
-      featureModel: MODEL,
+      featureModel: geminiModel.value(),
       featureSchemaVersion: 1,
     };
   } catch (error) {
@@ -84,7 +88,13 @@ async function consumeQuota(uid, limit) {
 
 async function refundQuota(ref) {
   try {
-    await ref.update({ count: FieldValue.increment(-1) });
+    await ref.firestore.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists) {
+        return;
+      }
+      tx.update(ref, { count: refundedQuotaCount(snap.get("count")) });
+    });
   } catch (error) {
     logger.warn("Failed to refund matching quota", error);
   }
@@ -202,36 +212,62 @@ exports.describeFace = onCall(
       if (countFeatures(profile) < MIN_FEATURES) {
         throw new HttpsError("failed-precondition", "We couldn't read enough facial features from that photo. Try a clearer, front-facing photo.");
       }
-      return { profile, featureModel: MODEL, featureSchemaVersion: 1 };
+      return { profile, featureModel: geminiModel.value(), featureSchemaVersion: 1 };
     });
   },
 );
 
-// Sends the photo and prompt to Gemini and returns the text of the first answer.
-// GEMINI_API_BASE_URL exists only so tests can point this at a local fake; leave it unset in production.
-async function callGemini({ prompt, imageBase64, mimeType, generationConfig }) {
-  const baseUrl = process.env.GEMINI_API_BASE_URL || "https://generativelanguage.googleapis.com";
-  const response = await fetch(
-    `${baseUrl}/v1beta/models/${MODEL}:generateContent`,
-    {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// One HTTP attempt with a timeout; returns null for timeouts and network errors so the caller can retry.
+async function postToGemini(url, body) {
+  try {
+    return await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "x-goog-api-key": geminiApiKey.value(),
       },
-      body: JSON.stringify({
-        contents: [{
-          role: "user",
-          parts: [
-            { text: prompt },
-            { inlineData: { data: imageBase64, mimeType } },
-          ],
-        }],
-        generationConfig,
-      }),
-    },
-  );
+      body,
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+    });
+  } catch (error) {
+    logger.warn("Gemini request did not complete", { name: error?.name, message: error?.message });
+    return null;
+  }
+}
 
+// Sends the photo and prompt to Gemini and returns the text of the first answer.
+// Timeouts, network errors, 429s, and 5xx responses are retried once with backoff.
+// GEMINI_API_BASE_URL exists only so tests can point this at a local fake; leave it unset in production.
+async function callGemini({ prompt, imageBase64, mimeType, generationConfig }) {
+  const baseUrl = process.env.GEMINI_API_BASE_URL || "https://generativelanguage.googleapis.com";
+  const url = `${baseUrl}/v1beta/models/${geminiModel.value()}:generateContent`;
+  const body = JSON.stringify({
+    contents: [{
+      role: "user",
+      parts: [
+        { text: prompt },
+        { inlineData: { data: imageBase64, mimeType } },
+      ],
+    }],
+    generationConfig,
+  });
+
+  let response = null;
+  for (let attempt = 0; attempt < GEMINI_ATTEMPTS; attempt += 1) {
+    response = await postToGemini(url, body);
+    if (response?.ok || (response && !isRetryableStatus(response.status))) {
+      break;
+    }
+    if (attempt < GEMINI_ATTEMPTS - 1) {
+      await sleep(retryDelayMs(attempt));
+    }
+  }
+
+  if (!response) {
+    throw new HttpsError("unavailable", "The matching service timed out. Try again shortly.");
+  }
   if (!response.ok) {
     const detail = await response.text();
     logger.error("Gemini request failed", { status: response.status, detail });

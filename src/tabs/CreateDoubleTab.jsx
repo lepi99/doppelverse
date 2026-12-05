@@ -16,6 +16,7 @@ const USER_FACING_ERROR_CODES = new Set([
     'functions/resource-exhausted',
     'functions/invalid-argument',
     'functions/unauthenticated',
+    'functions/unavailable',
 ]);
 
 // Local-scoring modes: describe the face once, rank it against a static profile list, save nothing.

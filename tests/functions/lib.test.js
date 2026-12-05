@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import lib from '../../functions/lib.js';
 
-const { FEATURE_KEYS, sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount } = lib;
+const { FEATURE_KEYS, sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount, refundedQuotaCount, isRetryableStatus, retryDelayMs } = lib;
 
 describe('sanitizeFeatureProfile', () => {
   it('keeps known categories with values between 0 and 1', () => {
@@ -51,5 +51,29 @@ describe('rate limiting helpers', () => {
   it('ignores corrupt counters', () => {
     expect(nextQuotaCount('abc', 3)).toBe(1);
     expect(nextQuotaCount(-5, 3)).toBe(1);
+  });
+
+  it('refunds one call but never goes below zero', () => {
+    expect(refundedQuotaCount(3)).toBe(2);
+    expect(refundedQuotaCount(1)).toBe(0);
+    expect(refundedQuotaCount(0)).toBe(0);
+    expect(refundedQuotaCount(undefined)).toBe(0);
+    expect(refundedQuotaCount(-4)).toBe(0);
+  });
+});
+
+describe('Gemini retry helpers', () => {
+  it('retries rate limits and server errors only', () => {
+    for (const status of [429, 500, 502, 503, 599]) {
+      expect(isRetryableStatus(status)).toBe(true);
+    }
+    for (const status of [200, 400, 401, 403, 404]) {
+      expect(isRetryableStatus(status)).toBe(false);
+    }
+  });
+
+  it('backs off exponentially', () => {
+    expect(retryDelayMs(0)).toBe(500);
+    expect(retryDelayMs(1)).toBe(1000);
   });
 });

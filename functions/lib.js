@@ -40,4 +40,28 @@ function nextQuotaCount(currentCount, limit) {
   return count >= limit ? null : count + 1;
 }
 
-module.exports = { FEATURE_KEYS, sanitizeFeatureProfile, utcDay, rateLimitDocId, nextQuotaCount };
+// Gives one call back without ever going below zero (e.g. after the counter doc expired or was reset).
+function refundedQuotaCount(currentCount) {
+  const count = Number.isInteger(currentCount) && currentCount > 0 ? currentCount : 0;
+  return Math.max(0, count - 1);
+}
+
+// Overload and server errors are worth one more attempt; client errors are not.
+function isRetryableStatus(status) {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+function retryDelayMs(attempt) {
+  return 500 * 2 ** attempt;
+}
+
+module.exports = {
+  FEATURE_KEYS,
+  sanitizeFeatureProfile,
+  utcDay,
+  rateLimitDocId,
+  nextQuotaCount,
+  refundedQuotaCount,
+  isRetryableStatus,
+  retryDelayMs,
+};
