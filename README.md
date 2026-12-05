@@ -99,6 +99,17 @@ firebase deploy --only hosting,functions
 Use a recent Firebase CLI (`npx firebase-tools@latest ...`); older versions
 cannot emulate or deploy functions built with `firebase-functions` v7.
 
+## Security headers
+
+`firebase.json` sets a Content-Security-Policy plus `X-Content-Type-Options`,
+`X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy` on every Hosting
+response. The CSP allows only the origins the app uses (Firebase and Google
+APIs, Google sign-in frames, reCAPTCHA for App Check, and `https:` images, since
+pair photos come from Storage and external sources). `script-src` keeps
+`'unsafe-inline'` because the static export emits an inline bootstrap script
+whose content changes per build. If you add another third-party origin (analytics,
+fonts, a new API), add it to the matching CSP directive or the browser will block it.
+
 ## Performance
 
 - **Pagination:** Browse loads 24 matches at a time with one-off cursor queries
