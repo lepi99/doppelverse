@@ -9,6 +9,12 @@ import { Box, Typography, Divider, Card, CardContent, TextField, Button, FormCon
 
 const emptyDetails = () => ({ knownFor: '', referenceUrl: '', tags: '' });
 const parseTags = (tags) => tags.split(',').map(tag => tag.trim()).filter(Boolean);
+const buildPerson = (name, details) => ({
+    name: name.trim(),
+    knownFor: details.knownFor.trim(),
+    referenceUrl: details.referenceUrl.trim(),
+    tags: parseTags(details.tags),
+});
 
 const SuggestDoubleTab = ({ db, userId, authReady }) => {
     const [firstName, setFirstName] = useState('');
@@ -88,18 +94,8 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
                 thumbnails.candidate = uploaded.thumbUrl;
             }
 
-            const firstPerson = {
-                name: firstName.trim(),
-                knownFor: firstDetails.knownFor.trim(),
-                referenceUrl: firstDetails.referenceUrl.trim(),
-                tags: parseTags(firstDetails.tags),
-            };
-            const secondPerson = {
-                name: secondName.trim(),
-                knownFor: secondDetails.knownFor.trim(),
-                referenceUrl: secondDetails.referenceUrl.trim(),
-                tags: parseTags(secondDetails.tags),
-            };
+            const firstPerson = buildPerson(firstName, firstDetails);
+            const secondPerson = buildPerson(secondName, secondDetails);
             const matchId = await saveUserSuggestedMatch(
                 db,
                 userId,

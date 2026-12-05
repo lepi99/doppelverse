@@ -8,7 +8,9 @@ import { AI_IMAGE_MAX_DIMENSION, resizeImage } from '../utils/imageUtils.js';
 import { useObjectUrl } from '../hooks/useObjectUrl.js';
 import AnimalMatchResults from '../components/AnimalMatchResults.jsx';
 import PhotoPrivacyNotice from '../components/PhotoPrivacyNotice.jsx';
-import { ANIMAL_THEME_ID, CARTOON_THEME_ID, HISTORIC_THEME_ID, PAINTING_THEME_ID, PEOPLE_THEME_ID, STATUE_THEME_ID, findAnimalMatches, findCartoonMatches, findHistoricFigureMatches, findPaintingMatches, findPeopleMatches, findStatueMatches } from '../services/animalMatchService.js';
+import AiMatchResult from '../components/AiMatchResult.jsx';
+import { ANIMAL_THEME_ID, CARTOON_THEME_ID, HISTORIC_THEME_ID, PAINTING_THEME_ID, PEOPLE_THEME_ID, STATUE_THEME_ID } from '../services/animalMatchService.js';
+import { LOCAL_MODES } from './localModes.js';
 import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Button, Alert, CircularProgress, Card, CardContent } from '@mui/material';
 
 // Cloud Function errors whose message is written for the user (the rest get a generic prefix).
@@ -19,46 +21,6 @@ const USER_FACING_ERROR_CODES = new Set([
     'functions/unauthenticated',
     'functions/unavailable',
 ]);
-
-// Local-scoring modes: describe the face once, rank it against a static profile list, save nothing.
-const LOCAL_MODES = {
-    [ANIMAL_THEME_ID]: {
-        find: findAnimalMatches,
-        heading: 'Your animal look-alike',
-        loadingTitle: 'Finding your animal look-alike...',
-        loadingText: 'Describing your facial features and comparing them with the animals.',
-    },
-    [PEOPLE_THEME_ID]: {
-        find: findPeopleMatches,
-        heading: 'Your known-people look-alike',
-        loadingTitle: 'Finding your look-alike...',
-        loadingText: 'Describing your facial features and comparing them with the known people.',
-    },
-    [CARTOON_THEME_ID]: {
-        find: findCartoonMatches,
-        heading: 'Your cartoon look-alike',
-        loadingTitle: 'Finding your cartoon look-alike...',
-        loadingText: 'Describing your facial features and comparing them with the cartoons.',
-    },
-    [STATUE_THEME_ID]: {
-        find: findStatueMatches,
-        heading: 'Your statue look-alike',
-        loadingTitle: 'Finding your statue look-alike...',
-        loadingText: 'Describing your facial features and comparing them with the famous statues.',
-    },
-    [PAINTING_THEME_ID]: {
-        find: findPaintingMatches,
-        heading: 'Your painting look-alike',
-        loadingTitle: 'Finding your painting look-alike...',
-        loadingText: 'Describing your facial features and comparing them with the famous paintings.',
-    },
-    [HISTORIC_THEME_ID]: {
-        find: findHistoricFigureMatches,
-        heading: 'Your historic figure look-alike',
-        loadingTitle: 'Finding your historic figure look-alike...',
-        loadingText: 'Describing your facial features and comparing them with historic figures.',
-    },
-};
 
 // --- Create Your Double Tab Component (AI Matcher) ---
 const CreateDoubleTab = ({ db, userId, authReady }) => {
@@ -260,50 +222,7 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                         <AnimalMatchResults imageUrl={previewUrl} matches={animalResult.matches} heading={animalResult.heading} />
                     )}
                     {result && (
-                        <Box id="result-display" sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                            <Typography variant="overline" color="primary" fontWeight="bold">Match Found</Typography>
-                            <Typography variant="h5" fontWeight="bold" mb={2.5}>Meet your doppel</Typography>
-                            <Box
-                                sx={{
-                                    display: 'grid',
-                                    gridTemplateColumns: { xs: '1fr', sm: 'minmax(180px, 0.75fr) minmax(0, 1.25fr)' },
-                                    gap: 3,
-                                    alignItems: 'center',
-                                    flex: 1,
-                                }}
-                            >
-                                <Box component="img" src={result.imageURL} alt="Your uploaded photo" sx={{ width: '100%', height: { xs: 280, sm: '100%' }, maxHeight: 360, minHeight: 240, objectFit: 'cover', borderRadius: 2 }} />
-                                <Box>
-                                    <Typography variant="body2" color="text.secondary">
-                                        Your look-alike in the <b style={{ color: '#7c3aed' }}>{result.themeName}</b> category is:
-                                    </Typography>
-                                    <Typography variant="h4" fontWeight="bold" color="secondary.main" mt={1} mb={2}>{result.celebrityMatch}</Typography>
-                                    <Typography color="text.secondary" sx={{ lineHeight: 1.7 }} mb={3}>{result.analysis}</Typography>
-                                    <Box display="flex" flexDirection={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'stretch', sm: 'center' }} gap={2} bgcolor="grey.50" p={2} borderRadius={2} border={1} borderColor="divider">
-                                        <Typography fontWeight="bold" color="text.primary" flex={1}>Is this a great match?</Typography>
-                                        <Button
-                                            variant="contained"
-                                            color="success"
-                                            onClick={handleVoteUp}
-                                            disabled={!userId || votes > 0}
-                                            sx={{
-                                                borderRadius: 5,
-                                                fontWeight: 'bold',
-                                                ...(votes > 0 && {
-                                                    '&.Mui-disabled': {
-                                                        color: 'success.contrastText',
-                                                        bgcolor: 'success.main',
-                                                        opacity: 1,
-                                                    },
-                                                }),
-                                            }}
-                                        >
-                                            {votes > 0 ? `👍 Voted (${votes})` : `👍 Vote Up (${votes})`}
-                                        </Button>
-                                    </Box>
-                                </Box>
-                            </Box>
-                        </Box>
+                        <AiMatchResult result={result} votes={votes} canVote={Boolean(userId)} onVote={handleVoteUp} />
                     )}
                     </CardContent>
                 </Card>
