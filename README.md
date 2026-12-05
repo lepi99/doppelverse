@@ -1,6 +1,16 @@
 # doppelverse
 
-Website
+Doppelverse is a community site for finding and voting on look-alikes: people
+who resemble celebrities, animals, cartoon characters, statues, paintings, or
+historic figures. Visitors browse and vote on community-submitted pairs, suggest
+new ones, and upload a photo to get matched. Face analysis runs through Gemini in
+Cloud Functions; the animal, cartoon, statue, painting, historic-figure, and
+known-people modes then score the described face against static datasets in the
+browser.
+
+Stack: Next.js 16 (static export) + React 19 + MUI, Firebase (Auth, Firestore,
+Storage, Hosting, Cloud Functions), and Vitest + React Testing Library for
+tests. Live site: https://doppelverse.web.app.
 
 ## Local configuration
 
@@ -9,7 +19,7 @@ deep links such as `/browse` and `/pair/<id>` through a development-only rewrite
 in `next.config.js`; production uses the Firebase Hosting rewrites.
 
 Copy `.env.example` to `.env.local` and fill in the Firebase web app values from
-Firebase Console â†’ Project settings â†’ Your apps. The `NEXT_PUBLIC_FIREBASE_*`
+Firebase Console → Project settings → Your apps. The `NEXT_PUBLIC_FIREBASE_*`
 values are public Firebase client configuration and will be included in the
 browser build; they are not a way to protect Firebase data. Use Firebase
 Security Rules (and App Check where appropriate) to secure Firestore and
@@ -96,7 +106,10 @@ cannot emulate or deploy functions built with `firebase-functions` v7.
   (`src/utils/matchQueries.js`). Browse results are not live; vote counts shown
   on a card update when you vote, and a refresh picks up others' votes. Home
   keeps small live listeners (top 10, latest 5) and fetches comment counts only
-  for those pairs with server-side `count()` aggregation.
+  for those pairs with server-side `count()` aggregation. The admin Visualize
+  tab pages characters 48 at a time, and Suggest reads the 300 newest matches
+  once (refreshing after a submit) to build name suggestions, instead of
+  keeping live listeners open.
 - **Images:** photos are resized in the browser before use
   (`src/utils/imageUtils.js`): at most 1600 px for storage, 1024 px for the
   Gemini request (keeping it under the callable request size limit), plus a
@@ -200,6 +213,7 @@ signed-in user, so the Firestore/Storage rules apply as usual. Pairs that alread
 skipped, so it is safe to re-run. The photo credit page is stored on each person as
 `referenceUrl`. Keep the credits for CC BY / CC BY-SA photos. `public/celebrity-photos/` is
 excluded from Firebase Hosting (`firebase.json`).
+
 ## Firebase rules
 
 ### Firestore model
@@ -219,6 +233,15 @@ related records are written together with the legacy
 new and old matches during migration. Votes use deterministic IDs by target,
 user, and vote type; an upvote updates the normalized counter and compatibility
 counter atomically.
+
+Vote counters cannot be forged from the client. A counter change on a `pairs`
+or legacy `doubles_ratings` document is only accepted together with the
+caller's own deterministic vote document, the total may only grow when the
+caller had no reaction before (so one user cannot add +1 repeatedly), and
+`votedBy` may only gain or lose the caller's own uid. Free-text fields have
+size limits (comments and reports 2000 characters, names and tags 200, entity
+`knownFor` 500, `referenceUrl` 2000). These are covered by
+`tests/rules/firestore.rules.test.js`.
 
 Admin screens require a Firebase Auth custom claim named `admin` with the value
 `true`. Configure the claim from a trusted admin environment, never in browser
@@ -250,5 +273,8 @@ CI runs these checks, with the rules tests in a separate parallel job.
 the Firebase emulators, which need Java (JDK 21+) and the Firebase CLI. CI pins
 the CLI version in `.github/workflows/ci.yml` (`FIREBASE_TOOLS_VERSION`).
 
-Environment files are ignored by Git. A GitHub Actions secret scan runs on
-pushes and pull requests to help catch credentials before merging.
+Environment files are ignored by Git. A GitHub Actions secret scan (the
+open-source gitleaks CLI, full history) runs on pushes and pull requests to help
+catch credentials before merging. Findings that are intentionally public, such
+as the Firebase web API key in the first commit, are listed in
+`.gitleaksignore`.
