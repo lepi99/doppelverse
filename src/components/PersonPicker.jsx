@@ -47,8 +47,20 @@ const PersonPicker = ({
                     getOptionLabel={(option) => typeof option === 'string' ? option : option.name}
                     isOptionEqualToValue={(option, value) => normalizeName(option.name) === normalizeName(typeof value === 'string' ? value : value.name)}
                     onInputChange={(_, value, reason) => {
-                        if (reason !== 'reset') {
+                        if (reason === 'input') {
                             onNameChange(value);
+                            // Keep an uploaded photo while fixing typos in the name; only drop a
+                            // selected existing-person photo if it no longer belongs to the typed person.
+                            if (selectedImageUrl) {
+                                const matchingPerson = people.find(
+                                    (person) => normalizeName(person.name) === normalizeName(value)
+                                );
+                                if (!matchingPerson?.images?.includes(selectedImageUrl)) {
+                                    onImageChange('');
+                                }
+                            }
+                        } else if (reason === 'clear') {
+                            onNameChange('');
                             onFileChange(null);
                             onImageChange('');
                         }
@@ -56,8 +68,13 @@ const PersonPicker = ({
                     onChange={(_, value) => {
                         const nextName = typeof value === 'string' ? value : value?.name || '';
                         onNameChange(nextName);
-                        onFileChange(null);
-                        onImageChange(typeof value === 'object' && value?.images?.[0] ? value.images[0] : '');
+                        if (typeof value === 'object' && value?.images?.[0]) {
+                            onFileChange(null);
+                            onImageChange(value.images[0]);
+                        } else if (!value) {
+                            onFileChange(null);
+                            onImageChange('');
+                        }
                     }}
                     renderOption={(props, option) => (
                         <Box component="li" {...props} key={option.name}>

@@ -63,3 +63,29 @@ export function pairTitle(match) {
         : match.celebrityName;
     return `${name || 'Doppel'} | Doppelverse`;
 }
+
+const VALID_SORTS = new Set(['votes', 'timestamp']);
+
+export function parseBrowseParams(search = '') {
+    const params = new URLSearchParams(search || '');
+    const theme = params.get('theme') || 'all';
+    const rawSort = params.get('sort') || 'votes';
+    return {
+        theme,
+        sort: VALID_SORTS.has(rawSort) ? rawSort : 'votes',
+        q: params.get('q') || '',
+        tag: params.get('tag') || '',
+        mine: params.get('mine') === '1',
+    };
+}
+
+export function buildBrowseUrl({ theme = 'all', sort = 'votes', q = '', tag = '', mine = false } = {}) {
+    const params = new URLSearchParams();
+    if (theme && theme !== 'all') params.set('theme', theme);
+    if (sort && sort !== 'votes' && VALID_SORTS.has(sort)) params.set('sort', sort);
+    if (q.trim()) params.set('q', q.trim());
+    if (tag.trim()) params.set('tag', tag.trim());
+    if (mine) params.set('mine', '1');
+    const queryString = params.toString();
+    return queryString ? `${TAB_PATHS.explorer}?${queryString}` : TAB_PATHS.explorer;
+}

@@ -3,12 +3,27 @@ const { defineSecret, defineBoolean, defineInt, defineString } = require("fireba
 const logger = require("firebase-functions/logger");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
-const { sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount, refundedQuotaCount, isRetryableStatus, retryDelayMs } = require("./lib");
+const { getStorage } = require("firebase-admin/storage");
+const {
+  sanitizeFeatureProfile,
+  rateLimitDocId,
+  nextQuotaCount,
+  refundedQuotaCount,
+  isRetryableStatus,
+  retryDelayMs,
+  hasMatchingImageMagicBytes,
+} = require("./lib");
 const faceVocabulary = require("./faceVocabulary.json");
 const { MIN_FEATURES, buildFaceSchema, buildFacePrompt, decodeFaceProfile, countFeatures } = require("./faceProfile");
 const { pairIdFromPath, renderPairHtml, renderNotFoundHtml } = require("./pageMeta");
 const { MAX_URLS, isHiddenPair, isListablePair, renderSitemap } = require("./siteFiles");
-const { parseModerationRequest, isActionableReport, reportResolution, removedPairModeration } = require("./moderation");
+const {
+  parseModerationRequest,
+  isActionableReport,
+  reportResolution,
+  removedPairModeration,
+  collectPairStoragePaths,
+} = require("./moderation");
 
 initializeApp();
 
@@ -117,6 +132,9 @@ function validateImagePayload({ imageBase64, mimeType }) {
   const estimatedBytes = (imageBase64.length * 3) / 4;
   if (estimatedBytes > MAX_IMAGE_BYTES) {
     throw new HttpsError("invalid-argument", "The uploaded image must be smaller than 8 MB.");
+  }
+  if (!hasMatchingImageMagicBytes(imageBase64, mimeType)) {
+    throw new HttpsError("invalid-argument", "The uploaded image does not match its declared file type.");
   }
 }
 
@@ -306,7 +324,7 @@ exports.moderateReport = onCall(
     const db = getFirestore();
     const reportRef = db.collection("reports").doc(reportId);
 
-    const closedCount = await db.runTransaction(async (tx) => {
+    const outcome = await db.runTransaction(async (tx) => {
       const reportSnap = await tx.get(reportRef);
       if (!reportSnap.exists) {
         throw new HttpsError("not-found", "That report no longer exists.");
@@ -322,6 +340,11 @@ exports.moderateReport = onCall(
       // All reads come before any write. Removing content also closes every other open report about it.
       const reports = [reportRef];
       let targetWrites = [];
+      let legacyData = null;
+      let pairData = null;
+      let photoDocs = [];
+      let photoIds = [];
+
       if (action === "remove") {
         const siblings = await tx.get(
           db.collection("reports")
@@ -332,20 +355,31 @@ exports.moderateReport = onCall(
         siblings.docs.filter((item) => item.id !== reportId).forEach((item) => reports.push(item.ref));
 
         if (report.targetType === "pair") {
-          const refs = [
-            db.doc(`artifacts/${APP_ID}/public/data/doubles_ratings/${report.targetId}`),
-            db.collection("pairs").doc(report.targetId),
-          ];
-          const snaps = await Promise.all(refs.map((ref) => tx.get(ref)));
-          targetWrites = refs
-            .filter((ref, index) => snaps[index].exists)
-            .map((ref) => ({
-              ref,
-              data: {
-                ...removedPairModeration(uid, report.reason, FieldValue.serverTimestamp()),
-                ...(ref.parent.id === "pairs" ? { isVisible: false } : {}),
-              },
-            }));
+          const legacyRef = db.doc(`artifacts/${APP_ID}/public/data/doubles_ratings/${report.targetId}`);
+          const pairRef = db.collection("pairs").doc(report.targetId);
+          const [legacySnap, pairSnap] = await Promise.all([tx.get(legacyRef), tx.get(pairRef)]);
+          legacyData = legacySnap.exists ? legacySnap.data() : null;
+          pairData = pairSnap.exists ? pairSnap.data() : null;
+
+          photoIds = [...new Set([pairData?.photoAId, pairData?.photoBId, legacyData?.inputPhotoId].filter(Boolean))];
+          const photoRefs = photoIds.map((id) => db.collection("photos").doc(id));
+          const photoSnaps = photoRefs.length ? await Promise.all(photoRefs.map((ref) => tx.get(ref))) : [];
+          photoDocs = photoSnaps
+            .filter((snap) => snap.exists)
+            .map((snap) => ({ id: snap.id, ...snap.data() }));
+
+          const modFields = removedPairModeration(uid, report.reason, FieldValue.serverTimestamp());
+          if (legacySnap.exists) {
+            targetWrites.push({ ref: legacyRef, data: modFields });
+          }
+          if (pairSnap.exists) {
+            targetWrites.push({ ref: pairRef, data: { ...modFields, isVisible: false } });
+          }
+          photoSnaps.forEach((snap, index) => {
+            if (snap.exists && snap.data()?.pairId === report.targetId) {
+              targetWrites.push({ ref: photoRefs[index], data: { ...modFields, isVisible: false } });
+            }
+          });
         }
       }
 
@@ -358,11 +392,77 @@ exports.moderateReport = onCall(
       for (const ref of reports) {
         tx.update(ref, reportResolution(action, uid, note, FieldValue.serverTimestamp()));
       }
-      return reports.length;
+      return {
+        closedCount: reports.length,
+        targetType: report.targetType,
+        targetId: report.targetId,
+        legacyData,
+        pairData,
+        photoDocs,
+      };
     });
 
-    logger.info("Report moderated", { reportId, action, closedCount, by: uid });
-    return { closedCount };
+    // Clean up Storage objects belonging exclusively to the removed pair (non-fatal).
+    let deletedFiles = 0;
+    if (action === "remove" && outcome.targetType === "pair") {
+      try {
+        const sharedPhotoIds = new Set();
+        await Promise.all(outcome.photoDocs.map(async (photo) => {
+          const [asA, asB] = await Promise.all([
+            db.collection("pairs").where("photoAId", "==", photo.id).limit(5).get(),
+            db.collection("pairs").where("photoBId", "==", photo.id).limit(5).get(),
+          ]);
+          const usedElsewhere = [...asA.docs, ...asB.docs].some(
+            (item) => item.id !== outcome.targetId && item.data()?.isVisible !== false,
+          );
+          if (usedElsewhere) sharedPhotoIds.add(photo.id);
+        }));
+
+        const unsharedPhotos = outcome.photoDocs.filter((photo) => !sharedPhotoIds.has(photo.id));
+        const sharedUrls = new Set(
+          outcome.photoDocs
+            .filter((photo) => sharedPhotoIds.has(photo.id))
+            .flatMap((photo) => [photo.url, photo.thumbUrl].filter(Boolean)),
+        );
+        const sanitizedLegacy = outcome.legacyData ? { ...outcome.legacyData } : null;
+        if (sanitizedLegacy && sharedUrls.size > 0) {
+          if (sharedUrls.has(sanitizedLegacy.userImageUrl)) {
+            delete sanitizedLegacy.userImageUrl;
+            delete sanitizedLegacy.userImageThumbUrl;
+            delete sanitizedLegacy.userImageStoragePath;
+            delete sanitizedLegacy.userImageThumbPath;
+          }
+          if (sharedUrls.has(sanitizedLegacy.famousImageUrl)) {
+            delete sanitizedLegacy.famousImageUrl;
+            delete sanitizedLegacy.famousImageThumbUrl;
+            delete sanitizedLegacy.famousImageStoragePath;
+            delete sanitizedLegacy.famousImageThumbPath;
+          }
+        }
+
+        const storagePaths = collectPairStoragePaths({
+          legacyData: sanitizedLegacy,
+          pairData: outcome.pairData,
+          photoDocs: unsharedPhotos,
+        });
+        if (storagePaths.length > 0) {
+          const bucket = getStorage().bucket();
+          const results = await Promise.allSettled(
+            storagePaths.map((path) => bucket.file(path).delete({ ignoreNotFound: true })),
+          );
+          deletedFiles = results.filter((res) => res.status === "fulfilled").length;
+        }
+      } catch (storageError) {
+        logger.warn("Storage cleanup after pair removal was incomplete", {
+          reportId,
+          targetId: outcome.targetId,
+          message: storageError?.message,
+        });
+      }
+    }
+
+    logger.info("Report moderated", { reportId, action, closedCount: outcome.closedCount, deletedFiles, by: uid });
+    return { closedCount: outcome.closedCount, deletedFiles };
   },
 );
 
@@ -405,7 +505,9 @@ async function loadAppShell() {
   if (cachedShell.html && now - cachedShell.fetchedAt < 60 * 1000) {
     return cachedShell.html;
   }
-  const response = await fetch(`${siteUrl.value().replace(/\/+$/, "")}/index.html`);
+  const response = await fetch(`${siteUrl.value().replace(/\/+$/, "")}/index.html`, {
+    signal: AbortSignal.timeout(10 * 1000),
+  });
   if (!response.ok) {
     throw new Error(`App shell request failed with ${response.status}`);
   }

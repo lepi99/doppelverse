@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fitWithin, renamedForType, resizeImage } from './imageUtils.js';
+import { computeCoverCrop, fitWithin, renamedForType, resizeImage } from './imageUtils.js';
 
 describe('fitWithin', () => {
     it('scales the longest side down and keeps the aspect ratio', () => {
@@ -76,5 +76,15 @@ describe('resizeImage', () => {
     it('reports unreadable images', async () => {
         vi.stubGlobal('createImageBitmap', vi.fn(async () => { throw new Error('bad'); }));
         await expect(resizeImage(fileOf(10), { maxDimension: 100 })).rejects.toThrow('could not be read');
+    });
+});
+
+describe('computeCoverCrop', () => {
+    it('center-crops wide landscapes horizontally', () => {
+        expect(computeCoverCrop(1200, 600, 600, 600)).toEqual({ sx: 300, sy: 0, sw: 600, sh: 600 });
+    });
+
+    it('crops tall portraits biased slightly toward the top to keep faces framed', () => {
+        expect(computeCoverCrop(600, 1000, 600, 600)).toEqual({ sx: 0, sy: 100, sw: 600, sh: 600 });
     });
 });

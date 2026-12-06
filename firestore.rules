@@ -33,11 +33,29 @@ service cloud.firestore {
       return !(field in data) || (data[field] is string && data[field].size() <= limit);
     }
 
+    function validOptionalHttpsUrl(data, field, limit) {
+      return !(field in data)
+        || (data[field] is string
+          && data[field].size() <= limit
+          && (data[field] == "" || data[field].matches("^https://.*")));
+    }
+
     function validEntityText(data) {
       return maxLen(data, "displayName", 200)
         && maxLen(data, "normalizedName", 200)
         && maxLen(data, "knownFor", 500)
-        && maxLen(data, "referenceUrl", 2000);
+        && validOptionalHttpsUrl(data, "referenceUrl", 2000);
+    }
+
+    function isAppendOnlyList(oldData, newData, field) {
+      return !(field in newData)
+        || (newData[field] is list
+          && newData[field].toSet().hasAll(oldData.get(field, []).toSet()));
+    }
+
+    function keepsNonEmptyString(oldData, newData, field) {
+      let existing = oldData.get(field, "");
+      return existing == "" || newData.get(field, "") == existing;
     }
 
     function validVoteCounters(oldCounts, newCounts) {
@@ -67,6 +85,13 @@ service cloud.firestore {
           && getAfter(likePath).data.userId == request.auth.uid)
         || (existsAfter(upPath)
           && getAfter(upPath).data.userId == request.auth.uid);
+    }
+
+    function isReactionRemovalFor(targetType, targetId) {
+      let likePath = reactionPath(targetType, targetId, "like");
+      let upPath = reactionPath(targetType, targetId, "up");
+      return (exists(likePath) && !existsAfter(likePath))
+        || (exists(upPath) && !existsAfter(upPath));
     }
 
     // A counter may only grow when the caller had no reaction before, so one user cannot add +1 repeatedly.
@@ -102,16 +127,27 @@ service cloud.firestore {
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["votes", "votedBy", "voteCounts"])
         && (request.resource.data.votes == resource.data.votes
-          || request.resource.data.votes == resource.data.votes + 1)
+          || request.resource.data.votes == resource.data.votes + 1
+          || (request.resource.data.votes == resource.data.votes - 1
+            && request.resource.data.votes >= 0
+            && (isReactionRemovalFor("legacyMatch", matchId) || isReactionRemovalFor("pair", matchId))))
         && request.resource.data.voteCounts is map
         && validVoteCounters(resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}), request.resource.data.voteCounts)
-        && validReactionIncrease(
-          "legacyMatch", matchId,
-          resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
-          request.resource.data.voteCounts
-        )
+        && (validReactionIncrease(
+            "legacyMatch", matchId,
+            resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
+            request.resource.data.voteCounts
+          )
+          && validReactionIncrease(
+            "pair", matchId,
+            resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
+            request.resource.data.voteCounts
+          ))
         && validVotedBy(resource.data.votedBy, request.resource.data.votedBy)
-        && isReactionWriteFor("legacyMatch", matchId);
+        && (isReactionWriteFor("legacyMatch", matchId)
+          || isReactionWriteFor("pair", matchId)
+          || isReactionRemovalFor("legacyMatch", matchId)
+          || isReactionRemovalFor("pair", matchId));
 
       allow delete: if isAdmin()
         || (signedIn() && resource.data.creatorId == request.auth.uid);
@@ -125,11 +161,23 @@ service cloud.firestore {
         && validEntityText(request.resource.data)
         && hasValidCreateAudit();
       allow update: if isAdmin()
-        || (signedIn()
+        || (isOwner(resource.data)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
             "displayName", "normalizedName", "knownFor", "referenceUrl",
             "tagIds", "photoIds", "primaryPhotoId", "updatedBy", "updatedAt"
           ])
+          && validEntityText(request.resource.data)
+          && hasValidUpdateAudit())
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "knownFor", "referenceUrl", "tagIds", "photoIds", "primaryPhotoId",
+            "updatedBy", "updatedAt"
+          ])
+          && keepsNonEmptyString(resource.data, request.resource.data, "knownFor")
+          && keepsNonEmptyString(resource.data, request.resource.data, "referenceUrl")
+          && keepsNonEmptyString(resource.data, request.resource.data, "primaryPhotoId")
+          && isAppendOnlyList(resource.data, request.resource.data, "tagIds")
+          && isAppendOnlyList(resource.data, request.resource.data, "photoIds")
           && validEntityText(request.resource.data)
           && hasValidUpdateAudit());
       allow delete: if isAdmin();
@@ -158,7 +206,8 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.id == pairId
         && request.resource.data.entityAId in request.resource.data.entityIds
-        && request.resource.data.entityBId in request.resource.data.entityIds
+        && (request.resource.data.get("matchType", "user_suggested") == "ai_generated"
+          || request.resource.data.entityBId in request.resource.data.entityIds)
         && request.resource.data.voteCounts == {"up": 0, "down": 0, "like": 0}
         && hasValidCreateAudit();
       allow update: if isAdmin()
@@ -177,14 +226,14 @@ service cloud.firestore {
             resource.data.get("voteCounts", {"up": 0, "down": 0, "like": 0}),
             request.resource.data.voteCounts
           )
-          && isReactionWriteFor("pair", pairId))
+          && (isReactionWriteFor("pair", pairId) || isReactionRemovalFor("pair", pairId)))
         || (isOwner(resource.data)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
             "featureScores", "featureModel", "featureSchemaVersion",
             "featuresComparedAt", "updatedBy", "updatedAt"
           ])
           && hasValidUpdateAudit());
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() || isOwner(resource.data);
     }
 
     match /comments/{commentId} {

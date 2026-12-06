@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import moderation from '../../functions/moderation.js';
 
-const { parseModerationRequest, isActionableReport, reportResolution, removedPairModeration } = moderation;
+const {
+    parseModerationRequest,
+    isActionableReport,
+    reportResolution,
+    removedPairModeration,
+    isSafeMatchStoragePath,
+    storagePathFromDownloadUrl,
+    collectPairStoragePaths,
+} = moderation;
 
 describe('parseModerationRequest', () => {
     it('accepts a dismiss or remove request and trims the note', () => {
@@ -46,5 +54,48 @@ describe('moderation updates', () => {
             'moderation.reviewedAt': 't',
             'moderation.reason': 'spam',
         });
+    });
+});
+
+describe('Storage takedown path helpers', () => {
+    it('accepts only match-scoped Storage paths and rejects traversal or other prefixes', () => {
+        expect(isSafeMatchStoragePath('matches/u1/123-photo.jpg')).toBe(true);
+        expect(isSafeMatchStoragePath('images/human/123.jpg')).toBe(false);
+        expect(isSafeMatchStoragePath('matches/u1/../secret.jpg')).toBe(false);
+        expect(isSafeMatchStoragePath('matches/u1/nested/file.jpg')).toBe(false);
+        expect(isSafeMatchStoragePath('')).toBe(false);
+    });
+
+    it('extracts safe Storage paths from Firebase Storage download URLs', () => {
+        expect(storagePathFromDownloadUrl(
+            'https://firebasestorage.googleapis.com/v0/b/doppelverse.firebasestorage.app/o/matches%2Fu1%2Fphoto.jpg?alt=media&token=abc',
+        )).toBe('matches/u1/photo.jpg');
+        expect(storagePathFromDownloadUrl(
+            'https://firebasestorage.googleapis.com/v0/b/doppelverse.firebasestorage.app/o/images%2Fhuman%2Fphoto.jpg?alt=media',
+        )).toBeNull();
+        expect(storagePathFromDownloadUrl('https://upload.wikimedia.org/wikipedia/commons/a.jpg')).toBeNull();
+    });
+
+    it('collects unique match paths from photos, legacy fields, and OG images', () => {
+        const paths = collectPairStoragePaths({
+            legacyData: {
+                userImageUrl: 'https://firebasestorage.googleapis.com/v0/b/b/o/matches%2Fu1%2Fu.jpg?alt=media',
+                userImageThumbUrl: 'https://firebasestorage.googleapis.com/v0/b/b/o/matches%2Fu1%2Fu-thumb.jpg?alt=media',
+                famousImageUrl: 'https://commons.wikimedia.org/wiki/File:External.jpg',
+                ogImageStoragePath: 'matches/u1/og.jpg',
+            },
+            pairData: {
+                ogImageStoragePath: 'matches/u1/og.jpg',
+            },
+            photoDocs: [
+                { storagePath: 'matches/u1/u.jpg', thumbPath: 'matches/u1/u-thumb.jpg' },
+                { storagePath: 'images/human/ignore-me.jpg' },
+            ],
+        });
+        expect(paths.sort()).toEqual([
+            'matches/u1/og.jpg',
+            'matches/u1/u-thumb.jpg',
+            'matches/u1/u.jpg',
+        ]);
     });
 });

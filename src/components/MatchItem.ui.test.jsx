@@ -5,16 +5,11 @@ import userEvent from '@testing-library/user-event';
 const mocks = vi.hoisted(() => ({
     useFirebase: vi.fn(),
     handleVote: vi.fn(),
-    getDoc: vi.fn(),
+    recordReaction: vi.fn(),
 }));
 
 vi.mock('../hooks/useFirebase.js', () => ({ useFirebase: mocks.useFirebase }));
 vi.mock('../utils/firestoreUtils.js', () => ({ handleVote: mocks.handleVote }));
-vi.mock('firebase/firestore', () => ({
-    collection: vi.fn((_db, path) => ({ path })),
-    doc: vi.fn((ref, id) => ({ path: `${ref.path}/${id}` })),
-    getDoc: mocks.getDoc,
-}));
 
 import MatchItem from './MatchItem.jsx';
 
@@ -29,22 +24,24 @@ const match = {
     analysis: 'Same smile.',
 };
 
-const noReaction = { exists: () => false };
-
 beforeEach(() => {
     vi.clearAllMocks();
-    mocks.useFirebase.mockReturnValue({ db: {}, userId: 'u1' });
-    mocks.getDoc.mockResolvedValue(noReaction);
+    mocks.useFirebase.mockReturnValue({
+        db: {},
+        userId: 'u1',
+        userReactions: {},
+        recordReaction: mocks.recordReaction,
+    });
 });
 
 describe('MatchItem voting', () => {
     it('asks signed-out visitors to sign in and disables voting', () => {
-        mocks.useFirebase.mockReturnValue({ db: {}, userId: null });
+        mocks.useFirebase.mockReturnValue({ db: {}, userId: null, userReactions: {}, recordReaction: mocks.recordReaction });
         render(<MatchItem match={match} />);
         expect(screen.getByRole('button', { name: 'Sign in to vote' })).toBeDisabled();
     });
 
-    it('records a vote, shows the new total, and blocks a second vote', async () => {
+    it('records a vote, updates shared reactions, shows the new total, and blocks a second vote', async () => {
         mocks.handleVote.mockResolvedValue({ success: true, newVotes: 4 });
         const user = userEvent.setup();
         render(<MatchItem match={match} />);
@@ -52,6 +49,7 @@ describe('MatchItem voting', () => {
         await user.click(screen.getByRole('button', { name: /Doppel \(3\)/ }));
 
         expect(mocks.handleVote).toHaveBeenCalledWith({}, 'u1', 'p1');
+        expect(mocks.recordReaction).toHaveBeenCalledWith('p1', 'up');
         const voted = await screen.findByRole('button', { name: /Your Doppel \(4\)/ });
         expect(voted).toBeDisabled();
         expect(mocks.handleVote).toHaveBeenCalledTimes(1);
@@ -66,10 +64,16 @@ describe('MatchItem voting', () => {
 
         expect(await screen.findByText(/permission-denied/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Doppel \(3\)/ })).toBeEnabled();
+        expect(mocks.recordReaction).not.toHaveBeenCalled();
     });
 
-    it('shows an existing reaction from a previous session as already voted', async () => {
-        mocks.getDoc.mockImplementation(async (ref) => ({ exists: () => ref.path === 'votes/pair_p1_u1_like' }));
+    it('shows an existing reaction from shared FirebaseContext without per-card reads', async () => {
+        mocks.useFirebase.mockReturnValue({
+            db: {},
+            userId: 'u1',
+            userReactions: { p1: 'like' },
+            recordReaction: mocks.recordReaction,
+        });
         render(<MatchItem match={match} />);
 
         const button = await screen.findByRole('button', { name: /Your Like \(3\)/ });
@@ -77,10 +81,9 @@ describe('MatchItem voting', () => {
         expect(mocks.handleVote).not.toHaveBeenCalled();
     });
 
-    it('treats a uid already in votedBy as voted without waiting for the reaction lookup', async () => {
-        mocks.getDoc.mockReturnValue(new Promise(() => {}));
+    it('treats a uid already in votedBy as voted immediately', async () => {
         render(<MatchItem match={{ ...match, votedBy: ['u1'] }} />);
-        await waitFor(() => expect(screen.getByRole('button', { name: /Your Like \(3\)/ })).toBeDisabled());
+        await waitFor(() => expect(screen.getByRole('button', { name: /Your Doppel \(3\)/ })).toBeDisabled());
     });
 });
 

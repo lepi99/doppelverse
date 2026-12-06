@@ -1,5 +1,4 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { collection, doc, getDoc } from 'firebase/firestore';
 import { handleVote } from '../utils/firestoreUtils.js';
 import { isPlainLeftClick, pairPath } from '../utils/routes.js';
 import { useFirebase } from '../hooks/useFirebase.js';
@@ -11,36 +10,30 @@ import { Card, Typography, Chip, Box, Stack, Button, Divider } from '@mui/materi
  * @param {object} match - The match data object.
  * @param {boolean} isHome - If true, renders a simplified view for the home/recent lists.
  */
-const MatchItem = ({ match, isHome = false, onOpen, commentCount = 0 }) => {
+const MatchItem = ({ match, isHome = false, onOpen, onTagClick, commentCount = 0 }) => {
     const [votes, setVotes] = useState(match.votes);
     const [voted, setVoted] = useState(false);
     const [reaction, setReaction] = useState(null);
     const [voteError, setVoteError] = useState('');
-    const { db, userId } = useFirebase();
+    const { db, userId, userReactions, recordReaction } = useFirebase();
+    const storedReaction = userId && match.id ? userReactions?.[match.id] || null : null;
 
     useEffect(() => {
         setVotes(match.votes);
-        setVoted(Boolean(userId && match.votedBy?.includes(userId)));
-        setReaction(null);
-        if (!db || !userId || !match.id) return;
-
-        Promise.all([
-            getDoc(doc(collection(db, 'votes'), `pair_${match.id}_${userId}_up`)),
-            getDoc(doc(collection(db, 'votes'), `pair_${match.id}_${userId}_like`)),
-            getDoc(doc(collection(db, 'votes'), `legacyMatch_${match.id}_${userId}_up`)),
-            getDoc(doc(collection(db, 'votes'), `legacyMatch_${match.id}_${userId}_like`)),
-        ]).then(([pairUp, pairLike, legacyUp, legacyLike]) => {
-            if (pairUp.exists() || legacyUp.exists()) {
-                setReaction('doppel');
-                setVoted(true);
-            } else if (pairLike.exists() || legacyLike.exists()) {
-                setReaction('like');
-                setVoted(true);
-            }
-        }).catch(error => {
-            console.error('Unable to load reaction state:', error);
-        });
-    }, [db, match.id, match.votes, match.votedBy, userId]);
+        if (storedReaction === 'up') {
+            setReaction('doppel');
+            setVoted(true);
+        } else if (storedReaction === 'like') {
+            setReaction('like');
+            setVoted(true);
+        } else if (userId && match.votedBy?.includes(userId)) {
+            setReaction('doppel');
+            setVoted(true);
+        } else {
+            setReaction(null);
+            setVoted(false);
+        }
+    }, [match.votes, match.votedBy, storedReaction, userId]);
 
     // Memoized handler for voting
     const voteHandler = useCallback(async () => {
@@ -52,18 +45,19 @@ const MatchItem = ({ match, isHome = false, onOpen, commentCount = 0 }) => {
             setVotes(result.newVotes);
             setVoted(true);
             setReaction('doppel');
+            recordReaction?.(match.id, 'up');
         } else {
             setVoted(false); // Re-enable if the vote failed
             setVoteError(`Unable to record your vote (${result.errorCode || 'vote-failed'}). Please try again.`);
         }
-    }, [db, userId, match.id, voted]);
+    }, [db, userId, match.id, voted, recordReaction]);
 
     const renderImages = (large = false) => {
         const imgSx = large
             ? { display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: 1.5, boxShadow: 1 }
             : { width: { xs: 60, sm: 80 }, height: { xs: 60, sm: 80 }, objectFit: 'cover', borderRadius: 1.5, boxShadow: 1 };
-        const userImage = match.userImageThumbUrl || match.userImageUrl || (match.userImageBase64 ? `data:image/jpeg;base64,${match.userImageBase64}` : '');
-        const famousImage = match.famousImageThumbUrl || match.famousImageUrl || (match.famousImageBase64 ? `data:image/jpeg;base64,${match.famousImageBase64}` : '');
+        const userImage = match.userImageThumbUrl || match.userImageUrl || (match.userImageBase64 ? `data:image/jpeg;base64,${match.userImageBase64}` : null);
+        const famousImage = match.famousImageThumbUrl || match.famousImageUrl || (match.famousImageBase64 ? `data:image/jpeg;base64,${match.famousImageBase64}` : null);
         if (match.matchType === 'user_suggested' && famousImage) {
             return (
                 <Stack direction="row" spacing={1} sx={large ? { width: '100%' } : undefined}>
@@ -72,14 +66,14 @@ const MatchItem = ({ match, isHome = false, onOpen, commentCount = 0 }) => {
                         <Chip label={match.celebrityName} title={match.celebrityName} size="small" sx={{ position: 'absolute', top: -8, left: -8, maxWidth: 112, bgcolor: 'primary.main', color: 'white', height: 18, fontSize: '0.65rem', '& .MuiChip-label': { overflow: 'hidden', textOverflow: 'ellipsis' } }} />
                     </Box>
                     <Box position="relative" sx={large ? { flex: 1, minWidth: 0 } : undefined}>
-                        <Box component="img" loading="lazy" decoding="async" src={userImage} alt={match.candidateName || 'Second match'} onError={(e) => e.target.src = `https://placehold.co/80x80/EC4899/FFFFFF?text=${encodeURIComponent(match.candidateName?.slice(0, 10) || 'Photo')}`} sx={imgSx} />
+                        <Box component="img" loading="lazy" decoding="async" src={userImage || undefined} alt={match.candidateName || 'Second match'} onError={(e) => e.target.src = `https://placehold.co/80x80/EC4899/FFFFFF?text=${encodeURIComponent(match.candidateName?.slice(0, 10) || 'Photo')}`} sx={imgSx} />
                         <Chip label={match.candidateName || 'Second match'} title={match.candidateName || 'Second match'} size="small" sx={{ position: 'absolute', top: -8, left: -8, maxWidth: 112, bgcolor: 'secondary.main', color: 'white', height: 18, fontSize: '0.65rem', '& .MuiChip-label': { overflow: 'hidden', textOverflow: 'ellipsis' } }} />
                     </Box>
                 </Stack>
             );
         }
         return (
-            <Box component="img" loading="lazy" decoding="async" src={userImage} alt="User Match" onError={(e) => e.target.src = 'https://placehold.co/80x80/EEEEEE/AAAAAA?text=Image'} sx={imgSx} />
+            <Box component="img" loading="lazy" decoding="async" src={userImage || undefined} alt="User Match" onError={(e) => e.target.src = 'https://placehold.co/80x80/EEEEEE/AAAAAA?text=Image'} sx={imgSx} />
         );
     };
 
@@ -87,7 +81,20 @@ const MatchItem = ({ match, isHome = false, onOpen, commentCount = 0 }) => {
         if (match.customTags && match.customTags.length > 0) {
             return (
                 <Stack direction="row" spacing={0.5} mt={1} useFlexGap flexWrap="wrap">
-                    {match.customTags.map(tag => <Chip key={tag} label={tag} size="small" sx={{ bgcolor: 'grey.200', color: 'text.secondary', fontSize: '0.7rem' }} />)}
+                    {match.customTags.map(tag => (
+                        <Chip
+                            key={tag}
+                            label={tag}
+                            size="small"
+                            clickable={Boolean(onTagClick)}
+                            onClick={onTagClick ? (event) => {
+                                event.preventDefault();
+                                event.stopPropagation();
+                                onTagClick(tag);
+                            } : undefined}
+                            sx={{ bgcolor: 'grey.200', color: 'text.secondary', fontSize: '0.7rem' }}
+                        />
+                    ))}
                 </Stack>
             );
         }

@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../firebaseConfig.js', () => ({ storage: {} }));
 vi.mock('../utils/storageUtils.js', () => ({
     uploadMatchImage: vi.fn(),
+    uploadPairOgImage: vi.fn().mockResolvedValue(null),
     deleteUploadedMatchImage: vi.fn(),
 }));
 vi.mock('../utils/matchQueries.js', () => ({ fetchRecentMatches: mocks.fetchRecentMatches }));
@@ -113,5 +114,45 @@ describe('SuggestDoubleTab', () => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
         render(<SuggestDoubleTab db={db} userId="u1" authReady />);
         expect(await screen.findByText(/Existing names could not be loaded/)).toBeInTheDocument();
+    });
+
+    it('keeps an uploaded photo when fixing a typo in the person name', async () => {
+        URL.createObjectURL = vi.fn(() => 'blob:uploaded');
+        URL.revokeObjectURL = vi.fn();
+        const user = userEvent.setup();
+        const { container } = render(<SuggestDoubleTab db={db} userId="u1" authReady />);
+        await waitFor(() => expect(screen.queryByText(/Loading existing people/)).not.toBeInTheDocument());
+
+        const firstInput = screen.getByRole('combobox', { name: /First Person's Name/ });
+        await user.type(firstInput, 'Keanu Reev');
+        const fileInput = container.querySelectorAll('input[type="file"]')[0];
+        await user.upload(fileInput, new File(['pixels'], 'keanu.jpg', { type: 'image/jpeg' }));
+        expect(screen.getByText('keanu.jpg')).toBeInTheDocument();
+
+        // Fixing the typo must not wipe the uploaded file.
+        await user.type(firstInput, 'es');
+        expect(screen.getByText('keanu.jpg')).toBeInTheDocument();
+        delete URL.createObjectURL;
+        delete URL.revokeObjectURL;
+    });
+
+    it('warns about duplicate pairs (regardless of order) and blocks matching a person with themselves', async () => {
+        const onOpenPair = vi.fn();
+        const user = userEvent.setup();
+        render(<SuggestDoubleTab db={db} userId="u1" authReady onOpenPair={onOpenPair} />);
+        await waitFor(() => expect(screen.queryByText(/Loading existing people/)).not.toBeInTheDocument());
+
+        // Reverse order of existingMatches (Grace vs Ada) should trigger duplicate warning.
+        await user.type(screen.getByRole('combobox', { name: /First Person's Name/ }), 'Grace Hopper');
+        await user.type(screen.getByRole('combobox', { name: /Second Person's Name/ }), 'Ada Lovelace');
+        expect(await screen.findByText(/already exists/i)).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'View existing' }));
+        expect(onOpenPair).toHaveBeenCalledWith(existingMatches[0]);
+
+        // Same person in both pickers shows warning and disables submit.
+        await user.clear(screen.getByRole('combobox', { name: /Second Person's Name/ }));
+        await user.type(screen.getByRole('combobox', { name: /Second Person's Name/ }), 'Grace Hopper');
+        expect(await screen.findByText(/choose two different people/i)).toBeInTheDocument();
+        expect(submitButton()).toBeDisabled();
     });
 });

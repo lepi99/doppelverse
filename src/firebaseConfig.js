@@ -1,6 +1,6 @@
 // src/firebaseConfig.js
 import { initializeApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
@@ -28,7 +28,7 @@ if (missingConfig.length) {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// App Check proves requests come from this web app. Enable it by setting the reCAPTCHA v3
+// App Check proves requests come from this web app. Enable it by setting the reCAPTCHA Enterprise
 // site key; then turn on enforcement in Firebase Console and ENFORCE_APP_CHECK for functions.
 const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 if (typeof window !== "undefined" && recaptchaSiteKey) {
@@ -36,7 +36,7 @@ if (typeof window !== "undefined" && recaptchaSiteKey) {
     self.FIREBASE_APPCHECK_DEBUG_TOKEN = process.env.NEXT_PUBLIC_APPCHECK_DEBUG_TOKEN;
   }
   initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+    provider: new ReCaptchaEnterpriseProvider(recaptchaSiteKey),
     isTokenAutoRefreshEnabled: true,
   });
 }

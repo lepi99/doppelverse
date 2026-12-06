@@ -37,13 +37,17 @@ async function uploadPerson({ storage, userId, person, credit, photoBaseUrl, fet
         fetchBlob(fetchImpl, `${photoBaseUrl}/${credit.slug}.jpg`),
         fetchBlob(fetchImpl, `${photoBaseUrl}/${credit.slug}-thumb.jpg`),
     ]);
+    const storagePath = `${base}.jpg`;
+    const thumbPath = `${base}-thumb.jpg`;
     const [url, thumbUrl] = await Promise.all([
-        uploadPhoto(storage, userId, `${base}.jpg`, photo),
-        uploadPhoto(storage, userId, `${base}-thumb.jpg`, thumb, { variant: 'thumbnail' }),
+        uploadPhoto(storage, userId, storagePath, photo),
+        uploadPhoto(storage, userId, thumbPath, thumb, { variant: 'thumbnail' }),
     ]);
     return {
         url,
         thumbUrl,
+        storagePath,
+        thumbPath,
         profile: { name: person.name, knownFor: person.knownFor, referenceUrl: credit.sourceUrl, tags: [] },
     };
 }
@@ -76,7 +80,14 @@ export async function seedCelebrityPairs({
         // In the app's model the first person is the "famous" side and the second is the "candidate" side.
         await saveUserSuggestedMatch(
             db, userId, true, first.profile, second.profile, second.url, first.url,
-            themeId, pair.tags, pair.description, { famous: first.thumbUrl, candidate: second.thumbUrl },
+            themeId, pair.tags, pair.description, {
+                famous: first.thumbUrl,
+                candidate: second.thumbUrl,
+                famousStoragePath: first.storagePath,
+                famousThumbPath: first.thumbPath,
+                candidateStoragePath: second.storagePath,
+                candidateThumbPath: second.thumbPath,
+            },
         );
         created += 1;
         onProgress(`Published: ${label}`);

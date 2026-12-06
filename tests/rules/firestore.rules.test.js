@@ -83,6 +83,52 @@ describe('entities', () => {
     await assertFails(deleteDoc(doc(asUser('u1'), 'entities/e1')));
     await assertSucceeds(deleteDoc(doc(asUser('a1', { admin: true }), 'entities/e1')));
   });
+
+  it('requires https:// on non-empty referenceUrl', async () => {
+    await assertSucceeds(setDoc(doc(asUser('u1'), 'entities/e-https'), {
+      ...entity('u1'), id: 'e-https', referenceUrl: 'https://en.wikipedia.org/wiki/Someone',
+    }));
+    await assertFails(setDoc(doc(asUser('u1'), 'entities/e-js'), {
+      ...entity('u1'), id: 'e-js', referenceUrl: 'javascript:alert(1)',
+    }));
+    await assertFails(setDoc(doc(asUser('u1'), 'entities/e-http'), {
+      ...entity('u1'), id: 'e-http', referenceUrl: 'http://example.com',
+    }));
+  });
+
+  it('prevents non-owners from overwriting names, existing metadata, or deleting photos/tags', async () => {
+    await seed('entities/e1', {
+      ...entity('u1'),
+      knownFor: 'Actor',
+      referenceUrl: 'https://example.com/u1',
+      tagIds: ['t1'],
+      photoIds: ['ph1'],
+      primaryPhotoId: 'ph1',
+    });
+    const other = asUser('u2');
+    const stamp = Timestamp.now();
+
+    // Non-owner cannot rename, overwrite existing knownFor/referenceUrl, or drop existing tags/photos.
+    await assertFails(updateDoc(doc(other, 'entities/e1'), { displayName: 'Vandal', updatedBy: 'u2', updatedAt: stamp }));
+    await assertFails(updateDoc(doc(other, 'entities/e1'), { knownFor: 'Hijacked', updatedBy: 'u2', updatedAt: stamp }));
+    await assertFails(updateDoc(doc(other, 'entities/e1'), { referenceUrl: 'https://evil.example', updatedBy: 'u2', updatedAt: stamp }));
+    await assertFails(updateDoc(doc(other, 'entities/e1'), { photoIds: ['ph2'], updatedBy: 'u2', updatedAt: stamp }));
+
+    // Non-owner can append new tags and photos while preserving existing values.
+    await assertSucceeds(updateDoc(doc(other, 'entities/e1'), {
+      tagIds: ['t1', 't2'],
+      photoIds: ['ph1', 'ph2'],
+      updatedBy: 'u2',
+      updatedAt: stamp,
+    }));
+
+    // Owner can still update their own entity fields (with valid https:// URL).
+    await assertSucceeds(updateDoc(doc(asUser('u1'), 'entities/e1'), {
+      knownFor: 'Actor and director',
+      updatedBy: 'u1',
+      updatedAt: stamp,
+    }));
+  });
 });
 
 describe('legacy doubles_ratings', () => {
@@ -150,6 +196,16 @@ describe('legacy doubles_ratings', () => {
     await seed(path, match);
     await assertFails(castVote(asUser('u2'), 'up', { ...noVotes, up: 1 }, { votedBy: ['u2', 'u3'] }));
   });
+
+  it('lets a user remove their own vote and decrement the total', async () => {
+    await seed(path, { ...match, votes: 1, votedBy: ['u2'], voteCounts: { ...noVotes, up: 1 } });
+    await seed('votes/legacyMatch_m1_u2_up', voteDoc('up'));
+    const db = asUser('u2');
+    const batch = writeBatch(db);
+    batch.delete(doc(db, 'votes/legacyMatch_m1_u2_up'));
+    batch.update(doc(db, path), { votes: 0, votedBy: [], voteCounts: noVotes });
+    await assertSucceeds(batch.commit());
+  });
 });
 
 describe('pairs voting', () => {
@@ -186,6 +242,31 @@ describe('pairs voting', () => {
     await seed('pairs/p1', { ...pair, voteCounts: { ...noVotes, up: 1 } });
     await seed('votes/pair_p1_u2_up', reaction('u2', 'up'));
     await assertFails(bump(asUser('u2'), { ...noVotes, up: 2 }));
+  });
+
+  it('allows single-entity ai_generated pairs and lets owners delete their own pairs', async () => {
+    const aiPair = {
+      id: 'ai-1',
+      entityAId: 'a',
+      entityBId: null,
+      entityIds: ['a'],
+      matchType: 'ai_generated',
+      voteCounts: noVotes,
+      ...audit('u1'),
+    };
+    await assertSucceeds(setDoc(doc(asUser('u1'), 'pairs/ai-1'), aiPair));
+    await assertFails(deleteDoc(doc(asUser('u2'), 'pairs/ai-1')));
+    await assertSucceeds(deleteDoc(doc(asUser('u1'), 'pairs/ai-1')));
+  });
+
+  it('lets a voter remove their own reaction on a pair', async () => {
+    await seed('pairs/p1', { ...pair, voteCounts: { ...noVotes, up: 1 } });
+    await seed('votes/pair_p1_u2_up', reaction('u2', 'up'));
+    const db = asUser('u2');
+    const batch = writeBatch(db);
+    batch.delete(doc(db, 'votes/pair_p1_u2_up'));
+    batch.update(doc(db, 'pairs/p1'), { voteCounts: noVotes, updatedBy: 'u2', updatedAt: Timestamp.now() });
+    await assertSucceeds(batch.commit());
   });
 });
 

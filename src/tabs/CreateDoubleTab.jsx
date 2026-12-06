@@ -11,6 +11,7 @@ import PhotoPrivacyNotice from '../components/PhotoPrivacyNotice.jsx';
 import AiMatchResult from '../components/AiMatchResult.jsx';
 import { ANIMAL_THEME_ID, CARTOON_THEME_ID, HISTORIC_THEME_ID, PAINTING_THEME_ID, PEOPLE_THEME_ID, STATUE_THEME_ID } from '../services/animalMatchService.js';
 import { LOCAL_MODES } from './localModes.js';
+import { useFirebase } from '../hooks/useFirebase.js';
 import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Button, Alert, CircularProgress, Card, CardContent } from '@mui/material';
 
 // Cloud Function errors whose message is written for the user (the rest get a generic prefix).
@@ -27,12 +28,38 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
     const [votes, setVotes] = useState(0);
     const [file, setFile] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [publishing, setPublishing] = useState(false);
     const [error, setError] = useState(null);
     const [result, setResult] = useState(null);
     const [animalResult, setAnimalResult] = useState(null);
     const [themeId, setThemeId] = useState('celebrity');
     const previewUrl = useObjectUrl(file);
     const localMode = LOCAL_MODES[themeId];
+    const { recordReaction } = useFirebase();
+
+    const runLocalMode = useCallback(async (targetModeId) => {
+        const mode = LOCAL_MODES[targetModeId];
+        if (!mode || !file || !userId) return;
+        setThemeId(targetModeId);
+        setLoading(true);
+        setError(null);
+        setResult(null);
+        try {
+            const { matches } = await mode.find(functions, file);
+            setAnimalResult({ matches, heading: mode.heading, modeId: targetModeId });
+        } catch (err) {
+            console.error('AI Matcher Operation failed:', err);
+            setError(USER_FACING_ERROR_CODES.has(err.code) ? err.message : `Error finding doppel. Details: ${err.message}`);
+        } finally {
+            setLoading(false);
+        }
+    }, [file, userId]);
+
+    const otherLocalModes = animalResult
+        ? Object.entries(LOCAL_MODES)
+            .filter(([id]) => id !== animalResult.modeId)
+            .map(([id, mode]) => ({ id, label: mode.chipLabel }))
+        : [];
 
     const handleFindDouble = useCallback(async () => {
         if (!file || !userId) {
@@ -48,7 +75,7 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
             // Local modes: describe the face, score it locally, and show the result without saving anything.
             if (localMode) {
                 const { matches } = await localMode.find(functions, file);
-                setAnimalResult({ matches, heading: localMode.heading });
+                setAnimalResult({ matches, heading: localMode.heading, modeId: themeId });
                 return;
             }
 
@@ -62,32 +89,17 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                 mimeType: imagePart.inlineData.mimeType,
             });
             const aiResult = apiResponse.data;
-            const uploadedImage = await uploadMatchImage(storage, userId, file, 'ai-input');
-            try {
-                const matchId = await saveNewMatch(db, userId, authReady, {
-                    themeId,
-                    celebrityMatch: aiResult.celebrityMatch,
-                    analysis: aiResult.analysis,
-                    imageUrl: uploadedImage.url,
-                    thumbUrl: uploadedImage.thumbUrl,
-                    storagePath: uploadedImage.storagePath,
-                    featureProfile: aiResult.featureProfile,
-                    featureEmbedding: aiResult.featureEmbedding,
-                    featureModel: aiResult.featureModel,
-                });
-
-                setResult({
-                    imageURL: previewUrl || uploadedImage.url,
-                    themeName: theme.name,
-                    celebrityMatch: aiResult.celebrityMatch,
-                    analysis: aiResult.analysis,
-                    matchId: matchId,
-                });
-                setVotes(0);
-            } catch (saveError) {
-                await deleteUploadedMatchImage(storage, uploadedImage);
-                throw saveError;
-            }
+            setResult({
+                imageURL: previewUrl,
+                themeId,
+                themeName: theme.name,
+                celebrityMatch: aiResult.celebrityMatch,
+                analysis: aiResult.analysis,
+                aiResult,
+                sourceFile: file,
+                matchId: null,
+            });
+            setVotes(0);
 
         } catch (err) {
             console.error("AI Matcher Operation failed:", err);
@@ -95,19 +107,55 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
         } finally {
             setLoading(false);
         }
-    }, [file, authReady, themeId, localMode, db, userId, previewUrl]);
+    }, [file, themeId, localMode, userId, previewUrl]);
+
+    const handlePublishResult = useCallback(async () => {
+        if (!result || result.matchId || !result.sourceFile || !userId || publishing) return;
+        setPublishing(true);
+        setError(null);
+        let uploadedImage = null;
+        try {
+            uploadedImage = await uploadMatchImage(storage, userId, result.sourceFile, 'ai-input');
+            const matchId = await saveNewMatch(db, userId, authReady, {
+                themeId: result.themeId,
+                celebrityMatch: result.celebrityMatch,
+                analysis: result.analysis,
+                imageUrl: uploadedImage.url,
+                thumbUrl: uploadedImage.thumbUrl,
+                storagePath: uploadedImage.storagePath,
+                thumbPath: uploadedImage.thumbPath,
+                featureProfile: result.aiResult?.featureProfile,
+                featureEmbedding: result.aiResult?.featureEmbedding,
+                featureModel: result.aiResult?.featureModel,
+            });
+            setResult((current) => current ? {
+                ...current,
+                imageURL: current.imageURL || uploadedImage.url,
+                matchId,
+            } : current);
+        } catch (saveError) {
+            if (uploadedImage) {
+                await deleteUploadedMatchImage(storage, uploadedImage);
+            }
+            console.error("Publishing AI match failed:", saveError);
+            setError(`Error publishing doppel. Details: ${saveError.message}`);
+        } finally {
+            setPublishing(false);
+        }
+    }, [authReady, db, publishing, result, userId]);
 
     const handleVoteUp = useCallback(async () => {
-        if (!result || votes > 1) return;
+        if (!result?.matchId || votes > 0) return;
         const voteResult = await handleVote(db, userId, result.matchId);
         if (voteResult.success) {
             setVotes(voteResult.newVotes);
+            recordReaction?.(result.matchId, 'up');
         }
-    }, [db, userId, result, votes]);
+    }, [db, userId, result, votes, recordReaction]);
 
     return (
         <Box>
-            <Typography variant="h4" fontWeight="bold" color="text.primary" mb={2}>
+            <Typography variant="h4" component="h1" fontWeight="bold" color="text.primary" mb={2}>
                 Create Your Doppel
             </Typography>
             <Typography variant="body1" color="text.secondary" mb={3}>
@@ -154,7 +202,7 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                         <Typography variant="body2" color="text.secondary" mb={2}>
                             A clear, front-facing photo gives the best result.
                         </Typography>
-                        <PhotoPrivacyNotice mode={localMode ? 'analyze' : 'save'} />
+                        <PhotoPrivacyNotice mode={localMode ? 'analyze' : 'aiPreview'} />
                         <Button variant="outlined" component="label" fullWidth sx={{ py: 1.25 }}>
                             {file ? 'Replace Photo' : 'Upload Your Photo'}
                             <input type="file" hidden accept="image/jpeg,image/png,image/webp" onChange={e => { setFile(e.target.files?.[0] || null); setError(null); setResult(null); setAnimalResult(null); }} />
@@ -219,10 +267,23 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                         </Box>
                     )}
                     {animalResult && !loading && (
-                        <AnimalMatchResults imageUrl={previewUrl} matches={animalResult.matches} heading={animalResult.heading} />
+                        <AnimalMatchResults
+                            imageUrl={previewUrl}
+                            matches={animalResult.matches}
+                            heading={animalResult.heading}
+                            otherModes={otherLocalModes}
+                            onSelectMode={runLocalMode}
+                        />
                     )}
                     {result && (
-                        <AiMatchResult result={result} votes={votes} canVote={Boolean(userId)} onVote={handleVoteUp} />
+                        <AiMatchResult
+                            result={result}
+                            votes={votes}
+                            canVote={Boolean(userId)}
+                            onVote={handleVoteUp}
+                            onPublish={handlePublishResult}
+                            publishing={publishing}
+                        />
                     )}
                     </CardContent>
                 </Card>

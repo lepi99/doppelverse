@@ -118,4 +118,31 @@ describe('known people', () => {
         expect(result.matches[0].percent).toBe(100);
         vi.unstubAllGlobals();
     });
+
+    it('reuses a cached face profile across local modes for the same photo and retries after failure', async () => {
+        mocks.describeFace
+            .mockRejectedValueOnce(new Error('temporary outage'))
+            .mockResolvedValue({ data: { profile } });
+        vi.stubGlobal('fetch', vi.fn((url) => Promise.resolve({
+            ok: true,
+            json: async () => (url === '/humans_characterization.json' ? people : animals),
+        })));
+        const file = new File(['same-photo'], 'me.jpg', { type: 'image/jpeg' });
+        const otherFile = new File(['other-photo'], 'friend.jpg', { type: 'image/jpeg' });
+
+        // First call fails and must not poison the cache.
+        await expect(findAnimalMatches({}, file)).rejects.toThrow('temporary outage');
+
+        // Next call succeeds and is reused by findPeopleMatches for the same File instance.
+        const animalRes = await findAnimalMatches({}, file);
+        const peopleRes = await findPeopleMatches({}, file);
+        expect(animalRes.matches[0].name).toBe('Greyhound');
+        expect(peopleRes.matches[0].name).toBe('Bob');
+        expect(mocks.describeFace).toHaveBeenCalledTimes(2); // 1 failed + 1 cached success
+
+        // A new File instance triggers a fresh describeFace call.
+        await findAnimalMatches({}, otherFile);
+        expect(mocks.describeFace).toHaveBeenCalledTimes(3);
+        vi.unstubAllGlobals();
+    });
 });

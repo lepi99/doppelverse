@@ -66,4 +66,21 @@ describe('VisualizeTab', () => {
         expect(screen.getByText('Character c1')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Load more characters' })).toBeEnabled();
     });
+
+    it('uses thumbnails when available and only links http(s) photo credits', async () => {
+        mocks.fetchCharactersPage.mockResolvedValue({
+            characters: [
+                { ...character('c1'), photoThumb: 'https://example.com/c1-thumb.jpg', photo_credit: 'https://commons.wikimedia.org/wiki/File:Test.jpg' },
+                { ...character('c2'), photo_credit: 'Jane Doe (CC BY 4.0)' },
+            ],
+            cursor: null,
+            hasMore: false,
+        });
+        render(<VisualizeTab db={db} userId="u1" />);
+
+        expect(await screen.findByAltText('Character c1')).toHaveAttribute('src', 'https://example.com/c1-thumb.jpg');
+        expect(screen.getByRole('link', { name: 'https://commons.wikimedia.org/wiki/File:Test.jpg' })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Test.jpg');
+        expect(screen.getByText(/Jane Doe \(CC BY 4.0\)/)).toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: /Jane Doe/ })).not.toBeInTheDocument();
+    });
 });

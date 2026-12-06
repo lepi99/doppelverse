@@ -1,9 +1,9 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { buildKnownPeople, saveUserSuggestedMatch, THEMES } from '../utils/firestoreUtils.js';
 import { fetchRecentMatches } from '../utils/matchQueries.js';
 import { storage } from '../firebaseConfig.js';
-import { deleteUploadedMatchImage, uploadMatchImage } from '../utils/storageUtils.js';
-import PersonPicker from '../components/PersonPicker.jsx';
+import { deleteUploadedMatchImage, uploadMatchImage, uploadPairOgImage } from '../utils/storageUtils.js';
+import PersonPicker, { normalizeName } from '../components/PersonPicker.jsx';
 import PhotoPrivacyNotice from '../components/PhotoPrivacyNotice.jsx';
 import { Box, Typography, Divider, Card, CardContent, TextField, Button, FormControl, InputLabel, Select, MenuItem, Alert, CircularProgress } from '@mui/material';
 
@@ -16,7 +16,19 @@ const buildPerson = (name, details) => ({
     tags: parseTags(details.tags),
 });
 
-const SuggestDoubleTab = ({ db, userId, authReady }) => {
+function findDuplicatePair(matches, firstName, secondName) {
+    const a = normalizeName(firstName);
+    const b = normalizeName(secondName);
+    if (!a || !b || a === b) return null;
+    return matches.find((match) => {
+        if (match.matchType !== 'user_suggested') return false;
+        const m1 = normalizeName(match.firstPerson?.name || match.celebrityName || '');
+        const m2 = normalizeName(match.secondPerson?.name || match.candidateName || '');
+        return (m1 === a && m2 === b) || (m1 === b && m2 === a);
+    }) || null;
+}
+
+const SuggestDoubleTab = ({ db, userId, authReady, onOpenPair }) => {
     const [firstName, setFirstName] = useState('');
     const [secondName, setSecondName] = useState('');
     const [fileA, setFileA] = useState(null);
@@ -29,6 +41,7 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
     const [tags, setTags] = useState('');
     const [themeId, setThemeId] = useState('celebrity');
     const [people, setPeople] = useState([]);
+    const [recentMatches, setRecentMatches] = useState([]);
     const [lookupLoading, setLookupLoading] = useState(true);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -43,7 +56,10 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
 
         fetchRecentMatches(db)
             .then((matches) => {
-                if (!cancelled) setPeople(buildKnownPeople(matches));
+                if (!cancelled) {
+                    setRecentMatches(matches);
+                    setPeople(buildKnownPeople(matches));
+                }
             })
             .catch((lookupError) => {
                 if (cancelled) return;
@@ -57,9 +73,16 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
         return () => { cancelled = true; };
     }, [db, peopleVersion]);
 
+    const isSamePerson = Boolean(firstName.trim() && normalizeName(firstName) === normalizeName(secondName));
+    const duplicatePair = useMemo(
+        () => findDuplicatePair(recentMatches, firstName, secondName),
+        [recentMatches, firstName, secondName]
+    );
+
     const canSubmit = Boolean(
         firstName.trim() &&
         secondName.trim() &&
+        !isSamePerson &&
         (fileA || imageA) &&
         (fileB || imageB) &&
         description.trim() &&
@@ -87,6 +110,7 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
                 firstImageUrl = uploaded.url;
                 thumbnails.famous = uploaded.thumbUrl;
                 thumbnails.famousStoragePath = uploaded.storagePath;
+                thumbnails.famousThumbPath = uploaded.thumbPath;
             }
             if (fileB) {
                 const uploaded = await uploadMatchImage(storage, userId, fileB, 'person-two');
@@ -94,6 +118,20 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
                 secondImageUrl = uploaded.url;
                 thumbnails.candidate = uploaded.thumbUrl;
                 thumbnails.candidateStoragePath = uploaded.storagePath;
+                thumbnails.candidateThumbPath = uploaded.thumbPath;
+            }
+
+            const ogImage = await uploadPairOgImage(
+                storage,
+                userId,
+                fileA || firstImageUrl,
+                fileB || secondImageUrl,
+                { firstName: firstName.trim(), secondName: secondName.trim() }
+            );
+            if (ogImage) {
+                uploadedImages.push(ogImage);
+                thumbnails.ogImageUrl = ogImage.url;
+                thumbnails.ogImageStoragePath = ogImage.storagePath;
             }
 
             const firstPerson = buildPerson(firstName, firstDetails);
@@ -138,7 +176,7 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
 
     return (
         <Box component="form" onSubmit={(event) => { event.preventDefault(); handleSubmitDouble(); }}>
-            <Typography variant="h4" fontWeight="bold" color="text.primary" mb={2}>
+            <Typography variant="h4" component="h1" fontWeight="bold" color="text.primary" mb={2}>
                 Suggest a Doppel
             </Typography>
             <Typography variant="body1" color="text.secondary" mb={3}>
@@ -182,6 +220,25 @@ const SuggestDoubleTab = ({ db, userId, authReady }) => {
                     onDetailsChange={setSecondDetails}
                 />
             </Box>
+
+            {isSamePerson && (
+                <Alert severity="warning" sx={{ mt: 3 }}>
+                    Please choose two different people for a doppel match.
+                </Alert>
+            )}
+            {duplicatePair && (
+                <Alert
+                    severity="warning"
+                    sx={{ mt: 3 }}
+                    action={onOpenPair ? (
+                        <Button color="inherit" size="small" onClick={() => onOpenPair(duplicatePair)}>
+                            View existing
+                        </Button>
+                    ) : null}
+                >
+                    A pair for <b>{duplicatePair.celebrityName} vs. {duplicatePair.candidateName}</b> already exists. You can still submit if you have a different comparison.
+                </Alert>
+            )}
 
             <Card variant="outlined" sx={{ mt: 3, borderRadius: 3, boxShadow: 0 }}>
                 <CardContent sx={{ p: { xs: 2, sm: 3 }, '&:last-child': { pb: { xs: 2, sm: 3 } } }}>

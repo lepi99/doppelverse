@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { fetchCharactersPage } from '../utils/matchQueries.js';
-import { Box, Grid, Card, CardMedia, CardContent, Typography, CircularProgress, Alert, Link, Button } from '@mui/material';
+import { Box, Card, CardMedia, CardContent, Typography, CircularProgress, Alert, Link, Button } from '@mui/material';
+
+const isHttpUrl = (value) => /^https?:\/\//i.test(String(value || '').trim());
 
 const VisualizeTab = ({ db, userId }) => {
     const [characters, setCharacters] = useState([]);
@@ -85,30 +87,56 @@ const VisualizeTab = ({ db, userId }) => {
 
     return (
         <Box>
-            <Typography variant="h4" fontWeight="bold" color="text.primary" mb={2}>
+            <Typography variant="h4" component="h1" fontWeight="bold" color="text.primary" mb={2}>
                 Visualize Database
             </Typography>
             <Typography variant="body1" color="text.secondary" mb={3}>
                 Here are the characters currently in the database, loaded in pages.
             </Typography>
-            <Grid container spacing={3}>
-                {characters.length === 0 ? (
-                    <Grid item xs={12}><Alert severity="info">No characters found. Use the "Upload" tab to add some!</Alert></Grid>
-                ) : (
-                    characters.map((char) => (
-                        <Grid item xs={12} sm={6} md={4} lg={3} key={char.id}>
-                            <Card sx={{ height: '100%' }}>
-                                <CardMedia component="img" height="200" image={char.photo} alt={char.name} sx={{ objectFit: 'cover' }} />
-                                <CardContent>
-                                    <Typography gutterBottom variant="h6" component="div" noWrap title={char.name}>{char.name}</Typography>
-                                    <Typography variant="body2" color="text.secondary">Type: {char.type}</Typography>
-                                    {char.photo_credit && <Typography variant="caption" color="text.secondary">Credit: <Link href={char.photo_credit} target="_blank" rel="noopener">{char.photo_credit}</Link></Typography>}
-                                </CardContent>
-                            </Card>
-                        </Grid>
-                    ))
-                )}
-            </Grid>
+            {characters.length === 0 ? (
+                <Alert severity="info">No characters found. Use the &quot;Upload&quot; tab to add some!</Alert>
+            ) : (
+                <Box
+                    sx={{
+                        display: 'grid',
+                        gridTemplateColumns: {
+                            xs: '1fr',
+                            sm: 'repeat(2, minmax(0, 1fr))',
+                            md: 'repeat(3, minmax(0, 1fr))',
+                            lg: 'repeat(4, minmax(0, 1fr))',
+                        },
+                        gap: 3,
+                    }}
+                >
+                    {characters.map((char) => (
+                        <Card key={char.id} variant="outlined" sx={{ height: '100%', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                            <CardMedia
+                                component="img"
+                                height="200"
+                                image={char.photoThumb || char.photo}
+                                alt={char.name}
+                                loading="lazy"
+                                decoding="async"
+                                sx={{ objectFit: 'cover' }}
+                            />
+                            <CardContent sx={{ flexGrow: 1 }}>
+                                <Typography gutterBottom variant="h6" component="div" noWrap title={char.name}>{char.name}</Typography>
+                                <Typography variant="body2" color="text.secondary">Type: {char.type}</Typography>
+                                {char.photo_credit && (
+                                    <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5, overflowWrap: 'anywhere' }}>
+                                        Credit:{' '}
+                                        {isHttpUrl(char.photo_credit) ? (
+                                            <Link href={char.photo_credit} target="_blank" rel="noopener noreferrer">{char.photo_credit}</Link>
+                                        ) : (
+                                            char.photo_credit
+                                        )}
+                                    </Typography>
+                                )}
+                            </CardContent>
+                        </Card>
+                    ))}
+                </Box>
+            )}
             {hasMore && (
                 <Box textAlign="center" mt={4}>
                     {loadMoreError && <Alert severity="error" sx={{ mb: 2 }}>{loadMoreError}</Alert>}

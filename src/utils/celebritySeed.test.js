@@ -52,7 +52,14 @@ describe('seedCelebrityPairs', () => {
         expect(secondPerson.name).toBe('Bea');
         expect(famousUrl).toBe('https://cdn/matches/u1/seed-ann.jpg');
         expect(candidateUrl).toBe('https://cdn/matches/u1/seed-bea.jpg');
-        expect(thumbs).toEqual({ famous: 'https://cdn/matches/u1/seed-ann-thumb.jpg', candidate: 'https://cdn/matches/u1/seed-bea-thumb.jpg' });
+        expect(thumbs).toEqual({
+            famous: 'https://cdn/matches/u1/seed-ann-thumb.jpg',
+            candidate: 'https://cdn/matches/u1/seed-bea-thumb.jpg',
+            famousStoragePath: 'matches/u1/seed-ann.jpg',
+            famousThumbPath: 'matches/u1/seed-ann-thumb.jpg',
+            candidateStoragePath: 'matches/u1/seed-bea.jpg',
+            candidateThumbPath: 'matches/u1/seed-bea-thumb.jpg',
+        });
         expect([themeId, tags, description]).toEqual(['celebrity', ['t'], 'Alike']);
     });
 

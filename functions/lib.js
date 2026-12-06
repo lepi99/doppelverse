@@ -55,6 +55,26 @@ function retryDelayMs(attempt) {
   return 500 * 2 ** attempt;
 }
 
+// Verifies the decoded base64 header matches the claimed JPEG, PNG, or WebP mime type.
+function hasMatchingImageMagicBytes(base64, mimeType) {
+  if (typeof base64 !== "string" || base64.length < 16) return false;
+  const header = Buffer.from(base64.slice(0, 16), "base64");
+  if (mimeType === "image/jpeg") {
+    return header.length >= 3 && header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff;
+  }
+  if (mimeType === "image/png") {
+    return header.length >= 8
+      && header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47
+      && header[4] === 0x0d && header[5] === 0x0a && header[6] === 0x1a && header[7] === 0x0a;
+  }
+  if (mimeType === "image/webp") {
+    return header.length >= 12
+      && header.subarray(0, 4).toString("ascii") === "RIFF"
+      && header.subarray(8, 12).toString("ascii") === "WEBP";
+  }
+  return false;
+}
+
 module.exports = {
   FEATURE_KEYS,
   sanitizeFeatureProfile,
@@ -64,4 +84,5 @@ module.exports = {
   refundedQuotaCount,
   isRetryableStatus,
   retryDelayMs,
+  hasMatchingImageMagicBytes,
 };

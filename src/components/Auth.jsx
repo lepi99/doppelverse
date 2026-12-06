@@ -2,18 +2,59 @@ import React, { useState } from 'react';
 import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
-  signOut
+  signInWithRedirect,
+  signOut,
 } from 'firebase/auth';
-import { auth } from '../firebaseConfig';
-import { Box, TextField, Button, Typography, Alert, Link, Divider, Stack, Avatar, Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
+import { auth } from '../firebaseConfig.js';
+import {
+  Alert,
+  Avatar,
+  Box,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  IconButton,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+
+const AUTH_ERROR_MESSAGES = {
+  'auth/email-already-in-use': 'This email address is already registered. Try logging in instead.',
+  'auth/invalid-credential': 'Incorrect email or password. Please try again.',
+  'auth/user-not-found': 'No account found with that email address.',
+  'auth/wrong-password': 'Incorrect password. Try again or reset your password.',
+  'auth/weak-password': 'Please choose a stronger password (at least 6 characters).',
+  'auth/invalid-email': 'Please enter a valid email address.',
+  'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.',
+  'auth/network-request-failed': 'Network error. Check your connection and try again.',
+  'auth/cancelled-popup-request': 'Sign-in was interrupted. Please try again.',
+};
+
+const POPUP_FALLBACK_CODES = new Set([
+  'auth/popup-blocked',
+  'auth/operation-not-supported-in-this-environment',
+]);
+
+export function formatAuthError(err) {
+  if (!err) return 'Authentication failed. Please try again.';
+  if (err.code === 'auth/popup-closed-by-user') return '';
+  return AUTH_ERROR_MESSAGES[err.code] || err.message || 'Authentication failed. Please try again.';
+}
 
 const Auth = ({ user, authError = '' }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [isLogin, setIsLogin] = useState(true);
+  const [notice, setNotice] = useState('');
+  const [mode, setMode] = useState('login'); // 'login' | 'signup' | 'reset'
+  const [submitting, setSubmitting] = useState(false);
   const [open, setOpen] = useState(false);
 
   React.useEffect(() => {
@@ -23,29 +64,58 @@ const Auth = ({ user, authError = '' }) => {
     }
   }, [authError]);
 
+  const switchMode = (nextMode) => {
+    setMode(nextMode);
+    setError('');
+    setNotice('');
+  };
+
   const handleAuth = async (e) => {
     e.preventDefault();
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) return;
     setError('');
+    setNotice('');
+    setSubmitting(true);
     try {
-      await (isLogin
-        ? signInWithEmailAndPassword(auth, email, password)
-        : createUserWithEmailAndPassword(auth, email, password));
-    } catch (err) {
-      if (err.code === 'auth/email-already-in-use') {
-        setError('This email address is already in use. Please try logging in.');
+      if (mode === 'reset') {
+        await sendPasswordResetEmail(auth, trimmedEmail);
+        setNotice('Password reset link sent. Check your inbox (and spam folder).');
+      } else if (mode === 'login') {
+        await signInWithEmailAndPassword(auth, trimmedEmail, password);
+        setOpen(false);
       } else {
-        setError(err.message);
+        await createUserWithEmailAndPassword(auth, trimmedEmail, password);
+        setOpen(false);
       }
+    } catch (err) {
+      setError(formatAuthError(err));
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const handleGoogleSignIn = async () => {
     setError('');
+    setNotice('');
+    setSubmitting(true);
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
+      setOpen(false);
     } catch (err) {
-      setError(err.message);
+      if (POPUP_FALLBACK_CODES.has(err?.code)) {
+        try {
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (redirectError) {
+          setError(formatAuthError(redirectError));
+        }
+      } else {
+        setError(formatAuthError(err));
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -53,7 +123,7 @@ const Auth = ({ user, authError = '' }) => {
     try {
       await signOut(auth);
     } catch (err) {
-      setError(err.message);
+      setError(formatAuthError(err));
     }
   };
 
@@ -76,20 +146,43 @@ const Auth = ({ user, authError = '' }) => {
     );
   }
 
+  const dialogTitle = mode === 'reset'
+    ? 'Reset Password'
+    : mode === 'login'
+      ? 'Welcome Back'
+      : 'Create an Account';
+
+  const dialogSubtitle = mode === 'reset'
+    ? 'Enter your email and we will send you a reset link.'
+    : mode === 'login'
+      ? 'Sign in to suggest and vote on doppels.'
+      : 'Join the Doppelverse community.';
+
+  const submitLabel = submitting
+    ? (mode === 'reset' ? 'Sending…' : mode === 'login' ? 'Signing in…' : 'Creating account…')
+    : (mode === 'reset' ? 'Send Reset Link' : mode === 'login' ? 'Login' : 'Sign Up');
+
   return (
     <>
-      <Button variant="contained" onClick={() => { setError(''); setOpen(true); }} sx={{ borderRadius: 2, px: 3 }}>
+      <Button
+        variant="contained"
+        onClick={() => {
+          setError('');
+          setNotice('');
+          setMode('login');
+          setOpen(true);
+        }}
+        sx={{ borderRadius: 2, px: 3 }}
+      >
         Login
       </Button>
-      <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="xs">
+      <Dialog open={open} onClose={() => !submitting && setOpen(false)} fullWidth maxWidth="xs">
         <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pr: 1 }}>
           <Box>
-            <Typography variant="h6" fontWeight="bold">{isLogin ? 'Welcome Back' : 'Create an Account'}</Typography>
-            <Typography variant="body2" color="text.secondary">
-              {isLogin ? 'Sign in to suggest and vote on doppels.' : 'Join the Doppelverse community.'}
-            </Typography>
+            <Typography variant="h6" fontWeight="bold">{dialogTitle}</Typography>
+            <Typography variant="body2" color="text.secondary">{dialogSubtitle}</Typography>
           </Box>
-          <IconButton aria-label="Close login" onClick={() => setOpen(false)}>×</IconButton>
+          <IconButton aria-label="Close login" onClick={() => setOpen(false)} disabled={submitting}>×</IconButton>
         </DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ pt: 1 }}>
@@ -103,44 +196,67 @@ const Auth = ({ user, authError = '' }) => {
                   required
                   fullWidth
                   autoFocus
+                  disabled={submitting}
                 />
-                <TextField
-                  type="password"
-                  label="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  fullWidth
-                />
-                <Button type="submit" variant="contained" size="large" fullWidth>
-                  {isLogin ? 'Login' : 'Sign Up'}
+                {mode !== 'reset' && (
+                  <TextField
+                    type="password"
+                    label="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    fullWidth
+                    disabled={submitting}
+                  />
+                )}
+                <Button type="submit" variant="contained" size="large" fullWidth disabled={submitting}>
+                  {submitLabel}
                 </Button>
-                <Link
-                  component="button"
-                  type="button"
-                  variant="body2"
-                  onClick={() => setIsLogin(!isLogin)}
-                  sx={{ alignSelf: 'center' }}
-                >
-                  {isLogin ? 'Need an account? Sign up' : 'Have an account? Login'}
-                </Link>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1}>
+                  <Link
+                    component="button"
+                    type="button"
+                    variant="body2"
+                    onClick={() => switchMode(mode === 'login' ? 'signup' : 'login')}
+                    disabled={submitting}
+                  >
+                    {mode === 'login' ? 'Need an account? Sign up' : 'Back to Login'}
+                  </Link>
+                  {mode === 'login' && (
+                    <Link
+                      component="button"
+                      type="button"
+                      variant="body2"
+                      onClick={() => switchMode('reset')}
+                      disabled={submitting}
+                    >
+                      Forgot password?
+                    </Link>
+                  )}
+                </Stack>
               </Stack>
             </Box>
-            <Divider>OR</Divider>
-            <Button
-              onClick={handleGoogleSignIn}
-              variant="outlined"
-              startIcon={
-                <img
-                  src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-                  alt="Google"
-                  style={{ width: 18, height: 18 }}
-                />
-              }
-              fullWidth
-            >
-              Sign in with Google
-            </Button>
+            {mode !== 'reset' && (
+              <>
+                <Divider>OR</Divider>
+                <Button
+                  onClick={handleGoogleSignIn}
+                  variant="outlined"
+                  disabled={submitting}
+                  startIcon={
+                    <img
+                      src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                      alt="Google"
+                      style={{ width: 18, height: 18 }}
+                    />
+                  }
+                  fullWidth
+                >
+                  {submitting ? 'Please wait…' : 'Sign in with Google'}
+                </Button>
+              </>
+            )}
+            {notice && <Alert severity="success">{notice}</Alert>}
             {error && <Alert severity="error">{error}</Alert>}
           </Stack>
         </DialogContent>

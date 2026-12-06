@@ -6,6 +6,12 @@ import { withoutHiddenMatches } from '../utils/moderation.js';
 import MatchItem from '../components/MatchItem.jsx';
 import { Box, Card, CardContent, Typography, Alert, Chip, Stack } from '@mui/material';
 
+export const TOP_LIMIT = 10;
+export const RECENT_LIMIT = 5;
+// Over-fetch before filtering moderated pairs so hidden items do not shrink the visible lists.
+export const TOP_FETCH_LIMIT = 25;
+export const RECENT_FETCH_LIMIT = 15;
+
 const ordinalRank = (rank) => {
     const remainder = rank % 100;
     if (remainder >= 11 && remainder <= 13) return `${rank}th`;
@@ -16,34 +22,43 @@ const ordinalRank = (rank) => {
 };
 
 // --- Home & Leaderboard Tab Component ---
-const HomeTab = ({ db, onOpenPair, pairOpen = false }) => {
+const HomeTab = ({ db, onOpenPair, onTagClick, pairOpen = false }) => {
     const [topDoubles, setTopDoubles] = useState([]);
     const [recentDoubles, setRecentDoubles] = useState([]);
+    const [topLoaded, setTopLoaded] = useState(false);
+    const [recentLoaded, setRecentLoaded] = useState(false);
     const [error, setError] = useState(null);
     const [commentCounts, setCommentCounts] = useState({});
 
     useEffect(() => {
         if (!db) return;
 
-        const topDoublesQuery = query(getCollectionRef(db), orderBy("votes", "desc"), limit(10));
+        setTopLoaded(false);
+        setRecentLoaded(false);
+
+        const topDoublesQuery = query(getCollectionRef(db), orderBy("votes", "desc"), limit(TOP_FETCH_LIMIT));
         const unsubscribeTop = onSnapshot(topDoublesQuery, (snapshot) => {
-            let matches = [];
+            const matches = [];
             snapshot.forEach((doc) => matches.push(doc.data()));
-            setTopDoubles(withoutHiddenMatches(matches));
+            setTopDoubles(withoutHiddenMatches(matches).slice(0, TOP_LIMIT));
+            setTopLoaded(true);
             setError(null);
         }, (err) => {
             console.error("Top Doubles Listener Error:", err);
+            setTopLoaded(true);
             setError("Error: Insufficient permissions for Leaderboard read. (Check Firestore Rules)");
         });
 
         // Recent Doubles Listener
-        const recentDoublesQuery = query(getCollectionRef(db), orderBy("timestamp", "desc"), limit(5));
+        const recentDoublesQuery = query(getCollectionRef(db), orderBy("timestamp", "desc"), limit(RECENT_FETCH_LIMIT));
         const unsubscribeRecent = onSnapshot(recentDoublesQuery, (snapshot) => {
-            let matches = [];
+            const matches = [];
             snapshot.forEach((doc) => matches.push(doc.data()));
-            setRecentDoubles(withoutHiddenMatches(matches));
+            setRecentDoubles(withoutHiddenMatches(matches).slice(0, RECENT_LIMIT));
+            setRecentLoaded(true);
         }, (err) => {
             console.error("Recent Doubles Listener Error:", err);
+            setRecentLoaded(true);
             // Don't overwrite the main error
         });
         return () => {
@@ -67,6 +82,7 @@ const HomeTab = ({ db, onOpenPair, pairOpen = false }) => {
 
     const renderLeaderboardList = (matches, title) => {
         if (error) return <Alert severity="error" sx={{ my: 2 }}>{error}</Alert>;
+        if (!topLoaded) return <Typography color="text.secondary" align="center" sx={{ my: 2, fontStyle: 'italic' }}>Loading top matches...</Typography>;
         if (!matches.length) return <Typography color="text.secondary" align="center" sx={{ my: 2, fontStyle: 'italic' }}>No {title} yet!</Typography>;
 
         return (
@@ -107,7 +123,7 @@ const HomeTab = ({ db, onOpenPair, pairOpen = false }) => {
                                     }
                                 }}
                             />
-                            <MatchItem match={match} isHome onOpen={onOpenPair} commentCount={commentCounts[match.id] || 0} />
+                            <MatchItem match={match} isHome onOpen={onOpenPair} onTagClick={onTagClick} commentCount={commentCounts[match.id] || 0} />
                         </Card>
                     );
                 })}
@@ -168,13 +184,15 @@ const HomeTab = ({ db, onOpenPair, pairOpen = false }) => {
                             {error 
                                 ? <Alert severity="error" sx={{ my: 2 }}>{error}</Alert>
                                 : <Stack spacing={2}>
-                                    {recentDoubles.length === 0
+                                    {!recentLoaded
                                         ? <Typography color="text.secondary" align="center" sx={{ fontStyle: 'italic', py: 2 }}>Loading recent matches...</Typography>
-                                        : recentDoubles.map(match => (
-                                            <Card key={match.id} variant="outlined" sx={{ display: 'flex', p: 1.5, boxShadow: 1, borderLeft: 4, borderColor: 'secondary.light' }}>
-                                                <MatchItem match={match} isHome onOpen={onOpenPair} commentCount={commentCounts[match.id] || 0} />
-                                            </Card>
-                                        ))}
+                                        : recentDoubles.length === 0
+                                            ? <Typography color="text.secondary" align="center" sx={{ fontStyle: 'italic', py: 2 }}>No recently added doppels yet!</Typography>
+                                            : recentDoubles.map(match => (
+                                                <Card key={match.id} variant="outlined" sx={{ display: 'flex', p: 1.5, boxShadow: 1, borderLeft: 4, borderColor: 'secondary.light' }}>
+                                                    <MatchItem match={match} isHome onOpen={onOpenPair} onTagClick={onTagClick} commentCount={commentCounts[match.id] || 0} />
+                                                </Card>
+                                            ))}
                                 </Stack>}
                         </CardContent>
                     </Card>

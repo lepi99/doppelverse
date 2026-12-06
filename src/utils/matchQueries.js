@@ -43,6 +43,24 @@ export async function fetchRecentMatches(db, maxCount = RECENT_MATCHES_LIMIT) {
 }
 
 /**
+ * Fetches matches created by a specific user (single-field equality query; no composite index needed).
+ */
+export async function fetchUserMatches(db, userId, { sortBy = 'timestamp', maxCount = 100 } = {}) {
+    if (!db || !userId) return [];
+    const snapshot = await getDocs(query(
+        getCollectionRef(db),
+        where('creatorId', '==', userId),
+        limit(maxCount)
+    ));
+    const matches = withoutHiddenMatches(snapshot.docs.map(item => item.data()));
+    return matches.sort((a, b) => (
+        sortBy === 'votes'
+            ? Number(b.votes || 0) - Number(a.votes || 0)
+            : Number(b.timestamp || 0) - Number(a.timestamp || 0)
+    ));
+}
+
+/**
  * Fetches one page of characters ordered by name with a document cursor.
  * @returns {Promise<{characters: object[], cursor: object | null, hasMore: boolean}>}
  */

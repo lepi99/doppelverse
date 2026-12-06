@@ -1,31 +1,63 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import Head from 'next/head';
+import { FirebaseProvider } from './contexts/FirebaseContext.jsx';
 import { useFirebase } from './hooks/useFirebase.js';
 import { useRoute } from './hooks/useRoute.js';
+import { buildBrowseUrl } from './utils/routes.js';
 import { TAB_THEMES } from './config/tabConfig.js';
 import HomeTab from './tabs/HomeTab.jsx';
-import BrowseDoublesTab from './tabs/BrowseDoublesTab.jsx';
-import CreateDoubleTab from './tabs/CreateDoubleTab.jsx';
-import SuggestDoubleTab from './tabs/SuggestDoubleTab.jsx';
-import CharacterUploader from './components/CharacterUploader.jsx';
-import VisualizeTab from './tabs/VisualizeTab.jsx';
-import ModerationTab from './tabs/ModerationTab.jsx';
 import Auth from './components/Auth.jsx';
 import Logo from './components/Logo.jsx';
 import TabBar from './components/TabBar.jsx';
-import PairDetailDialog from './components/PairDetailDialog.jsx';
 import { Alert, Snackbar, Box, Paper, CircularProgress, Typography } from '@mui/material';
+
+// Code-split non-default tabs, admin screens, and the detail dialog so the initial bundle stays lean.
+const BrowseDoublesTab = React.lazy(() => import('./tabs/BrowseDoublesTab.jsx'));
+const CreateDoubleTab = React.lazy(() => import('./tabs/CreateDoubleTab.jsx'));
+const SuggestDoubleTab = React.lazy(() => import('./tabs/SuggestDoubleTab.jsx'));
+const CharacterUploader = React.lazy(() => import('./components/CharacterUploader.jsx'));
+const VisualizeTab = React.lazy(() => import('./tabs/VisualizeTab.jsx'));
+const ModerationTab = React.lazy(() => import('./tabs/ModerationTab.jsx'));
+const PairDetailDialog = React.lazy(() => import('./components/PairDetailDialog.jsx'));
 
 // Development-only seeding helper; the dead branch is dropped from production builds.
 const DevSeedPanel = process.env.NODE_ENV === 'development'
     ? React.lazy(() => import('./components/DevSeedPanel.jsx'))
     : null;
 
-// --- Main Application Component (Router) ---
-const App = () => {
+const TabFallback = (
+    <Box display="flex" justifyContent="center" alignItems="center" py={6}>
+        <CircularProgress />
+    </Box>
+);
+
+// --- Main Application Shell (Router) ---
+const AppContent = () => {
     const { db, user, authReady, authError, isAdmin } = useFirebase();
     const { activeTab, setActiveTab, selectedPair, openPair, closePair, pairError, dismissPairError, pageTitle } = useRoute({ db, authReady, isAdmin });
+    const [deletedPairIds, setDeletedPairIds] = useState(() => new Set());
+    const [browseKey, setBrowseKey] = useState(0);
     const activeTheme = TAB_THEMES[activeTab] || TAB_THEMES.home;
+
+    const handleSelectTag = useCallback((tag) => {
+        if (!tag) return;
+        if (selectedPair) closePair();
+        const url = buildBrowseUrl({ tag });
+        window.history.pushState(null, '', url);
+        setActiveTab('explorer');
+        setBrowseKey((count) => count + 1);
+    }, [closePair, selectedPair, setActiveTab]);
+
+    const handlePairDeleted = useCallback((pairId) => {
+        if (pairId) {
+            setDeletedPairIds((current) => {
+                const next = new Set(current);
+                next.add(pairId);
+                return next;
+            });
+        }
+        closePair();
+    }, [closePair]);
 
     const renderTab = () => {
         if (!authReady) {
@@ -37,13 +69,21 @@ const App = () => {
             );
         }
 
-        const tabProps = { db, userId: user ? user.uid : null, authReady, onOpenPair: openPair, pairOpen: Boolean(selectedPair) };
+        const tabProps = {
+            db,
+            userId: user ? user.uid : null,
+            authReady,
+            onOpenPair: openPair,
+            onTagClick: handleSelectTag,
+            pairOpen: Boolean(selectedPair),
+            deletedPairIds,
+        };
 
         switch (activeTab) {
             case 'home':
                 return <HomeTab {...tabProps} />;
             case 'explorer':
-                return <BrowseDoublesTab {...tabProps} />;
+                return <BrowseDoublesTab key={browseKey} {...tabProps} />;
             case 'single':
                 return <CreateDoubleTab {...tabProps} />;
             case 'double':
@@ -60,7 +100,7 @@ const App = () => {
     };
 
     return (
-        <Box minHeight="100vh" p={{ xs: 2, sm: 4 }} display="flex" justifyContent="center" alignItems="flex-start" bgcolor="linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%)">
+        <Box minHeight="100vh" p={{ xs: 2, sm: 4 }} display="flex" justifyContent="center" alignItems="flex-start" sx={{ background: 'linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%)' }}>
             {/* The single owner of <title>; it follows the active tab or open pair. */}
             <Head>
                 <title>{pageTitle}</title>
@@ -106,7 +146,9 @@ const App = () => {
                         },
                     }}
                 >
-                    {renderTab()}
+                    <React.Suspense fallback={TabFallback}>
+                        {renderTab()}
+                    </React.Suspense>
                 </Paper>
                 {DevSeedPanel && (
                     <React.Suspense fallback={null}>
@@ -114,18 +156,30 @@ const App = () => {
                     </React.Suspense>
                 )}
             </Box>
-            <PairDetailDialog
-                match={selectedPair}
-                open={Boolean(selectedPair)}
-                onClose={closePair}
-                db={db}
-                userId={user?.uid || null}
-            />
+            {selectedPair && (
+                <React.Suspense fallback={null}>
+                    <PairDetailDialog
+                        match={selectedPair}
+                        open={Boolean(selectedPair)}
+                        onClose={closePair}
+                        onTagClick={handleSelectTag}
+                        onDeleted={handlePairDeleted}
+                        db={db}
+                        userId={user?.uid || null}
+                    />
+                </React.Suspense>
+            )}
             <Snackbar open={Boolean(pairError)} autoHideDuration={6000} onClose={dismissPairError}>
                 <Alert severity="warning" onClose={dismissPairError} sx={{ width: '100%' }}>{pairError}</Alert>
             </Snackbar>
         </Box>
     );
 };
+
+const App = () => (
+    <FirebaseProvider>
+        <AppContent />
+    </FirebaseProvider>
+);
 
 export default App;

@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import lib from '../../functions/lib.js';
 
-const { FEATURE_KEYS, sanitizeFeatureProfile, rateLimitDocId, nextQuotaCount, refundedQuotaCount, isRetryableStatus, retryDelayMs } = lib;
+const {
+  FEATURE_KEYS,
+  sanitizeFeatureProfile,
+  rateLimitDocId,
+  nextQuotaCount,
+  refundedQuotaCount,
+  isRetryableStatus,
+  retryDelayMs,
+  hasMatchingImageMagicBytes,
+} = lib;
 
 describe('sanitizeFeatureProfile', () => {
   it('keeps known categories with values between 0 and 1', () => {
@@ -75,5 +84,24 @@ describe('Gemini retry helpers', () => {
   it('backs off exponentially', () => {
     expect(retryDelayMs(0)).toBe(500);
     expect(retryDelayMs(1)).toBe(1000);
+  });
+});
+
+describe('hasMatchingImageMagicBytes', () => {
+  const jpegBase64 = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01]).toString('base64');
+  const pngBase64 = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d]).toString('base64');
+  const webpBase64 = Buffer.from('RIFF\x24\x00\x00\x00WEBPVP8 ', 'latin1').toString('base64');
+
+  it('accepts matching JPEG, PNG, and WebP headers', () => {
+    expect(hasMatchingImageMagicBytes(jpegBase64, 'image/jpeg')).toBe(true);
+    expect(hasMatchingImageMagicBytes(pngBase64, 'image/png')).toBe(true);
+    expect(hasMatchingImageMagicBytes(webpBase64, 'image/webp')).toBe(true);
+  });
+
+  it('rejects mismatched or non-image payloads', () => {
+    expect(hasMatchingImageMagicBytes(jpegBase64, 'image/png')).toBe(false);
+    expect(hasMatchingImageMagicBytes(pngBase64, 'image/jpeg')).toBe(false);
+    expect(hasMatchingImageMagicBytes(Buffer.from('<html>not an image</html>').toString('base64'), 'image/jpeg')).toBe(false);
+    expect(hasMatchingImageMagicBytes('short', 'image/jpeg')).toBe(false);
   });
 });

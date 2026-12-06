@@ -54,6 +54,18 @@ describe('renderPairHtml', () => {
         const html = renderPairHtml(shell, { matchType: 'user_suggested', celebrityName: 'Ana', candidateName: 'Bo' }, 'https://site.example', 'p1');
         expect(html).toContain('<title>Ana vs. Bo | Doppelverse</title>');
     });
+
+    it('prefers the stitched side-by-side OG image and includes dimensions', () => {
+        const html = renderPairHtml(
+            shell,
+            { ...pair, ogImageUrl: 'https://img.example/side-by-side.jpg' },
+            'https://site.example',
+            'p1',
+        );
+        expect(html).toContain('og:image" content="https://img.example/side-by-side.jpg"');
+        expect(html).toContain('og:image:width" content="1200"');
+        expect(html).toContain('og:image:height" content="630"');
+    });
 });
 
 describe('renderNotFoundHtml', () => {

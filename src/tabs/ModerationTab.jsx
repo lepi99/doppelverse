@@ -105,7 +105,7 @@ const ModerationTab = ({ db, userId }) => {
     return (
         <Box>
             <Stack direction="row" alignItems="center" justifyContent="space-between" mb={2}>
-                <Typography variant="h4" fontWeight="bold" color="text.primary">Moderation queue</Typography>
+                <Typography variant="h4" component="h1" fontWeight="bold" color="text.primary">Moderation queue</Typography>
                 <Button variant="outlined" onClick={load} disabled={loading}>Refresh</Button>
             </Stack>
             {notice && <Alert severity="success" sx={{ mb: 2 }}>{notice}</Alert>}

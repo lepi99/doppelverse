@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
     uploadMatchImage: vi.fn(),
     deleteUploadedMatchImage: vi.fn(),
     findAnimalMatches: vi.fn(),
+    findCartoonMatches: vi.fn(),
 }));
 
 vi.mock('../firebaseConfig.js', () => ({ functions: {}, storage: {} }));
@@ -29,6 +30,7 @@ vi.mock('../utils/firestoreUtils.js', async (importOriginal) => ({
 vi.mock('../services/animalMatchService.js', async (importOriginal) => ({
     ...(await importOriginal()),
     findAnimalMatches: mocks.findAnimalMatches,
+    findCartoonMatches: mocks.findCartoonMatches,
 }));
 
 import CreateDoubleTab from './CreateDoubleTab.jsx';
@@ -37,9 +39,9 @@ import { THEMES } from '../utils/firestoreUtils.js';
 const notice = () => screen.getByTestId('photo-privacy-notice');
 
 describe('CreateDoubleTab photo notice', () => {
-    it('warns that an AI-theme photo is saved publicly by default', () => {
+    it('explains that AI themes stay private until published', () => {
         render(<CreateDoubleTab db={{}} userId="u1" authReady />);
-        expect(notice()).toHaveTextContent(/public post that anyone can view/);
+        expect(notice()).toHaveTextContent(/nothing is stored or published unless you click Publish to community/);
     });
 
     it('says local-scoring themes do not store the photo', async () => {
@@ -50,10 +52,10 @@ describe('CreateDoubleTab photo notice', () => {
         await user.click(within(await screen.findByRole('listbox')).getByText(/Animal look-alike/));
 
         expect(notice()).toHaveTextContent(/does not store it/);
-        expect(notice()).not.toHaveTextContent(/public post/);
+        expect(notice()).not.toHaveTextContent(/Publish to community/);
     });
 
-    it('switches back to the public-post wording when an AI theme is chosen again', async () => {
+    it('switches back to the opt-in AI wording when an AI theme is chosen again', async () => {
         const user = userEvent.setup();
         render(<CreateDoubleTab db={{}} userId="u1" authReady />);
 
@@ -64,7 +66,7 @@ describe('CreateDoubleTab photo notice', () => {
         await user.click(screen.getByRole('combobox', { name: /Choose a Theme/ }));
         const options = within(await screen.findByRole('listbox')).getAllByRole('option');
         await user.click(options.at(-1));
-        expect(notice()).toHaveTextContent(/public post that anyone can view/);
+        expect(notice()).toHaveTextContent(/unless you click Publish to community/);
     });
 });
 
@@ -115,7 +117,7 @@ describe('CreateDoubleTab find and vote flow', () => {
         expect(findButton()).toBeDisabled();
     });
 
-    it('finds, saves and shows an AI match', async () => {
+    it('previews an AI match privately first and publishes only when the user opts in', async () => {
         const user = userEvent.setup();
         const { container } = renderTab();
         await uploadPhoto(container, user);
@@ -127,6 +129,12 @@ describe('CreateDoubleTab find and vote flow', () => {
         expect(within(container.querySelector('#result-display')).getByText(THEMES.celebrity.name)).toBeInTheDocument();
 
         expect(mocks.findDoppel).toHaveBeenCalledWith(expect.objectContaining({ themeId: 'celebrity', mimeType: 'image/png' }));
+        expect(mocks.uploadMatchImage).not.toHaveBeenCalled();
+        expect(mocks.saveNewMatch).not.toHaveBeenCalled();
+
+        await user.click(screen.getByRole('button', { name: /Publish to community/ }));
+
+        expect(await screen.findByText('Published to the community!')).toBeInTheDocument();
         expect(mocks.uploadMatchImage).toHaveBeenCalledWith({}, 'u1', photo, 'ai-input');
         expect(mocks.saveNewMatch).toHaveBeenCalledWith(db, 'u1', true, expect.objectContaining({
             themeId: 'celebrity',
@@ -138,11 +146,12 @@ describe('CreateDoubleTab find and vote flow', () => {
         }));
     });
 
-    it('records one vote and then shows the voted state', async () => {
+    it('records one vote after publishing and then shows the voted state', async () => {
         const user = userEvent.setup();
         const { container } = renderTab();
         await uploadPhoto(container, user);
         await user.click(findButton());
+        await user.click(await screen.findByRole('button', { name: /Publish to community/ }));
         await user.click(await screen.findByRole('button', { name: /Vote Up \(0\)/ }));
 
         expect(mocks.handleVote).toHaveBeenCalledWith(db, 'u1', 'match-1');
@@ -150,7 +159,7 @@ describe('CreateDoubleTab find and vote flow', () => {
         expect(voted).toBeDisabled();
     });
 
-    it('removes the uploaded photo when saving the match fails', async () => {
+    it('removes the uploaded photo when publishing the match fails', async () => {
         const user = userEvent.setup();
         const uploaded = { url: 'https://img/full.jpg', thumbUrl: 'https://img/thumb.jpg', storagePath: 'matches/u1/me.png' };
         mocks.uploadMatchImage.mockResolvedValue(uploaded);
@@ -159,10 +168,12 @@ describe('CreateDoubleTab find and vote flow', () => {
         const { container } = renderTab();
         await uploadPhoto(container, user);
         await user.click(findButton());
+        await user.click(await screen.findByRole('button', { name: /Publish to community/ }));
 
-        expect(await screen.findByText(/Error finding doppel. Details: write denied/)).toBeInTheDocument();
+        expect(await screen.findByText(/Error publishing doppel. Details: write denied/)).toBeInTheDocument();
         expect(mocks.deleteUploadedMatchImage).toHaveBeenCalledWith({}, uploaded);
-        expect(screen.queryByText('Meet your doppel')).not.toBeInTheDocument();
+        // Keeps the private preview visible so the user can retry publishing.
+        expect(screen.getByRole('button', { name: /Publish to community/ })).toBeEnabled();
     });
 
     it('shows user-facing Cloud Function errors verbatim and prefixes others', async () => {
@@ -217,5 +228,37 @@ describe('CreateDoubleTab find and vote flow', () => {
 
         expect(screen.queryByText('Meet your doppel')).not.toBeInTheDocument();
         expect(screen.getByText('Your result will appear here')).toBeInTheDocument();
+    });
+
+    it('lets users switch directly to another local category from the result panel', async () => {
+        const user = userEvent.setup();
+        mocks.findAnimalMatches.mockResolvedValue({
+            matches: [{
+                name: 'Golden Retriever',
+                type: 'Dog Breed',
+                percent: 90,
+                matches: [{ category: 'Eyes', feature: 'Size', value: 'Large' }],
+            }],
+        });
+        mocks.findCartoonMatches.mockResolvedValue({
+            matches: [{
+                name: 'Betty Boop',
+                type: 'Animal Cartoon',
+                percent: 82,
+                matches: [{ category: 'Eyes', feature: 'Size', value: 'Large' }],
+            }],
+        });
+
+        const { container } = renderTab();
+        await user.click(screen.getByRole('combobox', { name: /Choose a Theme/ }));
+        await user.click(within(await screen.findByRole('listbox')).getByText(/Animal look-alike/));
+        await uploadPhoto(container, user);
+        await user.click(findButton());
+        await screen.findByText('Your animal look-alike');
+
+        await user.click(screen.getByRole('button', { name: /Cartoons/ }));
+        expect(await screen.findByText('Your cartoon look-alike')).toBeInTheDocument();
+        expect(screen.getAllByText('Betty Boop').length).toBeGreaterThan(0);
+        expect(mocks.findCartoonMatches).toHaveBeenCalledWith({}, photo);
     });
 });

@@ -1,4 +1,5 @@
-import { doc, runTransaction, serverTimestamp } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, runTransaction, serverTimestamp } from 'firebase/firestore';
+import { deleteUploadedImage } from './storageUtils.js';
 import {
     COLLECTIONS,
     FEATURE_SCHEMA_VERSION,
@@ -15,8 +16,18 @@ import {
 import { getCollectionRef, getNormalizedCollectionRef } from './firestoreRefs.js';
 import { THEMES } from './themes.js';
 
+const HTTPS_URL_PATTERN = /^https:\/\/\S+$/i;
+
+function assertOptionalHttpsUrl(url, label) {
+    const trimmed = String(url || '').trim();
+    if (trimmed && !HTTPS_URL_PATTERN.test(trimmed)) {
+        throw new Error(`${label} must start with https://.`);
+    }
+    return trimmed;
+}
+
 /**
- * Saves an AI-generated match to Firestore.
+ * Saves an AI-generated match to Firestore (both normalized `pairs` and legacy `doubles_ratings`).
  */
 export const saveNewMatch = async (db, userId, authReady, matchData) => {
     if (!authReady || !db) throw new Error("Database not ready for saving.");
@@ -24,6 +35,8 @@ export const saveNewMatch = async (db, userId, authReady, matchData) => {
 
     const docRef = doc(getCollectionRef(db));
     const matchId = docRef.id;
+    const matchedEntityId = entityIdForName(matchData.celebrityMatch || 'Match');
+    const pairRef = doc(getNormalizedCollectionRef(db, COLLECTIONS.pairs), matchId);
     const inputPhotoId = photoIdFor('unassigned-ai-input', matchData.imageUrl);
     const inputPhotoRef = doc(
         getNormalizedCollectionRef(db, COLLECTIONS.photos),
@@ -32,14 +45,37 @@ export const saveNewMatch = async (db, userId, authReady, matchData) => {
 
     const createdAt = serverTimestamp();
     const featureProfile = normalizeFeatureScores(matchData.featureProfile);
+    const normalizedPair = {
+        id: matchId,
+        entityIds: [matchedEntityId],
+        entityAId: matchedEntityId,
+        entityBId: null,
+        photoAId: inputPhotoId,
+        photoBId: null,
+        categoryId: matchData.themeId,
+        tagIds: [],
+        description: matchData.analysis,
+        featureScores: {},
+        featureModel: matchData.featureModel || null,
+        featureSchemaVersion: FEATURE_SCHEMA_VERSION,
+        featuresComparedAt: createdAt,
+        matchType: 'ai_generated',
+        voteCounts: { up: 0, down: 0, like: 0 },
+        isVisible: true,
+        moderation: newModerationFields(),
+        ...newAuditFields(userId, createdAt),
+    };
     const dataToSave = {
         id: matchId,
+        pairId: matchId,
         themeId: matchData.themeId,
         themeName: THEMES[matchData.themeId].name,
         celebrityName: matchData.celebrityMatch,
         analysis: matchData.analysis,
         userImageUrl: matchData.imageUrl,
         ...(matchData.thumbUrl ? { userImageThumbUrl: matchData.thumbUrl } : {}),
+        ...(matchData.storagePath ? { userImageStoragePath: matchData.storagePath } : {}),
+        ...(matchData.thumbPath ? { userImageThumbPath: matchData.thumbPath } : {}),
         matchType: 'ai_generated',
         votes: 0,
         votedBy: [],
@@ -57,9 +93,12 @@ export const saveNewMatch = async (db, userId, authReady, matchData) => {
         transaction.set(inputPhotoRef, {
             id: inputPhotoId,
             entityId: null,
+            pairId: matchId,
             url: matchData.imageUrl,
+            ...(matchData.thumbUrl ? { thumbUrl: matchData.thumbUrl } : {}),
             role: 'ai-input',
             storagePath: matchData.storagePath || null,
+            thumbPath: matchData.thumbPath || null,
             featureProfile,
             featureEmbedding: Array.isArray(matchData.featureEmbedding)
                 ? matchData.featureEmbedding
@@ -71,6 +110,7 @@ export const saveNewMatch = async (db, userId, authReady, matchData) => {
             moderation: newModerationFields(),
             ...newAuditFields(userId, createdAt),
         });
+        transaction.set(pairRef, normalizedPair);
         transaction.set(docRef, dataToSave);
     });
     return matchId;
@@ -88,6 +128,8 @@ export const saveUserSuggestedMatch = async (db, userId, authReady, firstPerson,
     if (!firstName || !secondName || !candidateImageUrl || !famousImageUrl) {
         throw new Error("Both people and their photos are required.");
     }
+    assertOptionalHttpsUrl(firstPerson?.referenceUrl, 'First person reference URL');
+    assertOptionalHttpsUrl(secondPerson?.referenceUrl, 'Second person reference URL');
 
     const category = THEMES[themeId];
     if (!category) throw new Error("Choose a valid category.");
@@ -146,6 +188,8 @@ export const saveUserSuggestedMatch = async (db, userId, authReady, firstPerson,
         featureSchemaVersion: FEATURE_SCHEMA_VERSION,
         featuresComparedAt: auditTimestamp,
         matchType: 'user_suggested',
+        ...(thumbnails.ogImageUrl ? { ogImageUrl: thumbnails.ogImageUrl } : {}),
+        ...(thumbnails.ogImageStoragePath ? { ogImageStoragePath: thumbnails.ogImageStoragePath } : {}),
         voteCounts: { up: 0, down: 0, like: 0 },
         isVisible: true,
         moderation: newModerationFields(),
@@ -166,6 +210,12 @@ export const saveUserSuggestedMatch = async (db, userId, authReady, firstPerson,
         famousImageUrl: famousImageUrl,
         ...(thumbnails.candidate ? { userImageThumbUrl: thumbnails.candidate } : {}),
         ...(thumbnails.famous ? { famousImageThumbUrl: thumbnails.famous } : {}),
+        ...(thumbnails.candidateStoragePath ? { userImageStoragePath: thumbnails.candidateStoragePath } : {}),
+        ...(thumbnails.candidateThumbPath ? { userImageThumbPath: thumbnails.candidateThumbPath } : {}),
+        ...(thumbnails.famousStoragePath ? { famousImageStoragePath: thumbnails.famousStoragePath } : {}),
+        ...(thumbnails.famousThumbPath ? { famousImageThumbPath: thumbnails.famousThumbPath } : {}),
+        ...(thumbnails.ogImageUrl ? { ogImageUrl: thumbnails.ogImageUrl } : {}),
+        ...(thumbnails.ogImageStoragePath ? { ogImageStoragePath: thumbnails.ogImageStoragePath } : {}),
         matchType: 'user_suggested',
         votes: 0,
         votedBy: [],
@@ -237,8 +287,8 @@ export const saveUserSuggestedMatch = async (db, userId, authReady, firstPerson,
                 id: request.id,
                 displayName,
                 normalizedName: normalizeEntityName(displayName),
-                knownFor: String(request.person.knownFor || '').trim() || currentDocument.knownFor || '',
-                referenceUrl: String(request.person.referenceUrl || '').trim() || currentDocument.referenceUrl || '',
+                knownFor: currentDocument.knownFor || String(request.person.knownFor || '').trim(),
+                referenceUrl: currentDocument.referenceUrl || String(request.person.referenceUrl || '').trim(),
                 tagIds: [...new Set([...baseTagIds, ...(entityTagIds[request.id] || [])])],
                 photoIds: [...new Set([...basePhotoIds, request.photoId])],
                 primaryPhotoId: currentDocument.primaryPhotoId || request.photoId,
@@ -282,6 +332,9 @@ export const saveUserSuggestedMatch = async (db, userId, authReady, firstPerson,
                     storagePath: role === 'entityA'
                         ? thumbnails.famousStoragePath || null
                         : thumbnails.candidateStoragePath || null,
+                    thumbPath: role === 'entityA'
+                        ? thumbnails.famousThumbPath || null
+                        : thumbnails.candidateThumbPath || null,
                     featureProfile: normalizeFeatureScores(
                         role === 'entityA'
                             ? firstPerson.featureProfile
@@ -315,4 +368,40 @@ export const saveUserSuggestedMatch = async (db, userId, authReady, firstPerson,
     });
 
     return matchId;
+};
+
+/**
+ * Deletes a match created by the signed-in user (legacy `doubles_ratings` doc,
+ * matching `pairs` doc if owned, and best-effort cleanup of their uploaded Storage files).
+ */
+export const deleteUserMatch = async (db, storage, userId, match) => {
+    if (!db || !userId || !match?.id) {
+        throw new Error('Sign in as the creator to delete this doppel.');
+    }
+    const legacyRef = doc(getCollectionRef(db), match.id);
+    const pairRef = doc(getNormalizedCollectionRef(db, COLLECTIONS.pairs), match.id);
+
+    await deleteDoc(legacyRef);
+    try {
+        const pairSnap = await getDoc(pairRef);
+        if (pairSnap.exists() && pairSnap.data()?.createdBy === userId) {
+            await deleteDoc(pairRef);
+        }
+    } catch (error) {
+        console.warn('Skipping normalized pair deletion:', error);
+    }
+
+    if (storage) {
+        const ownerPrefix = `matches/${userId}/`;
+        const paths = [
+            match.userImageStoragePath,
+            match.userImageThumbPath,
+            match.famousImageStoragePath,
+            match.famousThumbPath,
+            match.famousImageThumbPath,
+            match.ogImageStoragePath,
+        ].filter((path) => typeof path === 'string' && path.startsWith(ownerPrefix));
+
+        await Promise.allSettled([...new Set(paths)].map((path) => deleteUploadedImage(storage, path)));
+    }
 };

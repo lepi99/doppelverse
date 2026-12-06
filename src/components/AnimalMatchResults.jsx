@@ -1,5 +1,6 @@
-import React from 'react';
-import { Box, Chip, LinearProgress, Stack, Typography } from '@mui/material';
+import React, { useState } from 'react';
+import { Box, Button, Chip, LinearProgress, Stack, Typography } from '@mui/material';
+import { createMatchShareCard, downloadBlob } from '../utils/imageUtils.js';
 
 const TYPE_EMOJI = {
     'Dog Breed': '🐕',
@@ -51,12 +52,41 @@ const AnimalPhoto = ({ animal, height, emojiSize, sx }) => (
  * @param {string} imageUrl - Preview of the user's photo.
  * @param {Array} matches - Output of topAnimalMatches (best first).
  * @param {string} [heading] - Title of the result panel.
+ * @param {Array<{id: string, label: string}>} [otherModes] - Other local categories to compare instantly using the cached profile.
+ * @param {(modeId: string) => void} [onSelectMode]
  */
-const AnimalMatchResults = ({ imageUrl, matches, heading = 'Your animal look-alike' }) => {
+const AnimalMatchResults = ({ imageUrl, matches, heading = 'Your animal look-alike', otherModes = [], onSelectMode }) => {
+    const [downloading, setDownloading] = useState(false);
+    const [downloadNotice, setDownloadNotice] = useState('');
     if (!matches?.length) return null;
     const [best, ...others] = matches;
     const reasons = best.matches.slice(0, MAX_REASON_CHIPS);
     const hiddenReasons = best.matches.length - reasons.length;
+
+    const handleDownloadCard = async () => {
+        setDownloading(true);
+        setDownloadNotice('');
+        try {
+            const blob = await createMatchShareCard({
+                userImage: imageUrl,
+                matchImage: best.photo || null,
+                matchEmoji: animalEmoji(best.type),
+                matchName: best.name,
+                subtitle: best.type,
+                percent: best.percent,
+                heading,
+            });
+            if (!blob) {
+                setDownloadNotice('Could not create share card in this browser.');
+                return;
+            }
+            const slug = best.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'match';
+            downloadBlob(blob, `doppelverse-${slug}.jpg`);
+            setDownloadNotice('Share card downloaded.');
+        } finally {
+            setDownloading(false);
+        }
+    };
 
     return (
         <Box id="animal-result-display">
@@ -83,7 +113,7 @@ const AnimalMatchResults = ({ imageUrl, matches, heading = 'Your animal look-ali
                 <Typography variant="h4" fontWeight="bold" color="secondary.main">{best.name}</Typography>
                 <Chip label={best.type} size="small" />
             </Stack>
-            <Box display="flex" alignItems="center" gap={2} mb={2.5}>
+            <Box display="flex" alignItems="center" gap={2} mb={2}>
                 <LinearProgress
                     variant="determinate"
                     value={best.percent}
@@ -92,6 +122,12 @@ const AnimalMatchResults = ({ imageUrl, matches, heading = 'Your animal look-ali
                 />
                 <Typography fontWeight="bold" color="primary" sx={{ minWidth: 72, textAlign: 'right' }}>{best.percent}% match</Typography>
             </Box>
+            <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" useFlexGap mb={2.5}>
+                <Button size="small" variant="outlined" onClick={handleDownloadCard} disabled={downloading || !imageUrl}>
+                    {downloading ? 'Preparing card…' : 'Download share card'}
+                </Button>
+                {downloadNotice && <Typography variant="caption" color="text.secondary">{downloadNotice}</Typography>}
+            </Stack>
 
             {reasons.length > 0 && (
                 <Box mb={3}>
@@ -119,6 +155,27 @@ const AnimalMatchResults = ({ imageUrl, matches, heading = 'Your animal look-ali
                                 </Box>
                                 <Typography fontWeight="bold" color="text.secondary">{animal.percent}%</Typography>
                             </Box>
+                        ))}
+                    </Stack>
+                </Box>
+            )}
+
+            {otherModes.length > 0 && onSelectMode && (
+                <Box mb={2}>
+                    <Typography variant="subtitle2" fontWeight="bold" mb={1}>
+                        Compare this face with another category (instant)
+                    </Typography>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                        {otherModes.map((mode) => (
+                            <Chip
+                                key={mode.id}
+                                label={mode.label}
+                                size="small"
+                                clickable
+                                variant="outlined"
+                                color="primary"
+                                onClick={() => onSelectMode(mode.id)}
+                            />
                         ))}
                     </Stack>
                 </Box>

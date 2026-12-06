@@ -32,15 +32,16 @@ function pairTitle(pair) {
   return `${truncate(name || "Doppel", 120)} | Doppelverse`;
 }
 
-// Only absolute https image URLs are useful to crawlers (not data: URLs).
+// Prefer the stitched side-by-side OG image when present; only absolute https URLs are useful to crawlers.
 function pairImage(pair) {
-  return [pair.userImageUrl, pair.famousImageUrl].find((url) => /^https:\/\//.test(url || "")) || null;
+  return [pair.ogImageUrl, pair.userImageUrl, pair.famousImageUrl].find((url) => /^https:\/\//.test(url || "")) || null;
 }
 
 function buildMetaTags(pair, canonicalUrl) {
   const title = pairTitle(pair);
   const description = truncate(pair.analysis, 200) || "See this look-alike match on Doppelverse.";
   const image = pairImage(pair);
+  const isSideBySideOg = Boolean(image && image === pair.ogImageUrl);
   const tags = [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}">`,
@@ -57,6 +58,12 @@ function buildMetaTags(pair, canonicalUrl) {
   if (image) {
     tags.push(
       `<meta property="og:image" content="${escapeHtml(image)}">`,
+      ...(isSideBySideOg
+        ? [
+          `<meta property="og:image:width" content="1200">`,
+          `<meta property="og:image:height" content="630">`,
+        ]
+        : []),
       `<meta name="twitter:image" content="${escapeHtml(image)}">`,
     );
   }

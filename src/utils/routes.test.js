@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPlainLeftClick, isValidPairId, pairPath, pairTitle, parseLocation, tabPath } from './routes.js';
+import { buildBrowseUrl, isPlainLeftClick, isValidPairId, pairPath, pairTitle, parseBrowseParams, parseLocation, tabPath } from './routes.js';
 
 describe('isPlainLeftClick', () => {
     it('accepts a plain primary click', () => {
@@ -64,5 +64,30 @@ describe('pairTitle', () => {
     it('names single and two-person matches', () => {
         expect(pairTitle({ celebrityName: 'Ana' })).toBe('Ana | Doppelverse');
         expect(pairTitle({ matchType: 'user_suggested', celebrityName: 'Ana', candidateName: 'Bo' })).toBe('Ana vs. Bo | Doppelverse');
+    });
+});
+
+describe('browse URL query helpers', () => {
+    it('builds clean browse URLs omitting default values', () => {
+        expect(buildBrowseUrl({})).toBe('/browse');
+        expect(buildBrowseUrl({ theme: 'football_player', sort: 'timestamp', q: 'Messi', tag: 'funny', mine: true }))
+            .toBe('/browse?theme=football_player&sort=timestamp&q=Messi&tag=funny&mine=1');
+    });
+
+    it('parses browse query parameters with safe defaults', () => {
+        expect(parseBrowseParams('?theme=meme&sort=timestamp&q=cat&tag=pets&mine=1')).toEqual({
+            theme: 'meme',
+            sort: 'timestamp',
+            q: 'cat',
+            tag: 'pets',
+            mine: true,
+        });
+        expect(parseBrowseParams('?sort=bogus')).toEqual({
+            theme: 'all',
+            sort: 'votes',
+            q: '',
+            tag: '',
+            mine: false,
+        });
     });
 });

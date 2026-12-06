@@ -12,6 +12,7 @@ export const HISTORIC_THEME_ID = 'historic-figures';
 export const TOP_MATCH_COUNT = 5;
 
 const requests = new Map();
+let profileCache = new WeakMap();
 
 function loadProfiles(url, label, fetchImpl) {
     if (!requests.has(url)) {
@@ -59,8 +60,42 @@ export function loadHistoricFigures(fetchImpl = fetch) {
     return loadProfiles('/historic_figures_characterization.json', 'historic figure', fetchImpl);
 }
 
+export function resetProfileCache() {
+    profileCache = new WeakMap();
+}
+
 export function resetAnimalsCache() {
     requests.clear();
+    resetProfileCache();
+}
+
+export function hasCachedFaceProfile(file) {
+    return Boolean(file && profileCache.has(file));
+}
+
+/**
+ * Calls describeFace once per uploaded File object and caches the resulting facial
+ * profile so switching across local categories (animals, cartoons, statues, paintings,
+ * historic figures, known people) is instant and consumes no extra Gemini quota.
+ */
+export function describeFaceForFile(functions, file) {
+    if (!profileCache.has(file)) {
+        const request = (async () => {
+            const aiImage = await resizeImage(file, { maxDimension: AI_IMAGE_MAX_DIMENSION });
+            const imagePart = await fileToGenerativePart(aiImage);
+            const describeFace = httpsCallable(functions, 'describeFace');
+            const response = await describeFace({
+                imageBase64: imagePart.inlineData.data,
+                mimeType: imagePart.inlineData.mimeType,
+            });
+            return response.data.profile;
+        })().catch((error) => {
+            profileCache.delete(file); // let the next attempt retry
+            throw error;
+        });
+        profileCache.set(file, request);
+    }
+    return profileCache.get(file);
 }
 
 /** Ranks animals (or known people) for a face profile ({ Category: { Feature: [values] } }). */
@@ -69,23 +104,15 @@ export function topAnimalMatches(profile, animals, limit = TOP_MATCH_COUNT) {
 }
 
 /**
- * Photo -> Gemini face description (Cloud Function) -> local scoring against the loaded profiles.
+ * Photo -> Gemini face description (Cloud Function, cached per file) -> local scoring against the loaded profiles.
  * Nothing is uploaded to storage or saved; the result only lives in the page.
  */
 async function findProfileMatches(functions, file, loadCandidates) {
-    const aiImage = await resizeImage(file, { maxDimension: AI_IMAGE_MAX_DIMENSION });
-    const imagePart = await fileToGenerativePart(aiImage);
-    const describeFace = httpsCallable(functions, 'describeFace');
-
-    const [response, candidates] = await Promise.all([
-        describeFace({
-            imageBase64: imagePart.inlineData.data,
-            mimeType: imagePart.inlineData.mimeType,
-        }),
+    const [profile, candidates] = await Promise.all([
+        describeFaceForFile(functions, file),
         loadCandidates(),
     ]);
 
-    const { profile } = response.data;
     return { profile, matches: topAnimalMatches(profile, candidates) };
 }
 

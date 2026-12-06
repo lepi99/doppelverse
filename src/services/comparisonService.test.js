@@ -89,4 +89,54 @@ describe('getAnimalMatchScores', () => {
     const [match] = getAnimalMatchScores(human, [{ name: 'Blob', type: 'Ocean Animal' }]);
     expect(match.score).toBe(0);
   });
+
+  it('scores fairly when a candidate dataset naturally omits categories (e.g., marble statues without hair)', () => {
+    const richHuman = {
+      features: {
+        'Face/Head Shape': { Shape: ['Oval'] },
+        Eyes: { Size: ['Large'], Color: ['Dark (Brown/Black)'] },
+        Hair: { Color: ['Black'], Length: ['Long'] },
+      },
+    };
+    const [statue] = getAnimalMatchScores(richHuman, [
+      { name: 'Venus', type: 'Statue', features: { 'Face/Head Shape': { Shape: ['Oval'] }, Eyes: { Size: ['Large'] } } },
+    ]);
+    expect(statue.percent).toBe(100);
+  });
+
+  it('prefers specific single-value matches over overly broad catch-all value lists', () => {
+    const profile = { features: { 'Face/Head Shape': { Shape: ['Oval'] } } };
+    const ranked = getAnimalMatchScores(profile, [
+      { name: 'Catch-all', type: 'Dog', features: { 'Face/Head Shape': { Shape: ['Oval', 'Long', 'Round', 'Square'] } } },
+      { name: 'Specific', type: 'Dog', features: { 'Face/Head Shape': { Shape: ['Oval'] } } },
+    ]);
+    expect(ranked.map((m) => m.name)).toEqual(['Specific', 'Catch-all']);
+    expect(ranked[0].percent).toBe(100);
+    expect(ranked[1].percent).toBeLessThan(100);
+  });
+
+  it('prevents a 1-feature stub from outranking a multi-category match with strong overlap', () => {
+    const profile = {
+      features: {
+        'Face/Head Shape': { Shape: ['Oval'] },
+        Eyes: { Size: ['Large'] },
+        Nose: { Shape: ['Straight'] },
+        Mouth: { 'Shape & Size': ['Wide'] },
+      },
+    };
+    const ranked = getAnimalMatchScores(profile, [
+      { name: 'Tiny stub', type: 'Statue', features: { Mouth: { 'Shape & Size': ['Wide'] } } },
+      {
+        name: 'Rich match',
+        type: 'Statue',
+        features: {
+          'Face/Head Shape': { Shape: ['Oval'] },
+          Eyes: { Size: ['Large'] },
+          Nose: { Shape: ['Straight'] },
+          Mouth: { 'Shape & Size': ['Narrow'] },
+        },
+      },
+    ]);
+    expect(ranked[0].name).toBe('Rich match');
+  });
 });

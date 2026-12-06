@@ -70,6 +70,7 @@ button, deep links, and the pair dialog's **Share** button all use these URLs.
 
 Hosting rewrites `/pair/**` to the `pairPage` Cloud Function, which returns the
 same app shell with that pair's title, description, and Open Graph/Twitter tags
+(preferring a generated 1200x630 side-by-side comparison card when available)
 so links show a preview when shared (crawlers do not run JavaScript). Unknown
 pairs return a 404 with `noindex`; all other paths fall back to `index.html`.
 `pairPage` reads the shell from the `SITE_URL` function parameter (default
@@ -238,7 +239,7 @@ Community suggestions are stored in normalized root collections:
 - All records use `createdBy`, `createdAt`, `updatedBy`, and `updatedAt`.
   Moderated content also carries review status and review audit fields.
 
-New suggestions are committed with a Firestore transaction. The pair and its
+New suggestions and AI-generated matches are committed with a Firestore transaction. To backfill older doubles_ratings docs into pairs, run ode scripts/backfill-pairs.mjs --write (dry-run without --write). Entity updates restrict non-owners to appending tags/photos or filling blank metadata, and eferenceUrl must use https://. The pair and its
 related records are written together with the legacy
 `doubles_ratings` compatibility view, so existing screens continue to display
 new and old matches during migration. Votes use deterministic IDs by target,
@@ -281,8 +282,7 @@ closes every open report about that target. Clients cannot write moderation fiel
 Removed pairs disappear from Home, Browse, and Suggest (filtered in the app, because
 Firestore rules cannot filter list queries), from `sitemap.xml`, and `pairPage` answers
 404 for them, so shared links stop previewing. Admins can still open one by its URL and
-see a warning. Raw Firestore reads still return the document, so the photos behind a
-removed pair stay in Storage until you delete them by hand.
+see a warning. After the transaction commits, moderateReport also deletes any unshared matches/... Storage files (originals, thumbnails, and OG previews) belonging exclusively to the removed pair.
 
 Deploy the new function together with the rules: `firebase deploy --only firestore,functions`.
 

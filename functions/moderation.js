@@ -49,6 +49,72 @@ function removedPairModeration(uid, reason, timestamp) {
   };
 }
 
+// Only user-uploaded match files may be deleted on moderation takedown.
+const SAFE_MATCH_STORAGE_PATH = /^matches\/[A-Za-z0-9_-]+\/[A-Za-z0-9._-]+$/;
+
+function isSafeMatchStoragePath(path) {
+  return typeof path === "string"
+    && SAFE_MATCH_STORAGE_PATH.test(path)
+    && !path.includes("..");
+}
+
+function storagePathFromDownloadUrl(url) {
+  if (typeof url !== "string" || !url.startsWith("https://")) return null;
+  try {
+    const parsed = new URL(url);
+    let candidate = null;
+    if (parsed.hostname === "firebasestorage.googleapis.com") {
+      const match = parsed.pathname.match(/^\/v0\/b\/[^/]+\/o\/(.+)$/);
+      if (match) candidate = decodeURIComponent(match[1]);
+    } else if (parsed.hostname === "storage.googleapis.com") {
+      const parts = parsed.pathname.replace(/^\/+/, "").split("/");
+      if (parts.length >= 2) candidate = decodeURIComponent(parts.slice(1).join("/"));
+    }
+    return isSafeMatchStoragePath(candidate) ? candidate : null;
+  } catch {
+    return null;
+  }
+}
+
+function collectPairStoragePaths({ legacyData = null, pairData = null, photoDocs = [] } = {}) {
+  const paths = new Set();
+  const addPath = (value) => {
+    if (isSafeMatchStoragePath(value)) paths.add(value);
+  };
+  const addUrl = (value) => {
+    const extracted = storagePathFromDownloadUrl(value);
+    if (extracted) paths.add(extracted);
+  };
+
+  for (const photo of photoDocs) {
+    if (!photo || typeof photo !== "object") continue;
+    addPath(photo.storagePath);
+    addPath(photo.thumbPath);
+    addUrl(photo.url);
+    addUrl(photo.thumbUrl);
+  }
+
+  if (legacyData && typeof legacyData === "object") {
+    addPath(legacyData.userImageStoragePath);
+    addPath(legacyData.userImageThumbPath);
+    addPath(legacyData.famousImageStoragePath);
+    addPath(legacyData.famousImageThumbPath);
+    addPath(legacyData.ogImageStoragePath);
+    addUrl(legacyData.userImageUrl);
+    addUrl(legacyData.userImageThumbUrl);
+    addUrl(legacyData.famousImageUrl);
+    addUrl(legacyData.famousImageThumbUrl);
+    addUrl(legacyData.ogImageUrl);
+  }
+
+  if (pairData && typeof pairData === "object") {
+    addPath(pairData.ogImageStoragePath);
+    addUrl(pairData.ogImageUrl);
+  }
+
+  return Array.from(paths);
+}
+
 module.exports = {
   TARGET_TYPES,
   ACTION_STATUS,
@@ -56,4 +122,7 @@ module.exports = {
   isActionableReport,
   reportResolution,
   removedPairModeration,
+  isSafeMatchStoragePath,
+  storagePathFromDownloadUrl,
+  collectPairStoragePaths,
 };
