@@ -29,8 +29,12 @@ describe('characterization.json', () => {
         }
       }
     }
-    // One known gap: the T-Rex nose has no fitting vocabulary value ("Rounded").
-    expect(problems).toEqual(['Tyrannosaurus Rex Nose>Shape: "Rounded"']);
+    expect(problems).toEqual([]);
+  });
+
+  it('gives every animal photo a credit', () => {
+    const missing = animals.filter((animal) => animal.photo && !animal.photo_credit).map((animal) => animal.name);
+    expect(missing).toEqual([]);
   });
 
   it('links only animals that exist to photos that exist, and every mapped animal is linked', () => {
@@ -219,10 +223,13 @@ describe.each([
 describe('humans_characterization.json (known people)', () => {
   const people = read('public/humans_characterization.json');
 
-  it('has uniquely named people with photos that exist', () => {
+  it('has uniquely named people with photos and credits that exist', () => {
     expect(people.length).toBeGreaterThan(0);
     expect(new Set(people.map((person) => person.name)).size).toBe(people.length);
-    for (const person of people) expect(existsSync(`public${person.photo}`), person.photo).toBe(true);
+    for (const person of people) {
+      expect(existsSync(`public${person.photo}`), person.photo).toBe(true);
+      expect(person.photo_credit, person.name).toBeTruthy();
+    }
   });
 
   it('stores every scored feature as exact vocabulary values', () => {

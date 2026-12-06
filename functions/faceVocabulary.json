@@ -204,5 +204,81 @@
       "Average / Proportional Profile",
       "Angled / Prominent Profile (similar to dolichocephalic)"
     ]
+  },
+  "Eyebrows": {
+    "Shape/Arch": [
+      "Straight",
+      "Arched (High/Soft)",
+      "Rounded",
+      "S-shaped / Curved"
+    ],
+    "Thickness": [
+      "Thin / Sparse",
+      "Average / Medium",
+      "Thick / Bushy"
+    ],
+    "Position": [
+      "Low-set",
+      "Average",
+      "High-set"
+    ],
+    "Unibrow": [
+      "None",
+      "Slight / Connecting",
+      "Prominent"
+    ]
+  },
+  "Lips": {
+    "Fullness": [
+      "Thin",
+      "Average",
+      "Full",
+      "Plump"
+    ],
+    "Shape": [
+      "Defined Cupid's Bow",
+      "Undefined/Soft Cupid's Bow",
+      "Heart-shaped",
+      "Downturned",
+      "Wide"
+    ]
+  },
+  "Nose Details": {
+    "Nose Bridge": [
+      "High",
+      "Low",
+      "Straight",
+      "Concave (dished)"
+    ],
+    "Nose Tip": [
+      "Pointed",
+      "Rounded",
+      "Bulbous",
+      "Upturned"
+    ],
+    "Nostrils": [
+      "Flared",
+      "Narrow",
+      "Round"
+    ]
+  },
+  "Chin Details": {
+    "Cleft Chin": [
+      "Present",
+      "Absent"
+    ]
+  },
+  "Hairline": {
+    "Shape": [
+      "Straight",
+      "Rounded",
+      "Widow's Peak",
+      "M-shaped"
+    ],
+    "Receding": [
+      "Not Receding",
+      "Slightly Receding",
+      "Noticeably Receding"
+    ]
   }
 }

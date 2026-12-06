@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 const mocks = vi.hoisted(() => ({ fetchOpenReports: vi.fn(), moderateReport: vi.fn() }));
@@ -69,16 +69,18 @@ describe('ModerationTab', () => {
     it('only removes content after confirmation', async () => {
         mocks.fetchOpenReports.mockResolvedValue([report()]);
         mocks.moderateReport.mockResolvedValue({ closedCount: 1 });
-        const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
         const user = userEvent.setup();
         render(<ModerationTab db={db} userId="a1" />);
 
         const remove = await screen.findByRole('button', { name: 'Remove doppel' });
         await user.click(remove);
+        const dialog = await screen.findByRole('dialog');
+        await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
         expect(mocks.moderateReport).not.toHaveBeenCalled();
 
         await user.click(remove);
-        expect(confirm).toHaveBeenCalledTimes(2);
+        const dialog2 = await screen.findByRole('dialog');
+        await user.click(within(dialog2).getByRole('button', { name: 'Remove doppel' }));
         expect(mocks.moderateReport).toHaveBeenCalledWith({ fake: 'functions' }, { reportId: 'pair_p1_u2', action: 'remove' });
     });
 

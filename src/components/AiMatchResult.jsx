@@ -1,10 +1,70 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Typography, Box, Button, Stack } from '@mui/material';
-import { pairPath } from '../utils/routes.js';
+import { isPlainLeftClick, pairPath } from '../utils/routes.js';
+import { canShareFiles, createAiMatchShareCard, downloadBlob, shareImageBlob } from '../utils/imageUtils.js';
 
 // Result of an AI-themed match: private preview by default with opt-in publish to community.
-const AiMatchResult = ({ result, votes, canVote, onVote, onPublish, publishing = false }) => {
+const AiMatchResult = ({ result, votes, canVote, onVote, onPublish, onOpenPublished, publishing = false }) => {
+    const [exporting, setExporting] = useState(false);
+    const [exportNotice, setExportNotice] = useState('');
     const isPublished = Boolean(result.matchId);
+    const nativeShareSupported = canShareFiles();
+
+    const slug = (result.celebrityMatch || 'match').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'match';
+
+    const buildCardBlob = () => createAiMatchShareCard({
+        userImage: result.imageURL,
+        matchName: result.celebrityMatch,
+        themeName: result.themeName,
+        analysis: result.analysis,
+    });
+
+    const handleDownloadCard = async () => {
+        setExporting(true);
+        setExportNotice('');
+        try {
+            const blob = await buildCardBlob();
+            if (!blob) {
+                setExportNotice('Could not create share card in this browser.');
+                return;
+            }
+            downloadBlob(blob, `doppelverse-${slug}.jpg`);
+            setExportNotice('Share card downloaded.');
+        } finally {
+            setExporting(false);
+        }
+    };
+
+    const handleShareCard = async () => {
+        setExporting(true);
+        setExportNotice('');
+        try {
+            const blob = await buildCardBlob();
+            if (!blob) {
+                setExportNotice('Could not create share card in this browser.');
+                return;
+            }
+            const filename = `doppelverse-${slug}.jpg`;
+            const outcome = await shareImageBlob(blob, filename, {
+                title: `My Doppelverse match: ${result.celebrityMatch}`,
+                text: `Doppelverse matched me with ${result.celebrityMatch}!`,
+            });
+            if (outcome === 'shared') {
+                setExportNotice('Share card shared.');
+            } else if (outcome === 'unsupported') {
+                downloadBlob(blob, filename);
+                setExportNotice('Share card downloaded.');
+            }
+        } finally {
+            setExporting(false);
+        }
+    };
+
+    const handleViewPostClick = (event) => {
+        if (!onOpenPublished || !isPlainLeftClick(event)) return;
+        event.preventDefault();
+        onOpenPublished();
+    };
 
     return (
         <Box id="result-display" sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -25,7 +85,19 @@ const AiMatchResult = ({ result, votes, canVote, onVote, onPublish, publishing =
                         Your look-alike in the <b style={{ color: '#7c3aed' }}>{result.themeName}</b> category is:
                     </Typography>
                     <Typography variant="h4" fontWeight="bold" color="secondary.main" mt={1} mb={2}>{result.celebrityMatch}</Typography>
-                    <Typography color="text.secondary" sx={{ lineHeight: 1.7 }} mb={3}>{result.analysis}</Typography>
+                    <Typography color="text.secondary" sx={{ lineHeight: 1.7 }} mb={2.5}>{result.analysis}</Typography>
+
+                    <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap mb={2.5}>
+                        {nativeShareSupported && (
+                            <Button size="small" variant="contained" onClick={handleShareCard} disabled={exporting || !result.imageURL}>
+                                {exporting ? 'Preparing card…' : 'Share card'}
+                            </Button>
+                        )}
+                        <Button size="small" variant="outlined" onClick={handleDownloadCard} disabled={exporting || !result.imageURL}>
+                            {exporting ? 'Preparing card…' : 'Download share card'}
+                        </Button>
+                        {exportNotice && <Typography variant="caption" color="text.secondary">{exportNotice}</Typography>}
+                    </Stack>
 
                     {!isPublished ? (
                         <Box bgcolor="grey.50" p={2} borderRadius={2} border={1} borderColor="divider">
@@ -55,6 +127,7 @@ const AiMatchResult = ({ result, votes, canVote, onVote, onPublish, publishing =
                                 <Button
                                     component="a"
                                     href={pairPath(result.matchId)}
+                                    onClick={handleViewPostClick}
                                     variant="outlined"
                                     size="small"
                                     sx={{ borderRadius: 5 }}

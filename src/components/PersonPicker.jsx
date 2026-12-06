@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Autocomplete, Alert, Box, Button, Card, CardContent, Chip, TextField, Typography } from '@mui/material';
 import { useObjectUrl } from '../hooks/useObjectUrl.js';
 
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const normalizeName = (name) => name.trim().toLocaleLowerCase();
 
 export { normalizeName };
@@ -18,6 +19,8 @@ const PersonPicker = ({
     onImageChange,
     onDetailsChange,
 }) => {
+    const [dragActive, setDragActive] = useState(false);
+    const [dropError, setDropError] = useState('');
     const previewUrl = useObjectUrl(file);
     const normalizedName = normalizeName(name);
     const exactPerson = useMemo(
@@ -28,8 +31,20 @@ const PersonPicker = ({
     const chosenImageUrl = previewUrl || selectedImageUrl;
 
     const chooseUpload = (nextFile) => {
+        if (nextFile && !ALLOWED_IMAGE_TYPES.has(nextFile.type)) {
+            setDropError('Please drop a JPEG, PNG, or WebP image.');
+            return;
+        }
+        setDropError('');
         onFileChange(nextFile);
         if (nextFile) onImageChange('');
+    };
+
+    const handleDrop = (event) => {
+        event.preventDefault();
+        setDragActive(false);
+        const droppedFile = event.dataTransfer?.files?.[0];
+        if (droppedFile) chooseUpload(droppedFile);
     };
 
     return (
@@ -150,25 +165,33 @@ const PersonPicker = ({
                     />
                 </Button>
                 <Typography variant="caption" color="text.secondary" display="block" mt={1} noWrap>
-                    {file?.name || (chosenImageUrl ? 'Using an existing photo' : 'JPEG, PNG or WebP')}
+                    {file?.name || (chosenImageUrl ? 'Using an existing photo' : 'JPEG, PNG or WebP · or drag & drop below')}
                 </Typography>
+                {dropError && <Alert severity="warning" sx={{ mt: 1 }}>{dropError}</Alert>}
                 <Box
+                    onDragEnter={(event) => { event.preventDefault(); setDragActive(true); }}
+                    onDragOver={(event) => { event.preventDefault(); setDragActive(true); }}
+                    onDragLeave={(event) => { event.preventDefault(); setDragActive(false); }}
+                    onDrop={handleDrop}
                     sx={{
                         height: 220,
                         mt: 2,
                         overflow: 'hidden',
                         borderRadius: 2,
-                        bgcolor: 'grey.50',
-                        border: '1px solid',
-                        borderColor: 'divider',
+                        bgcolor: dragActive ? 'action.hover' : 'grey.50',
+                        border: dragActive ? '2px dashed' : '1px solid',
+                        borderColor: dragActive ? 'primary.main' : 'divider',
                         display: 'grid',
                         placeItems: 'center',
+                        transition: 'border-color 140ms ease, background-color 140ms ease',
                     }}
                 >
                     {chosenImageUrl ? (
                         <Box component="img" src={chosenImageUrl} alt={`${name || `Person ${position}`} preview`} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
-                        <Typography variant="body2" color="text.secondary">Choose or upload a photo</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                            {dragActive ? 'Drop photo here' : 'Choose, upload, or drop a photo'}
+                        </Typography>
                     )}
                 </Box>
 

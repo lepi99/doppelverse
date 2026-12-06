@@ -33,12 +33,21 @@ import { COLLECTIONS, newAuditFields } from '../utils/firestoreSchema.js';
 import { isHiddenByModeration } from '../utils/moderation.js';
 import { pairPath } from '../utils/routes.js';
 import { useFirebase } from '../hooks/useFirebase.js';
+import ConfirmDialog from './ConfirmDialog.jsx';
 import ReportDialog from './ReportDialog.jsx';
+
+const MAX_COMMENT_LENGTH = 2000;
 
 const VOTE_OPTIONS = [
     { type: 'like', label: 'Like', icon: '👍', reactionType: 'like' },
     { type: 'doppel', label: 'Doppel', icon: '✨', reactionType: 'up' },
 ];
+
+function isEditedComment(item) {
+    const createdMs = item?.createdAt?.toMillis?.();
+    const updatedMs = item?.updatedAt?.toMillis?.();
+    return Boolean(createdMs && updatedMs && updatedMs - createdMs > 1000);
+}
 
 function displayAuthorName(user) {
     if (!user) return 'Community member';
@@ -64,6 +73,7 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
     const [votedType, setVotedType] = useState(null);
     const [shareStatus, setShareStatus] = useState('');
     const [reportTarget, setReportTarget] = useState(null);
+    const [confirmAction, setConfirmAction] = useState(null);
     const { user, userReactions, reactionsLoaded, recordReaction } = useFirebase();
     const cachedReaction = userId && match?.id ? userReactions?.[match.id] || null : null;
 
@@ -98,6 +108,7 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
         setVoteError('');
         setCommentError('');
         setDeleteError('');
+        setConfirmAction(null);
         setEditingCommentId(null);
         setEditingBody('');
         if (!open || !db || !userId || !match?.id) {
@@ -172,7 +183,7 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
     const submitComment = async (event) => {
         event.preventDefault();
         const body = comment.trim();
-        if (!userId || !body || !match?.id) return;
+        if (!userId || !body || body.length > MAX_COMMENT_LENGTH || !match?.id) return;
 
         setSubmitting(true);
         setCommentError('');
@@ -202,7 +213,7 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
 
     const saveCommentEdit = async (commentId) => {
         const nextBody = editingBody.trim();
-        if (!userId || !nextBody || !commentId) return;
+        if (!userId || !nextBody || nextBody.length > MAX_COMMENT_LENGTH || !commentId) return;
         setCommentBusyId(commentId);
         setCommentError('');
         try {
@@ -223,7 +234,6 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
 
     const deleteOwnComment = async (commentId) => {
         if (!userId || !commentId) return;
-        if (typeof window !== 'undefined' && !window.confirm('Delete this comment?')) return;
         setCommentBusyId(commentId);
         setCommentError('');
         try {
@@ -238,7 +248,6 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
 
     const handleDeletePair = async () => {
         if (!userId || !match?.id || deletingPair) return;
-        if (typeof window !== 'undefined' && !window.confirm('Delete this doppel permanently? This cannot be undone.')) return;
         setDeletingPair(true);
         setDeleteError('');
         try {
@@ -256,10 +265,22 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
         }
     };
 
+    const handleConfirmAction = async () => {
+        const pending = confirmAction;
+        setConfirmAction(null);
+        if (!pending) return;
+        if (pending.kind === 'comment') {
+            await deleteOwnComment(pending.commentId);
+        } else if (pending.kind === 'pair') {
+            await handleDeletePair();
+        }
+    };
+
     if (!match) return null;
 
     const firstImage = match.famousImageUrl || undefined;
     const secondImage = match.userImageUrl || undefined;
+    const hasTwoPhotos = match.matchType === 'user_suggested' || Boolean(firstImage);
     const isCreator = Boolean(userId && (match.creatorId === userId || match.createdBy === userId));
     const title = match.matchType === 'user_suggested'
         ? `${match.celebrityName} vs. ${match.candidateName || 'Candidate'}`
@@ -301,7 +322,7 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
                             variant="outlined"
                             color="error"
                             disabled={deletingPair}
-                            onClick={handleDeletePair}
+                            onClick={() => setConfirmAction({ kind: 'pair' })}
                         >
                             {deletingPair ? 'Deleting…' : 'Delete doppel'}
                         </Button>
@@ -325,16 +346,25 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
                 {isHiddenByModeration(match) && (
                     <Alert severity="warning" sx={{ mb: 2 }}>This doppel was removed by moderators and is only visible to admins.</Alert>
                 )}
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}>
-                    <Box>
-                        <Box component="img" src={firstImage} alt={match.celebrityName} sx={{ width: '100%', height: 320, objectFit: 'cover', borderRadius: 2, bgcolor: 'grey.100' }} />
-                        <Typography align="center" fontWeight="bold" mt={1}>{match.celebrityName}</Typography>
+                {hasTwoPhotos ? (
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}>
+                        <Box>
+                            <Box component="img" src={firstImage} alt={match.celebrityName} sx={{ width: '100%', height: 320, objectFit: 'cover', borderRadius: 2, bgcolor: 'grey.100' }} />
+                            <Typography align="center" fontWeight="bold" mt={1}>{match.celebrityName}</Typography>
+                        </Box>
+                        <Box>
+                            <Box component="img" src={secondImage} alt={match.candidateName || 'Doppel'} sx={{ width: '100%', height: 320, objectFit: 'cover', borderRadius: 2, bgcolor: 'grey.100' }} />
+                            <Typography align="center" fontWeight="bold" mt={1}>{match.candidateName || 'Doppel'}</Typography>
+                        </Box>
                     </Box>
-                    <Box>
-                        <Box component="img" src={secondImage} alt={match.candidateName || 'Doppel'} sx={{ width: '100%', height: 320, objectFit: 'cover', borderRadius: 2, bgcolor: 'grey.100' }} />
-                        <Typography align="center" fontWeight="bold" mt={1}>{match.candidateName || 'Doppel'}</Typography>
+                ) : (
+                    <Box sx={{ maxWidth: 420, mx: 'auto' }}>
+                        <Box component="img" src={secondImage || firstImage} alt={match.celebrityName || 'Doppel photo'} sx={{ width: '100%', height: 340, objectFit: 'cover', borderRadius: 2, bgcolor: 'grey.100', display: 'block' }} />
+                        <Typography align="center" fontWeight="bold" mt={1}>
+                            Matched with {match.celebrityName}
+                        </Typography>
                     </Box>
-                </Box>
+                )}
                 <Typography color="text.secondary" sx={{ lineHeight: 1.7, mt: 3 }}>{match.analysis || 'No description provided.'}</Typography>
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mt={2}>
                     {match.customTags?.map(tag => (
@@ -406,6 +436,7 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
                                     <Typography variant="subtitle2" fontWeight="bold">{author}</Typography>
                                     <Typography variant="caption" color="text.secondary">
                                         · {item.createdAt?.toDate ? item.createdAt.toDate().toLocaleString() : 'Just now'}
+                                        {isEditedComment(item) ? ' · (edited)' : ''}
                                     </Typography>
                                 </Stack>
                                 {isEditing ? (
@@ -418,6 +449,8 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
                                             minRows={2}
                                             fullWidth
                                             size="small"
+                                            inputProps={{ maxLength: MAX_COMMENT_LENGTH }}
+                                            helperText={`${editingBody.length} / ${MAX_COMMENT_LENGTH}`}
                                         />
                                         <Stack direction="row" spacing={1} justifyContent="flex-end">
                                             <Button size="small" onClick={() => { setEditingCommentId(null); setEditingBody(''); }} disabled={isBusy}>
@@ -450,7 +483,7 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
                                                         size="small"
                                                         color="error"
                                                         disabled={isBusy}
-                                                        onClick={() => deleteOwnComment(item.id)}
+                                                        onClick={() => setConfirmAction({ kind: 'comment', commentId: item.id })}
                                                     >
                                                         Delete
                                                     </Button>
@@ -486,10 +519,12 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
                         multiline
                         minRows={2}
                         disabled={!userId}
+                        inputProps={{ maxLength: MAX_COMMENT_LENGTH }}
+                        helperText={userId ? `${comment.length} / ${MAX_COMMENT_LENGTH}` : undefined}
                         placeholder={userId ? 'What makes this pair work?' : 'Sign in to comment'}
                     />
                     <Box display="flex" justifyContent="flex-end" mt={1.5}>
-                        <Button type="submit" variant="contained" disabled={!userId || !comment.trim() || submitting}>
+                        <Button type="submit" variant="contained" disabled={!userId || !comment.trim() || comment.trim().length > MAX_COMMENT_LENGTH || submitting}>
                             {submitting ? 'Posting…' : 'Post Comment'}
                         </Button>
                     </Box>
@@ -497,6 +532,16 @@ const PairDetailDialog = ({ match, open, onClose, onTagClick, onDeleted, db, use
                 {commentError && <Alert severity="error" sx={{ mt: 2 }}>{commentError}</Alert>}
             </DialogContent>
         </Dialog>
+        <ConfirmDialog
+            open={Boolean(confirmAction)}
+            title={confirmAction?.kind === 'pair' ? 'Delete doppel?' : 'Delete comment?'}
+            message={confirmAction?.kind === 'pair'
+                ? 'Delete this doppel permanently? This cannot be undone.'
+                : 'Delete this comment permanently?'}
+            confirmLabel={confirmAction?.kind === 'pair' ? 'Delete doppel' : 'Delete comment'}
+            onConfirm={handleConfirmAction}
+            onCancel={() => setConfirmAction(null)}
+        />
         <ReportDialog target={reportTarget} db={db} userId={userId} onClose={() => setReportTarget(null)} />
         </>
     );

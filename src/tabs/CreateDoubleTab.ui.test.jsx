@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 const mocks = vi.hoisted(() => ({
@@ -89,6 +89,7 @@ describe('CreateDoubleTab find and vote flow', () => {
                 featureProfile: { eyes: 'dark' },
                 featureEmbedding: [0.1, 0.2],
                 featureModel: 'test-model',
+                quota: { remaining: 19, limit: 20 },
             },
         });
         mocks.uploadMatchImage.mockResolvedValue({ url: 'https://img/full.jpg', thumbUrl: 'https://img/thumb.jpg', storagePath: 'matches/u1/me.png' });
@@ -260,5 +261,37 @@ describe('CreateDoubleTab find and vote flow', () => {
         expect(await screen.findByText('Your cartoon look-alike')).toBeInTheDocument();
         expect(screen.getAllByText('Betty Boop').length).toBeGreaterThan(0);
         expect(mocks.findCartoonMatches).toHaveBeenCalledWith({}, photo);
+    });
+
+    it('shows remaining daily quota, opens published post in-app, and accepts dropped photos', async () => {
+        const user = userEvent.setup();
+        const onOpenPair = vi.fn();
+        renderTab({ onOpenPair });
+
+        const dropzone = screen.getByTestId('photo-dropzone');
+        const badFile = new File(['text'], 'notes.txt', { type: 'text/plain' });
+        fireEvent.drop(dropzone, { dataTransfer: { files: [badFile] } });
+        expect(screen.getByText(/Please choose a JPEG, PNG, or WebP image/)).toBeInTheDocument();
+
+        fireEvent.drop(dropzone, { dataTransfer: { files: [photo] } });
+        expect(findButton()).toBeEnabled();
+        await user.click(findButton());
+
+        expect(await screen.findByText(/19 of 20 daily AI analyses remaining/)).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: /Publish to community/ }));
+        await user.click(await screen.findByRole('link', { name: 'View post' }));
+        expect(onOpenPair).toHaveBeenCalledWith(expect.objectContaining({
+            id: 'match-1',
+            matchType: 'ai_generated',
+            celebrityName: 'Ada Lovelace',
+        }));
+    });
+
+    it('hides retired seasonal themes from the AI theme dropdown', async () => {
+        const user = userEvent.setup();
+        renderTab();
+        await user.click(screen.getByRole('combobox', { name: /Choose a Theme/ }));
+        const listbox = await screen.findByRole('listbox');
+        expect(within(listbox).queryByText(/Portuguese Elections 2025/)).not.toBeInTheDocument();
     });
 });

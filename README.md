@@ -143,8 +143,11 @@ fonts, a new API), add it to the matching CSP directive or the browser will bloc
    photos with no usable face still count against the limit.
 3. The browser scores the profile against `public/characterization.json`
    (`src/services/comparisonService.js`: exact matches on normalized values, weighted
-   per category) and shows the top 5 with a percentage and the features that matched.
-   Nothing is saved: no upload, no Firestore write.
+   per category across 20 visible facial-geometry categories including eyebrows, lips,
+   nose details, chin details, and hairline; `Skin & Facial Texture` and `Eye Details`
+   are intentionally excluded from scoring to avoid inferring sensitive attributes) and
+   shows the top 5 with a percentage and the features that matched. Nothing is saved:
+   no upload, no Firestore write.
 
 Data and scripts:
 
@@ -157,55 +160,58 @@ Data and scripts:
 - Animal photos: put full-size originals in `assets/animals-original/` (not
   deployed), list the animal, file, confidence and credit in
   `scripts/animal-photo-map.json`, and run `npm run build:animal-photos`. It writes
-  640px copies to `public/animal-photos/` and links them from the data. Animals
-  without a photo show an emoji placeholder. Check that you have the right to use
-  each photo; sources are noted in the `credit` field (blank = unknown).
+  640px copies to `public/animal-photos/` and links them from the data (all 72
+  animals currently have photos and credits). Animals without a photo show an emoji
+  placeholder. Check that you have the right to use each photo; sources are noted in
+  the `credit` field.
 
 ## Cartoon look-alike
 
 **Cartoon look-alike** works like the animal option, scored against
-`public/cartoons_characterization.json`. It only lists characters that are public
-domain in both the US and the EU (published, and creators dead, long enough ago),
-so it stays usable whichever jurisdiction you serve from. Add a character by
-appending an entry whose feature values come from `public/characterization_map.json`
-(the data test checks this). Photos are optional: set `photo` to a public-domain
-image under `public/` once you have verified its license; otherwise an emoji shows.
+`public/cartoons_characterization.json` (36 characters, all with public-domain
+illustrations). It only lists characters that are public domain in both the US and
+the EU (published, and creators dead, long enough ago), so it stays usable whichever
+jurisdiction you serve from. Add a character by appending an entry whose feature
+values come from `public/characterization_map.json` (the data test checks this).
+Photos are optional: set `photo` to a public-domain image under `public/` once you
+have verified its license; otherwise an emoji shows.
 
 ## Statue look-alike
 
 **Statue look-alike** works like the cartoon option, scored against
-`public/statues_characterization.json`: famous sculptures whose face is clearly visible
-(busts, heads, and standing figures). Only shape features and a stone or bronze colour
-proxy (`Skin Color`) are scored, because marble has no natural eye or hair colour. The
-feature values are estimates from the sculptures' appearance, not measurements, so treat
-them as approximate. Only a few have photos (public-domain Commons files with a credit
-link); the rest show a 🗿 placeholder.
+`public/statues_characterization.json`: 200 famous sculptures whose face is clearly
+visible (busts, heads, and standing figures). Only visible facial shape features are
+scored (categories absent on marble/bronze sculptures, such as eye or hair colour,
+are omitted from `maxScore` rather than penalised). The feature values are estimates
+from the sculptures' appearance, not measurements, so treat them as approximate. All
+200 entries have openly licensed Wikimedia Commons photos with credit links.
 
 ## Painting look-alike
 
 **Painting look-alike** works like the statue option, scored against
-`public/paintings_characterization.json`: famous paintings whose face is clearly visible.
-The current list has 216 portraits, not the 1000 requested. Photos come from Wikimedia
-Commons (public domain or CC0) with a credit link; the features were checked against the
-images in a review pass, but they are still visual estimates, not measurements. Entries
-without a photo show a 🖼️ placeholder.
+`public/paintings_characterization.json`: 216 famous painted portraits whose face is
+clearly visible. Most entries (204 of 216) have public-domain or openly licensed
+Wikimedia Commons photos with credit links; modern copyrighted works stay without a
+photo and show a 🖼️ placeholder. The features are visual estimates, not measurements.
 
 ## Historic figure look-alike
 
 **Historic figure look-alike** works like the painting option, scored against
 `public/historic_figures_characterization.json`: 500 historic people who died 70+ years
-ago (1955 or earlier, a fixed cutoff). Each entry has a `died` year. The
-feature values and death years are estimates from memory, not measurements. Most entries
-have a Wikimedia Commons photo with a credit link; the rest show a 🏛️ placeholder.
+ago (1955 or earlier, a fixed cutoff). Each entry has a `died` year. The feature
+values and death years are estimates from memory, not measurements. Almost all entries
+(497 of 500) have an openly licensed Wikimedia Commons photo with a credit link; the
+rest show a 🏛️ placeholder.
 
 ## Known people look-alike
 
 The same flow powers a **Known people look-alike** option: the face description is
-scored against `public/humans_characterization.json` (same shape as the animals, one
-entry per person with a `photo` under `public/people/`) instead of the animals. Add a
-person by appending an entry whose feature values come from the vocabulary in
-`public/characterization_map.json` (tests check this and that the photo exists), and
-make sure you have the right to use the photo.
+scored against `public/humans_characterization.json` (51 entries, each with fine
+facial-geometry features, a `photo` under `public/people/`, and an open-license
+credit). Add a person by appending an entry whose feature values come from the
+vocabulary in `public/characterization_map.json` (tests check this, that the photo
+exists, and that a credit is present), and make sure you have the right to use the
+photo.
 
 ## Celebrity pairs seed
 

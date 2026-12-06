@@ -348,5 +348,12 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lady_Gaga_at_Joe_Biden%27s_inauguration_(cropped_5).jpg",
     "license": "CC BY 2.0",
     "author": "Carlos M. Vazquez II"
+  },
+  "Keanu Reeves": {
+    "photo": "/people/keanu_reeves.jpg",
+    "photo_credit": "Gabriel Hutchinson (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Keanu_Reeves_at_TIFF_2025_02_(Cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keanu_Reeves_at_TIFF_2025_02_(Cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Gabriel Hutchinson"
   }
 }

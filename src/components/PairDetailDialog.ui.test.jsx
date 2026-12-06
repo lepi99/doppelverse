@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 const mocks = vi.hoisted(() => ({
@@ -96,12 +96,12 @@ describe('PairDetailDialog', () => {
         expect(await screen.findByText(/2 votes \(👍 1 · ✨ 1\)/)).toBeInTheDocument();
     });
 
-    it('lets comment authors edit and delete their own comments', async () => {
-        const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    it('lets comment authors edit and delete their own comments via ConfirmDialog', async () => {
         const user = userEvent.setup();
         render(<PairDetailDialog match={baseMatch} open onClose={vi.fn()} db={{ name: 'db' }} userId="u1" />);
 
         expect(screen.getByText('Ada')).toBeInTheDocument();
+        expect(screen.getByText('0 / 2000')).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: 'Edit' }));
         const input = screen.getByLabelText('Edit comment');
         await user.clear(input);
@@ -114,13 +114,19 @@ describe('PairDetailDialog', () => {
         );
 
         await user.click(screen.getByRole('button', { name: 'Delete' }));
-        expect(confirm).toHaveBeenCalled();
+        const confirmHeading = await screen.findByText('Delete comment?');
+        const confirmModal = confirmHeading.closest('[role="dialog"]');
+        await user.click(within(confirmModal).getByRole('button', { name: 'Cancel' }));
+        expect(mocks.deleteDoc).not.toHaveBeenCalled();
+
+        await user.click(await screen.findByRole('button', { name: 'Delete' }));
+        const confirmHeading2 = await screen.findByText('Delete comment?');
+        const confirmModal2 = confirmHeading2.closest('[role="dialog"]');
+        await user.click(within(confirmModal2).getByRole('button', { name: 'Delete comment' }));
         expect(mocks.deleteDoc).toHaveBeenCalledWith(expect.objectContaining({ id: 'c1' }));
-        confirm.mockRestore();
     });
 
-    it('lets the creator delete their own doppel', async () => {
-        const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    it('lets the creator delete their own doppel after confirmation', async () => {
         const onDeleted = vi.fn();
         const user = userEvent.setup();
         mocks.onSnapshot.mockImplementation((_q, onNext) => {
@@ -140,8 +146,54 @@ describe('PairDetailDialog', () => {
         );
 
         await user.click(screen.getByRole('button', { name: 'Delete doppel' }));
+        const confirmHeading = await screen.findByText('Delete doppel?');
+        const confirmModal = confirmHeading.closest('[role="dialog"]');
+        await user.click(within(confirmModal).getByRole('button', { name: 'Delete doppel' }));
         expect(mocks.deleteUserMatch).toHaveBeenCalledWith({ name: 'db' }, { name: 'storage' }, 'u1', baseMatch);
         expect(onDeleted).toHaveBeenCalledWith('m1');
-        confirm.mockRestore();
+    });
+
+    it('renders a centered single-photo layout for AI-generated matches and shows (edited) on edited comments', () => {
+        mocks.onSnapshot.mockImplementation((_q, onNext) => {
+            onNext({
+                docs: [
+                    {
+                        id: 'c2',
+                        data: () => ({
+                            targetType: 'pair',
+                            targetId: 'ai-1',
+                            authorName: 'Ada',
+                            body: 'Edited body',
+                            createdBy: 'u1',
+                            createdAt: { toMillis: () => 1000, toDate: () => new Date(1000) },
+                            updatedAt: { toMillis: () => 5000, toDate: () => new Date(5000) },
+                        }),
+                    },
+                ],
+            });
+            return vi.fn();
+        });
+
+        render(
+            <PairDetailDialog
+                match={{
+                    id: 'ai-1',
+                    matchType: 'ai_generated',
+                    celebrityName: 'Albert Einstein',
+                    themeName: 'Global Celebrity or Icon',
+                    userImageUrl: 'https://example.com/me.jpg',
+                    analysis: 'Remarkable resemblance.',
+                    votes: 1,
+                }}
+                open
+                onClose={vi.fn()}
+                db={{ name: 'db' }}
+                userId="u1"
+            />,
+        );
+
+        expect(screen.getByText('Matched with Albert Einstein')).toBeInTheDocument();
+        expect(screen.getAllByRole('img')).toHaveLength(1);
+        expect(screen.getByText(/\(edited\)/)).toBeInTheDocument();
     });
 });

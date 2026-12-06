@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { saveNewMatch, handleVote, THEMES } from '../utils/firestoreUtils.js';
 import { fileToGenerativePart } from '../utils/apiUtils.js';
 import { httpsCallable } from 'firebase/functions';
@@ -12,7 +12,9 @@ import AiMatchResult from '../components/AiMatchResult.jsx';
 import { ANIMAL_THEME_ID, CARTOON_THEME_ID, HISTORIC_THEME_ID, PAINTING_THEME_ID, PEOPLE_THEME_ID, STATUE_THEME_ID } from '../services/animalMatchService.js';
 import { LOCAL_MODES } from './localModes.js';
 import { useFirebase } from '../hooks/useFirebase.js';
-import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Button, Alert, CircularProgress, Card, CardContent } from '@mui/material';
+import { Typography, Box, Divider, FormControl, InputLabel, Select, MenuItem, Button, Alert, CircularProgress, Card, CardContent, Stack } from '@mui/material';
+
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 // Cloud Function errors whose message is written for the user (the rest get a generic prefix).
 const USER_FACING_ERROR_CODES = new Set([
@@ -24,7 +26,7 @@ const USER_FACING_ERROR_CODES = new Set([
 ]);
 
 // --- Create Your Double Tab Component (AI Matcher) ---
-const CreateDoubleTab = ({ db, userId, authReady }) => {
+const CreateDoubleTab = ({ db, userId, authReady, onOpenPair }) => {
     const [votes, setVotes] = useState(0);
     const [file, setFile] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -33,9 +35,42 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
     const [result, setResult] = useState(null);
     const [animalResult, setAnimalResult] = useState(null);
     const [themeId, setThemeId] = useState('celebrity');
+    const [dragActive, setDragActive] = useState(false);
+    const [quota, setQuota] = useState(null);
     const previewUrl = useObjectUrl(file);
     const localMode = LOCAL_MODES[themeId];
     const { recordReaction } = useFirebase();
+
+    const applyImageFile = useCallback((nextFile) => {
+        if (!nextFile) return;
+        if (!ALLOWED_IMAGE_TYPES.has(nextFile.type)) {
+            setError('Please choose a JPEG, PNG, or WebP image.');
+            return;
+        }
+        setFile(nextFile);
+        setError(null);
+        setResult(null);
+        setAnimalResult(null);
+    }, []);
+
+    // Allow pasting a copied image or screenshot directly onto the Create tab.
+    useEffect(() => {
+        const handlePaste = (event) => {
+            const target = event.target;
+            if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+                return;
+            }
+            const items = Array.from(event.clipboardData?.items || []);
+            const imageItem = items.find((item) => item.kind === 'file' && item.type?.startsWith('image/'));
+            const pastedFile = imageItem?.getAsFile?.();
+            if (pastedFile) {
+                event.preventDefault();
+                applyImageFile(pastedFile);
+            }
+        };
+        window.addEventListener('paste', handlePaste);
+        return () => window.removeEventListener('paste', handlePaste);
+    }, [applyImageFile]);
 
     const runLocalMode = useCallback(async (targetModeId) => {
         const mode = LOCAL_MODES[targetModeId];
@@ -45,7 +80,8 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
         setError(null);
         setResult(null);
         try {
-            const { matches } = await mode.find(functions, file);
+            const { matches, quota: nextQuota } = await mode.find(functions, file);
+            if (nextQuota && typeof nextQuota.remaining === 'number') setQuota(nextQuota);
             setAnimalResult({ matches, heading: mode.heading, modeId: targetModeId });
         } catch (err) {
             console.error('AI Matcher Operation failed:', err);
@@ -74,7 +110,8 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
         try {
             // Local modes: describe the face, score it locally, and show the result without saving anything.
             if (localMode) {
-                const { matches } = await localMode.find(functions, file);
+                const { matches, quota: nextQuota } = await localMode.find(functions, file);
+                if (nextQuota && typeof nextQuota.remaining === 'number') setQuota(nextQuota);
                 setAnimalResult({ matches, heading: localMode.heading, modeId: themeId });
                 return;
             }
@@ -89,6 +126,9 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                 mimeType: imagePart.inlineData.mimeType,
             });
             const aiResult = apiResponse.data;
+            if (aiResult.quota && typeof aiResult.quota.remaining === 'number') {
+                setQuota(aiResult.quota);
+            }
             setResult({
                 imageURL: previewUrl,
                 themeId,
@@ -98,6 +138,7 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                 aiResult,
                 sourceFile: file,
                 matchId: null,
+                publishedImageUrl: null,
             });
             setVotes(0);
 
@@ -131,6 +172,7 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
             setResult((current) => current ? {
                 ...current,
                 imageURL: current.imageURL || uploadedImage.url,
+                publishedImageUrl: uploadedImage.url,
                 matchId,
             } : current);
         } catch (saveError) {
@@ -144,6 +186,21 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
         }
     }, [authReady, db, publishing, result, userId]);
 
+    const handleOpenPublished = useCallback(() => {
+        if (!onOpenPair || !result?.matchId) return;
+        onOpenPair({
+            id: result.matchId,
+            matchType: 'ai_generated',
+            themeId: result.themeId,
+            themeName: result.themeName,
+            celebrityName: result.celebrityMatch,
+            analysis: result.analysis,
+            userImageUrl: result.publishedImageUrl || result.imageURL,
+            creatorId: userId,
+            votes,
+        });
+    }, [onOpenPair, result, userId, votes]);
+
     const handleVoteUp = useCallback(async () => {
         if (!result?.matchId || votes > 0) return;
         const voteResult = await handleVote(db, userId, result.matchId);
@@ -152,6 +209,13 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
             recordReaction?.(result.matchId, 'up');
         }
     }, [db, userId, result, votes, recordReaction]);
+
+    const handleDrop = (event) => {
+        event.preventDefault();
+        setDragActive(false);
+        const droppedFile = event.dataTransfer?.files?.[0];
+        if (droppedFile) applyImageFile(droppedFile);
+    };
 
     return (
         <Box>
@@ -203,31 +267,69 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                             A clear, front-facing photo gives the best result.
                         </Typography>
                         <PhotoPrivacyNotice mode={localMode ? 'analyze' : 'aiPreview'} />
-                        <Button variant="outlined" component="label" fullWidth sx={{ py: 1.25 }}>
-                            {file ? 'Replace Photo' : 'Upload Your Photo'}
-                            <input type="file" hidden accept="image/jpeg,image/png,image/webp" onChange={e => { setFile(e.target.files?.[0] || null); setError(null); setResult(null); setAnimalResult(null); }} />
-                        </Button>
+                        <Stack direction="row" spacing={1}>
+                            <Button variant="outlined" component="label" fullWidth sx={{ py: 1.25 }}>
+                                {file ? 'Replace Photo' : 'Upload Your Photo'}
+                                <input
+                                    type="file"
+                                    hidden
+                                    accept="image/jpeg,image/png,image/webp"
+                                    onChange={e => {
+                                        const picked = e.target.files?.[0] || null;
+                                        if (picked) {
+                                            applyImageFile(picked);
+                                        } else {
+                                            setFile(null);
+                                            setError(null);
+                                            setResult(null);
+                                            setAnimalResult(null);
+                                        }
+                                    }}
+                                />
+                            </Button>
+                            <Button variant="outlined" component="label" sx={{ py: 1.25, flexShrink: 0, whiteSpace: 'nowrap' }}>
+                                📷 Selfie
+                                <input
+                                    type="file"
+                                    hidden
+                                    accept="image/jpeg,image/png,image/webp"
+                                    capture="user"
+                                    onChange={e => {
+                                        const picked = e.target.files?.[0];
+                                        if (picked) applyImageFile(picked);
+                                    }}
+                                />
+                            </Button>
+                        </Stack>
                         <Typography variant="caption" color={file ? 'text.primary' : 'text.secondary'} display="block" mt={1} noWrap>
-                            {file?.name || 'JPEG, PNG or WebP'}
+                            {file?.name || 'JPEG, PNG or WebP · drag & drop or paste (Ctrl+V)'}
                         </Typography>
                         <Box
+                            data-testid="photo-dropzone"
+                            onDragEnter={(event) => { event.preventDefault(); setDragActive(true); }}
+                            onDragOver={(event) => { event.preventDefault(); setDragActive(true); }}
+                            onDragLeave={(event) => { event.preventDefault(); setDragActive(false); }}
+                            onDrop={handleDrop}
                             sx={{
                                 height: 240,
                                 mt: 2,
                                 mb: 3,
                                 overflow: 'hidden',
                                 borderRadius: 2,
-                                bgcolor: 'grey.50',
-                                border: '1px solid',
-                                borderColor: 'divider',
+                                bgcolor: dragActive ? 'action.hover' : 'grey.50',
+                                border: dragActive ? '2px dashed' : '1px solid',
+                                borderColor: dragActive ? 'primary.main' : 'divider',
                                 display: 'grid',
                                 placeItems: 'center',
+                                transition: 'border-color 140ms ease, background-color 140ms ease',
                             }}
                         >
                             {previewUrl ? (
                                 <Box component="img" src={previewUrl} alt="Your uploaded photo" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             ) : (
-                                <Typography variant="body2" color="text.secondary">Photo preview</Typography>
+                                <Typography variant="body2" color="text.secondary" textAlign="center" px={2}>
+                                    {dragActive ? 'Drop your photo here' : 'Photo preview — drop or paste an image here'}
+                                </Typography>
                             )}
                         </Box>
                         <Button
@@ -240,6 +342,11 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                         >
                             {loading ? 'Finding Doppel...' : 'Find My Doppel'}
                         </Button>
+                        {quota && (
+                            <Typography variant="caption" color="text.secondary" display="block" textAlign="center" mt={1.25}>
+                                {quota.remaining} of {quota.limit} daily AI analyses remaining (resets at midnight UTC)
+                            </Typography>
+                        )}
                     </CardContent>
                 </Card>
                 <Card variant="outlined" sx={{ borderRadius: 3, boxShadow: 0, minHeight: 260 }}>
@@ -282,6 +389,7 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
                             canVote={Boolean(userId)}
                             onVote={handleVoteUp}
                             onPublish={handlePublishResult}
+                            onOpenPublished={onOpenPair ? handleOpenPublished : undefined}
                             publishing={publishing}
                         />
                     )}
@@ -290,6 +398,6 @@ const CreateDoubleTab = ({ db, userId, authReady }) => {
             </Box>
         </Box>
     );
-}
+};
 
 export default CreateDoubleTab;

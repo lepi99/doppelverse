@@ -1559,7 +1559,7 @@
           "Broad / Wide"
         ],
         "Shape": [
-          "Rounded"
+          "Straight"
         ]
       },
       "Cheeks & Cheekbones": {
@@ -5008,7 +5008,7 @@
   {
     "name": "Horse",
     "type": "Farm Animal",
-    "photo_credit": "",
+    "photo_credit": "Nokota_Horses.jpg: François Marchal derivative work: Dana boomer (talk) (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [

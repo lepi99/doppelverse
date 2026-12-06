@@ -65,13 +65,67 @@ describe('getAnimalMatchScores', () => {
   });
 
   it('ignores unweighted categories and empty option lists', () => {
-    const profile = { features: { 'Skin & Facial Texture': { Texture: ['Smooth'] }, Eyes: { Size: [] } } };
+    const profile = {
+      features: {
+        'Skin & Facial Texture': { Texture: ['Smooth'] },
+        'Eye Details': { 'Epicanthic Fold': ['Present'] },
+        Eyes: { Size: [] },
+      },
+    };
     const [match] = getAnimalMatchScores(profile, [
-      { name: 'A', type: 'Dog', features: { 'Skin & Facial Texture': { Texture: ['Smooth'] }, Eyes: { Size: ['Large'] } } },
+      {
+        name: 'A',
+        type: 'Dog',
+        features: {
+          'Skin & Facial Texture': { Texture: ['Smooth'] },
+          'Eye Details': { 'Epicanthic Fold': ['Present'] },
+          Eyes: { Size: ['Large'] },
+        },
+      },
     ]);
     expect(match.score).toBe(0);
     expect(match.percent).toBe(0);
     expect(match.matches).toEqual([]);
+  });
+
+  it('scores fine facial-geometry categories (Eyebrows, Lips, Nose Details, Chin Details, Hairline) when present', () => {
+    const profile = {
+      features: {
+        Eyebrows: { 'Shape/Arch': ['Arched (High/Soft)'], Thickness: ['Thick / Bushy'] },
+        Lips: { Fullness: ['Full'] },
+        'Nose Details': { 'Nose Tip': ['Pointed'] },
+        'Chin Details': { 'Cleft Chin': ['Present'] },
+        Hairline: { Shape: ["Widow's Peak"] },
+      },
+    };
+    const [exact, mismatch] = getAnimalMatchScores(profile, [
+      {
+        name: 'Exact',
+        type: 'Human',
+        features: {
+          Eyebrows: { 'Shape/Arch': ['Arched (High/Soft)'], Thickness: ['Thick / Bushy'] },
+          Lips: { Fullness: ['Full'] },
+          'Nose Details': { 'Nose Tip': ['Pointed'] },
+          'Chin Details': { 'Cleft Chin': ['Present'] },
+          Hairline: { Shape: ["Widow's Peak"] },
+        },
+      },
+      {
+        name: 'Different',
+        type: 'Human',
+        features: {
+          Eyebrows: { 'Shape/Arch': ['Straight'], Thickness: ['Thin / Sparse'] },
+          Lips: { Fullness: ['Thin'] },
+          'Nose Details': { 'Nose Tip': ['Bulbous'] },
+          'Chin Details': { 'Cleft Chin': ['Absent'] },
+          Hairline: { Shape: ['Rounded'] },
+        },
+      },
+    ]);
+    expect(exact.name).toBe('Exact');
+    expect(exact.percent).toBe(100);
+    expect(exact.matches).toHaveLength(6);
+    expect(mismatch.percent).toBe(0);
   });
 
   it('breaks ties by matched features, then name, and supports a limit', () => {

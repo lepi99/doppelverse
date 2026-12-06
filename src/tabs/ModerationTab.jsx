@@ -3,21 +3,16 @@ import { Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Link, St
 import { functions } from '../firebaseConfig.js';
 import { fetchOpenReports, moderateReport, reasonLabel } from '../utils/reports.js';
 import { pairPath } from '../utils/routes.js';
+import ConfirmDialog from '../components/ConfirmDialog.jsx';
 
 const REMOVE_CONFIRMATION = {
     pair: 'Remove this doppel? It will be hidden from the site, search results and shared links.',
     comment: 'Delete this comment permanently?',
 };
 
-const ReportCard = ({ report, busy, onAction }) => {
+const ReportCard = ({ report, busy, onDismiss, onRequestRemove }) => {
     const createdAt = report.createdAt?.toDate ? report.createdAt.toDate().toLocaleString() : '';
     const targetName = report.targetType === 'comment' ? 'Comment' : 'Doppel';
-
-    const remove = () => {
-        if (window.confirm(REMOVE_CONFIRMATION[report.targetType] || 'Remove this content?')) {
-            onAction(report, 'remove');
-        }
-    };
 
     return (
         <Card variant="outlined">
@@ -42,8 +37,8 @@ const ReportCard = ({ report, busy, onAction }) => {
                         </Link>
                     )}
                     <Box flexGrow={1} />
-                    <Button size="small" variant="outlined" disabled={busy} onClick={() => onAction(report, 'dismiss')}>Dismiss</Button>
-                    <Button size="small" variant="contained" color="error" disabled={busy} onClick={remove}>
+                    <Button size="small" variant="outlined" disabled={busy} onClick={() => onDismiss(report)}>Dismiss</Button>
+                    <Button size="small" variant="contained" color="error" disabled={busy} onClick={() => onRequestRemove(report)}>
                         {report.targetType === 'comment' ? 'Delete comment' : 'Remove doppel'}
                     </Button>
                 </Stack>
@@ -59,6 +54,7 @@ const ModerationTab = ({ db, userId }) => {
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const [busyId, setBusyId] = useState(null);
+    const [pendingRemove, setPendingRemove] = useState(null);
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -117,10 +113,29 @@ const ModerationTab = ({ db, userId }) => {
             ) : (
                 <Stack spacing={2}>
                     {reports.map(report => (
-                        <ReportCard key={report.id} report={report} busy={busyId === report.id} onAction={handleAction} />
+                        <ReportCard
+                            key={report.id}
+                            report={report}
+                            busy={busyId === report.id}
+                            onDismiss={(item) => handleAction(item, 'dismiss')}
+                            onRequestRemove={setPendingRemove}
+                        />
                     ))}
                 </Stack>
             )}
+            <ConfirmDialog
+                open={Boolean(pendingRemove)}
+                title={pendingRemove?.targetType === 'comment' ? 'Delete reported comment?' : 'Remove reported doppel?'}
+                message={REMOVE_CONFIRMATION[pendingRemove?.targetType] || 'Remove this content?'}
+                confirmLabel={pendingRemove?.targetType === 'comment' ? 'Delete comment' : 'Remove doppel'}
+                busy={Boolean(pendingRemove && busyId === pendingRemove.id)}
+                onConfirm={() => {
+                    const target = pendingRemove;
+                    setPendingRemove(null);
+                    if (target) handleAction(target, 'remove');
+                }}
+                onCancel={() => setPendingRemove(null)}
+            />
         </Box>
     );
 };

@@ -320,3 +320,142 @@ export function downloadBlob(blob, filename) {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/** True when the browser supports sharing an image File via the Web Share API. */
+export function canShareFiles() {
+    if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function' || typeof File === 'undefined') {
+        return false;
+    }
+    try {
+        return navigator.canShare({ files: [new File([''], 'share.jpg', { type: 'image/jpeg' })] });
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Shares an image Blob using the native Web Share API.
+ * Returns 'shared', 'cancelled', or 'unsupported'.
+ */
+export async function shareImageBlob(blob, filename, { title = 'Doppelverse match', text = '' } = {}) {
+    if (!canShareFiles()) return 'unsupported';
+    const file = new File([blob], filename, { type: blob.type || 'image/jpeg' });
+    try {
+        await navigator.share({ title, text, files: [file] });
+        return 'shared';
+    } catch (error) {
+        if (error?.name === 'AbortError') return 'cancelled';
+        return 'unsupported';
+    }
+}
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+            current = candidate;
+        } else {
+            if (current) lines.push(current);
+            current = word;
+            if (lines.length === maxLines - 1) break;
+        }
+    }
+    if (current && lines.length < maxLines) lines.push(current);
+    if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length) {
+        lines[maxLines - 1] = `${lines[maxLines - 1].replace(/[.,;:\s]+$/, '')}…`;
+    }
+    return lines;
+}
+
+/**
+ * Renders a shareable result card (1200x700 JPEG) for an AI-themed match entirely in the
+ * browser so users can share their result privately without uploading it.
+ */
+export async function createAiMatchShareCard({
+    userImage,
+    matchName = '',
+    themeName = '',
+    analysis = '',
+}) {
+    if (typeof document === 'undefined' || !userImage) return null;
+    let userDecoded = null;
+    try {
+        userDecoded = await decodeSource(userImage);
+    } catch {
+        return null;
+    }
+
+    try {
+        const width = 1200;
+        const height = 700;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+
+        const bg = ctx.createLinearGradient(0, 0, width, height);
+        bg.addColorStop(0, '#eef2ff');
+        bg.addColorStop(1, '#fdf2f8');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+
+        // User photo on left
+        const photoX = 48;
+        const photoY = 48;
+        const photoW = 460;
+        const photoH = 604;
+        const w = userDecoded.naturalWidth || userDecoded.width;
+        const h = userDecoded.naturalHeight || userDecoded.height;
+        const crop = computeCoverCrop(w, h, photoW, photoH);
+        ctx.drawImage(userDecoded, crop.sx, crop.sy, crop.sw, crop.sh, photoX, photoY, photoW, photoH);
+
+        // Text panel on right
+        const textX = 556;
+        const textMaxW = width - textX - 48;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        ctx.fillStyle = '#7c3aed';
+        ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
+        ctx.fillText('DOPPELVERSE', textX, 60);
+
+        if (themeName) {
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+            ctx.fillText(truncateLabel(themeName, 44), textX, 102);
+        }
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 52px system-ui, -apple-system, sans-serif';
+        const titleLines = wrapCanvasText(ctx, matchName || 'Your Doppel', textMaxW, 2);
+        let cursorY = 160;
+        for (const line of titleLines) {
+            ctx.fillText(line, textX, cursorY);
+            cursorY += 62;
+        }
+
+        cursorY += 16;
+        ctx.fillStyle = '#334155';
+        ctx.font = '26px system-ui, -apple-system, sans-serif';
+        const bodyLines = wrapCanvasText(ctx, analysis, textMaxW, 8);
+        for (const line of bodyLines) {
+            ctx.fillText(line, textX, cursorY);
+            cursorY += 38;
+        }
+
+        ctx.fillStyle = '#7c3aed';
+        ctx.font = 'bold 24px system-ui, -apple-system, sans-serif';
+        ctx.fillText('doppelverse.web.app', textX, height - 80);
+
+        return await canvasToBlob(canvas, 'image/jpeg', 0.88);
+    } catch {
+        return null;
+    } finally {
+        userDecoded?.close?.();
+    }
+}

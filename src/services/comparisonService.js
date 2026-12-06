@@ -20,6 +20,13 @@ export const SCORE_WEIGHTS = {
   "Ears (hears)": 5,
   "Expressive Face": 5,
   "Cranio-Facial Angle": 10,
+  // Fine facial-geometry categories (scored when present on both profiles;
+  // Skin & Facial Texture and Eye Details stay excluded to avoid inferring sensitive attributes).
+  "Eyebrows": 10,
+  "Lips": 8,
+  "Nose Details": 8,
+  "Chin Details": 4,
+  "Hairline": 5,
 };
 
 // Gentle prior used only for ranking so a 1-feature stub cannot outrank a rich multi-category match.

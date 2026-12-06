@@ -8,7 +8,8 @@ export const THEMES = {
     '80s_icons': { name: '80s Rockstars & Pop Icons', aiEnabled: true },
     'fantasy_scifi': { name: 'Fantasy & Sci-Fi Characters', aiEnabled: true },
     'art_history': { name: 'Iconic Art & Historical Figures', aiEnabled: true },
-    'elections_pt_2025': { name: 'Portuguese Elections 2025 (Funny Match)', aiEnabled: true },
+    // Retired seasonal theme: still displays and filters historical matches, hidden from new AI matching.
+    'elections_pt_2025': { name: 'Portuguese Elections 2025 (Funny Match)', aiEnabled: false },
     'world_cup_squads': { name: 'Football World Cup Squads Match', aiEnabled: true },
     'general': { name: 'General Celebrity/Character Match', aiEnabled: true },
 };

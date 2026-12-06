@@ -73,12 +73,7 @@ export function hasCachedFaceProfile(file) {
     return Boolean(file && profileCache.has(file));
 }
 
-/**
- * Calls describeFace once per uploaded File object and caches the resulting facial
- * profile so switching across local categories (animals, cartoons, statues, paintings,
- * historic figures, known people) is instant and consumes no extra Gemini quota.
- */
-export function describeFaceForFile(functions, file) {
+function describeFaceEntryForFile(functions, file) {
     if (!profileCache.has(file)) {
         const request = (async () => {
             const aiImage = await resizeImage(file, { maxDimension: AI_IMAGE_MAX_DIMENSION });
@@ -88,7 +83,10 @@ export function describeFaceForFile(functions, file) {
                 imageBase64: imagePart.inlineData.data,
                 mimeType: imagePart.inlineData.mimeType,
             });
-            return response.data.profile;
+            return {
+                profile: response.data.profile,
+                quota: response.data.quota || null,
+            };
         })().catch((error) => {
             profileCache.delete(file); // let the next attempt retry
             throw error;
@@ -96,6 +94,15 @@ export function describeFaceForFile(functions, file) {
         profileCache.set(file, request);
     }
     return profileCache.get(file);
+}
+
+/**
+ * Calls describeFace once per uploaded File object and caches the resulting facial
+ * profile so switching across local categories (animals, cartoons, statues, paintings,
+ * historic figures, known people) is instant and consumes no extra Gemini quota.
+ */
+export function describeFaceForFile(functions, file) {
+    return describeFaceEntryForFile(functions, file).then((entry) => entry.profile);
 }
 
 /** Ranks animals (or known people) for a face profile ({ Category: { Feature: [values] } }). */
@@ -108,12 +115,16 @@ export function topAnimalMatches(profile, animals, limit = TOP_MATCH_COUNT) {
  * Nothing is uploaded to storage or saved; the result only lives in the page.
  */
 async function findProfileMatches(functions, file, loadCandidates) {
-    const [profile, candidates] = await Promise.all([
-        describeFaceForFile(functions, file),
+    const [{ profile, quota }, candidates] = await Promise.all([
+        describeFaceEntryForFile(functions, file),
         loadCandidates(),
     ]);
 
-    return { profile, matches: topAnimalMatches(profile, candidates) };
+    return {
+        profile,
+        matches: topAnimalMatches(profile, candidates),
+        ...(quota ? { quota } : {}),
+    };
 }
 
 export const findAnimalMatches = (functions, file) => findProfileMatches(functions, file, loadAnimals);

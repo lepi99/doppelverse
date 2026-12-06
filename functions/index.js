@@ -81,11 +81,11 @@ async function consumeQuota(uid, limit) {
   const db = getFirestore();
   const now = new Date();
   const ref = db.collection("rateLimits").doc(rateLimitDocId(uid, now));
-  const allowed = await db.runTransaction(async (tx) => {
+  const used = await db.runTransaction(async (tx) => {
     const snap = await tx.get(ref);
     const next = nextQuotaCount(snap.exists ? snap.get("count") : 0, limit);
     if (next === null) {
-      return false;
+      return null;
     }
     tx.set(ref, {
       uid,
@@ -94,12 +94,12 @@ async function consumeQuota(uid, limit) {
       // Pair with a Firestore TTL policy on `expiresAt` to clean these up automatically.
       expiresAt: Timestamp.fromMillis(now.getTime() + 3 * 24 * 60 * 60 * 1000),
     });
-    return true;
+    return next;
   });
-  if (!allowed) {
+  if (used === null) {
     throw new HttpsError("resource-exhausted", "Daily matching limit reached. Try again tomorrow.");
   }
-  return ref;
+  return { ref, quota: { remaining: Math.max(0, limit - used), limit } };
 }
 
 async function refundQuota(ref) {
@@ -142,9 +142,10 @@ function validateImagePayload({ imageBase64, mimeType }) {
 // Problems caused by the photo itself (failed-precondition) still count, so they cannot be
 // used to make unlimited free Gemini calls.
 async function withQuota(uid, work) {
-  const quotaRef = await consumeQuota(uid, dailyLimit.value());
+  const { ref: quotaRef, quota } = await consumeQuota(uid, dailyLimit.value());
   try {
-    return await work();
+    const result = await work();
+    return { ...result, quota };
   } catch (error) {
     if (error?.code !== "failed-precondition") {
       await refundQuota(quotaRef);
