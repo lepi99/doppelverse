@@ -2,7 +2,7 @@
   {
     "name": "Pug",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Mops_oct09.jpg: Dagur Brynjólfsson from Hafnarfjordur, Iceland; derivative work: Anka Friedrich (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Mops_oct09_cropped2.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -123,12 +123,13 @@
           "Frown Lines (between eyebrows)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/pug.jpg"
   },
   {
     "name": "Greyhound",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Neurodoc (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:GraceTheGreyhound.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -248,7 +249,8 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/greyhound.jpg"
   },
   {
     "name": "German Shepherd",
@@ -380,7 +382,7 @@
   {
     "name": "Poodle (Standard)",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Tim Wilson from Blaine, MN, USA (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Full_attention_(8067543690).jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -500,12 +502,13 @@
           "Smooth (under hair)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/poodle-standard.jpg"
   },
   {
     "name": "Bulldog",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "W.carter (CC0) — https://commons.wikimedia.org/wiki/File:French_bulldog_in_life_jacket.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -628,12 +631,13 @@
           "Frown Lines (between eyebrows)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/bulldog.jpg"
   },
   {
     "name": "Siberian Husky",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "xJaM (talk · contribs) (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Husky_L.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -755,12 +759,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/siberian-husky.jpg"
   },
   {
     "name": "Basset Hound",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Cali1008 (Public domain) — https://commons.wikimedia.org/wiki/File:BassetHound_profil.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -881,12 +886,13 @@
           "Wrinkled (loose skin)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/basset-hound.jpg"
   },
   {
     "name": "Shar Pei",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Luis Miguel Bugallo Sánchez (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Dog._Galiza.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1006,12 +1012,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/shar-pei.jpg"
   },
   {
     "name": "Doberman Pinscher",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Rudolph.A.Furtado (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Doberman_Pinscher_dogs_in_the_%22_Judging_Ring%22_at_Bombay_Presidency_Kennel_Club_Dog_Show.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1132,12 +1139,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/doberman-pinscher.jpg"
   },
   {
     "name": "Persian",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "The original uploader was Lajoma at Finnish Wikipedia. (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Persialainen.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1258,12 +1266,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/persian.jpg"
   },
   {
     "name": "Siamese",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Meekahoo (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Siamese_cat_Vaillante.JPG",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1385,12 +1394,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/siamese.jpg"
   },
   {
     "name": "Sphynx",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Dmitry Makeev (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Sphynx_-_cat._img_031.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1502,12 +1512,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/sphynx.jpg"
   },
   {
     "name": "Tyrannosaurus Rex",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "ScottRobertAnselmo (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1600,12 +1611,13 @@
           "Smooth (Scaly)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/tyrannosaurus-rex.jpg"
   },
   {
     "name": "Triceratops",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "IJReid (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1696,12 +1708,13 @@
           "Smooth (Scaly/Bony)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/triceratops.jpg"
   },
   {
     "name": "Great Dane",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Lilly M (CC BY-SA 2.5) — https://commons.wikimedia.org/wiki/File:Dog_niemiecki_%C5%BC%C3%B3%C5%82ty_LM980.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -1824,7 +1837,8 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/great-dane.jpg"
   },
   {
     "name": "Collie",
@@ -2081,7 +2095,7 @@
   {
     "name": "Boxer",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Mood210 (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Male_fawn_Boxer_undocked.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -2201,12 +2215,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/boxer.jpg"
   },
   {
     "name": "Bullmastiff",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Fausto Moreno (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Bullmastiff_edited.JPG",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -2326,12 +2341,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/bullmastiff.jpg"
   },
   {
     "name": "Komondor",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Nikki68 at Russian Wikipedia (CC BY 2.5) — https://commons.wikimedia.org/wiki/File:Komondor_delvin.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -2451,12 +2467,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/komondor.jpg"
   },
   {
     "name": "Chow Chow",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Томасина (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Chow-chow_in_Tallinn.JPG",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -2577,12 +2594,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/chow-chow.jpg"
   },
   {
     "name": "Brussels Griffon",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Arne Fagerholt (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Monkey_Bizniz_Drama_Queen.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -2707,12 +2725,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/brussels-griffon.jpg"
   },
   {
     "name": "Chinese Crested",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Tommy Gildseth (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:IndyStands.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -2832,12 +2851,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/chinese-crested.jpg"
   },
   {
     "name": "Dandie Dinmont Terrier",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "en:User:Sannse (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Dandie_Dinmont_Terrier_600.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -2956,12 +2976,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/dandie-dinmont-terrier.jpg"
   },
   {
     "name": "Serra da Estrela (Estrela Mountain Dog)",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Traceywashere at English Wikipedia (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Estrela_Mountain_Dog_6_month_old_male.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3084,12 +3105,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/serra-da-estrela-estrela-mountain-dog.jpg"
   },
   {
     "name": "Pastor Alentejano (Rafeiro do Alentejo)",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "VOA (Public domain) — https://commons.wikimedia.org/wiki/File:Dog_Bobi_(01).jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3210,12 +3232,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/pastor-alentejano-rafeiro-do-alentejo.jpg"
   },
   {
     "name": "Bull Terrier",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Pixabay User TC-TORRES (CC0) — https://commons.wikimedia.org/wiki/File:Bullterrier-3453301920.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3335,12 +3358,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/bull-terrier.jpg"
   },
   {
     "name": "Chihuahua (Apple Head)",
     "type": "Dog Breed",
-    "photo_credit": "",
+    "photo_credit": "Bonnie van den Born, http://www.bonfoto.nl. The original uploader was Cwazi at Dutch Wikipedia. (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Chihuahua1_bvdb.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3460,12 +3484,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/chihuahua-apple-head.jpg"
   },
   {
     "name": "Maine Coon",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Unknown (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:M%C3%A2le_Black_Silver_Blotched_Tabby.jpeg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3591,12 +3616,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/maine-coon.jpg"
   },
   {
     "name": "Scottish Fold",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Heikki Siltala (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Scottish_Fold_-_CFF_cat_show_Heinola_2008-05-03_IMG_7882.JPG",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3717,12 +3743,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/scottish-fold.jpg"
   },
   {
     "name": "Bengal",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "User:Lightburst (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Paintedcats_Red_Star_standing.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3843,12 +3870,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/bengal.jpg"
   },
   {
     "name": "Ragdoll",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Simone Johnsson (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Ragdoll_from_Gatil_Ragbelas.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -3968,12 +3996,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/ragdoll.jpg"
   },
   {
     "name": "Oriental Shorthair",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Daly69 (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Fatale_de_la_l%C3%A9gende_d'ali.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -4093,12 +4122,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/oriental-shorthair.jpg"
   },
   {
     "name": "Devon Rex",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Anna Belial (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Devon_Rex_Cassini.jpeg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -4220,12 +4250,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/devon-rex.jpg"
   },
   {
     "name": "Exotic Shorthair",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Tcm1707 (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Ginger_Exotic_Shorthair.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -4346,12 +4377,13 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/exotic-shorthair.jpg"
   },
   {
     "name": "American Curl",
     "type": "Cat Breed",
-    "photo_credit": "",
+    "photo_credit": "Unknown (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:American_curl_2.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -4473,7 +4505,8 @@
           "Smooth (under fur)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/american-curl.jpg"
   },
   {
     "name": "Cow",
@@ -5206,7 +5239,7 @@
   {
     "name": "Jaguar",
     "type": "Jungle Animal",
-    "photo_credit": "",
+    "photo_credit": "USFWS (Public domain) — https://commons.wikimedia.org/wiki/File:Standing_jaguar.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -5312,12 +5345,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/jaguar.jpg"
   },
   {
     "name": "Gorilla",
     "type": "Jungle Animal",
-    "photo_credit": "",
+    "photo_credit": "Brocken Inaglory (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Male_gorilla_in_SF_zoo.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -5423,7 +5457,8 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/gorilla.jpg"
   },
   {
     "name": "Tiger",
@@ -5545,7 +5580,7 @@
   {
     "name": "Orangutan",
     "type": "Jungle Animal",
-    "photo_credit": "",
+    "photo_credit": "Nanosanchez (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Tanjung_Puting30477.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -5651,12 +5686,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/orangutan.jpg"
   },
   {
     "name": "Sloth",
     "type": "Jungle Animal",
-    "photo_credit": "",
+    "photo_credit": "amantedarmanin (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Bradypus_variegatus_-_amantedarmanin_-_41347109.jpeg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -5762,12 +5798,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/sloth.jpg"
   },
   {
     "name": "Dolphin",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "NASA (Public domain) — https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -5849,12 +5886,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/dolphin.jpg"
   },
   {
     "name": "Humpback Whale",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Juan Cruzado Cortés (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -5935,12 +5973,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/humpback-whale.jpg"
   },
   {
     "name": "Great White Shark",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Pterantula (Terry Goss) at en.wikipedia (CC BY 2.5) — https://commons.wikimedia.org/wiki/File:White_shark.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6021,12 +6060,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/great-white-shark.jpg"
   },
   {
     "name": "Sea Turtle",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Charles J. Sharp (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6107,12 +6147,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/sea-turtle.jpg"
   },
   {
     "name": "Octopus",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "albert kok (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6169,12 +6210,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/octopus.jpg"
   },
   {
     "name": "Jellyfish",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Ed Bierman from Redwood City, USA (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Sea_nettle_(Chrysaora_fuscescens)_2.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6192,12 +6234,13 @@
           "Wavy / Flowing"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/jellyfish.jpg"
   },
   {
     "name": "Sea Lion",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "(c) Jonathan Eisen, some rights reserved (CC BY) (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:California_Sea_Lion%2C_Monterey%2C_California%2C_United_States_imported_from_iNaturalist_photo_203598492.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6297,12 +6340,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/sea-lion.jpg"
   },
   {
     "name": "Walrus",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Nixette (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Walrus_in_the_Russian_Arctic_National_Park%2C_Novaya_Zemlya_2015-2.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6395,12 +6439,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/walrus.jpg"
   },
   {
     "name": "Orca (Killer Whale)",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Robert Pittman (Public domain) — https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6482,12 +6527,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/orca-killer-whale.jpg"
   },
   {
     "name": "Manta Ray",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "jon hanson from london, UK (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Manta_birostris-Thailand4.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6528,12 +6574,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/manta-ray.jpg"
   },
   {
     "name": "Pufferfish",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "National Oceanic and Atmospheric Administration (Public domain) — https://commons.wikimedia.org/wiki/File:Tetraodon-hispidus.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6590,12 +6637,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/pufferfish.jpg"
   },
   {
     "name": "Anglerfish",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Unknown (Public domain) — https://commons.wikimedia.org/wiki/File:Humpback_anglerfish.png",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6662,12 +6710,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/anglerfish.jpg"
   },
   {
     "name": "Hammerhead Shark",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Kris-Mikael Krister (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_shark_(Sphyrna_lewini)_Costa_Rica_(cropped).jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6724,12 +6773,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/hammerhead-shark.jpg"
   },
   {
     "name": "Sea Otter",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Marshal Hedin from San Diego (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6835,12 +6885,13 @@
           "Smooth"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/sea-otter.jpg"
   },
   {
     "name": "Manatee",
     "type": "Ocean Animal",
-    "photo_credit": "",
+    "photo_credit": "Galen Rathbun (Public domain) — https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -6933,12 +6984,13 @@
           "Wrinkled"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/manatee.jpg"
   },
   {
     "name": "Stegosaurus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "Susannah Maidment et al. &amp; Natural History Museum, London (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7019,12 +7071,13 @@
           "Smooth (Scaly)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/stegosaurus.jpg"
   },
   {
     "name": "Ankylosaurus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "Tim Evanson (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Ankylosaur_head_-_cast_-_Custer_County_Montana_-_Museum_of_the_Rockies_-_2013-07-08.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7105,12 +7158,13 @@
           "Wrinkled (Bony plates)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/ankylosaurus.jpg"
   },
   {
     "name": "Velociraptor",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "Eduard Solà Vázquez (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7198,12 +7252,13 @@
           "Smooth (Feathered)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/velociraptor.jpg"
   },
   {
     "name": "Brachiosaurus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "Matt Wedel (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7285,12 +7340,13 @@
           "Smooth (Scaly)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/brachiosaurus.jpg"
   },
   {
     "name": "Pachycephalosaurus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "IJReid (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_ROM.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7371,12 +7427,13 @@
           "Smooth (Bony)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/pachycephalosaurus.jpg"
   },
   {
     "name": "Spinosaurus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "3blindMies (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:FSAC-KK-11888.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7458,12 +7515,13 @@
           "Smooth (Scaly)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/spinosaurus.jpg"
   },
   {
     "name": "Parasaurolophus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "Zissoudisctrucker (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:FMNH_Parasaurolophus_fossil.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7544,12 +7602,13 @@
           "Smooth (Scaly)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/parasaurolophus.jpg"
   },
   {
     "name": "Allosaurus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "The_Wookies (CC BY 2.5) — https://commons.wikimedia.org/wiki/File:WLA_hmns_Allosaurus_White_Background.jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7631,12 +7690,13 @@
           "Smooth (Scaly)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/allosaurus.jpg"
   },
   {
     "name": "Dilophosaurus",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "Eduard Solà (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:DilophosaurusROM1.JPG",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7718,12 +7778,13 @@
           "Smooth (Scaly)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/dilophosaurus.jpg"
   },
   {
     "name": "Archaeopteryx",
     "type": "Dinosaur",
-    "photo_credit": "",
+    "photo_credit": "H. Raab (User: Vesta) (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_(Berlin_specimen).jpg",
     "features": {
       "Face/Head Shape": {
         "Shape": [
@@ -7810,6 +7871,7 @@
           "Smooth (Feathered)"
         ]
       }
-    }
+    },
+    "photo": "/animal-photos/archaeopteryx.jpg"
   }
 ]

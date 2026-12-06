@@ -1,0 +1,352 @@
+{
+  "Zooey Deschanel": {
+    "photo": "/people/zooey-deschanel.jpg",
+    "photo_credit": "Kevin Paul (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Zooey_Deschanel_-_Song_Sung_Blue.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zooey_Deschanel_-_Song_Sung_Blue.jpg",
+    "license": "CC BY 4.0",
+    "author": "Kevin Paul"
+  },
+  "Katy Perry": {
+    "photo": "/people/katy-perry.jpg",
+    "photo_credit": "Colleen Sturtevant (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Katy_Perry_2026_Tribeca_Film_Festival_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katy_Perry_2026_Tribeca_Film_Festival_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Colleen Sturtevant"
+  },
+  "Natalie Portman": {
+    "photo": "/people/natalie-portman.jpg",
+    "photo_credit": "Colleen Sturtevant (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:NataliePortman.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NataliePortman.jpg",
+    "license": "CC BY 4.0",
+    "author": "Colleen Sturtevant"
+  },
+  "Keira Knightley": {
+    "photo": "/people/keira-knightley.jpg",
+    "photo_credit": "The Standard (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Knightley_Bafta_2015_07.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knightley_Bafta_2015_07.png",
+    "license": "CC BY-SA 3.0",
+    "author": "The Standard"
+  },
+  "Will Ferrell": {
+    "photo": "/people/will-ferrell.jpg",
+    "photo_credit": "Adam Chitayat (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Will_Ferrell_at_the_2024_Toronto_International_Film_Festival_5_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Will_Ferrell_at_the_2024_Toronto_International_Film_Festival_5_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Adam Chitayat"
+  },
+  "Chad Smith": {
+    "photo": "/people/chad-smith.jpg",
+    "photo_credit": "Stefan Brending (2eight) (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:2016_RiP_Red_Hot_Chili_Peppers_-_Chad_Smith_-_by_2eight_-_DSC0184.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_RiP_Red_Hot_Chili_Peppers_-_Chad_Smith_-_by_2eight_-_DSC0184.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Stefan Brending (2eight)"
+  },
+  "Amy Adams": {
+    "photo": "/people/amy-adams.jpg",
+    "photo_credit": "Sara Komatsu (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Sara Komatsu"
+  },
+  "Isla Fisher": {
+    "photo": "/people/isla-fisher.jpg",
+    "photo_credit": "Georges Biard (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Isla_Fisher_2013.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isla_Fisher_2013.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Georges Biard"
+  },
+  "Selena Gomez": {
+    "photo": "/people/selena-gomez.jpg",
+    "photo_credit": "Frank Sun (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Frank Sun"
+  },
+  "Demi Lovato": {
+    "photo": "/people/demi-lovato.jpg",
+    "photo_credit": "Frank Schwichtenberg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Demi_Lovato_(Red_carpet)_-_Global_Citizen_Festival_Hamburg_06.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Demi_Lovato_(Red_carpet)_-_Global_Citizen_Festival_Hamburg_06.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Frank Schwichtenberg"
+  },
+  "Ryan Reynolds": {
+    "photo": "/people/ryan-reynolds.jpg",
+    "photo_credit": "Dick Thomas Johnson from Tokyo, Japan (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "Dick Thomas Johnson from Tokyo, Japan"
+  },
+  "Nathan Fillion": {
+    "photo": "/people/nathan-fillion.jpg",
+    "photo_credit": "Kevin Paul (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Nathan_Fillion_at_San_Diego_Comic_Con_2026-5.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nathan_Fillion_at_San_Diego_Comic_Con_2026-5.jpg",
+    "license": "CC BY 4.0",
+    "author": "Kevin Paul"
+  },
+  "Jessica Chastain": {
+    "photo": "/people/jessica-chastain.jpg",
+    "photo_credit": "Harald Krichel (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Jessica_Chastain-64631_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jessica_Chastain-64631_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Harald Krichel"
+  },
+  "Julianne Moore": {
+    "photo": "/people/julianne-moore.jpg",
+    "photo_credit": "Harald Krichel (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_(cropped_2).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_(cropped_2).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Harald Krichel"
+  },
+  "Mila Kunis": {
+    "photo": "/people/mila-kunis.jpg",
+    "photo_credit": "Max Surprenant (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Mila_Kunis_TIFF_2025_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mila_Kunis_TIFF_2025_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "Max Surprenant"
+  },
+  "Olivia Wilde": {
+    "photo": "/people/olivia-wilde.jpg",
+    "photo_credit": "Kalai Ramu (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kalai Ramu"
+  },
+  "Brad Pitt": {
+    "photo": "/people/brad-pitt.jpg",
+    "photo_credit": "Harald Krichel (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Brad_Pitt-69858.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brad_Pitt-69858.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Harald Krichel"
+  },
+  "Robert Redford": {
+    "photo": "/people/robert-redford.jpg",
+    "photo_credit": "NBC Television (Public domain) — https://commons.wikimedia.org/wiki/File:Tell_Them_Willie_Boy_Is_Here_%E2%80%93_Robert_Redford_photo.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tell_Them_Willie_Boy_Is_Here_%E2%80%93_Robert_Redford_photo.jpg",
+    "license": "Public domain",
+    "author": "NBC Television"
+  },
+  "Matt Damon": {
+    "photo": "/people/matt-damon.jpg",
+    "photo_credit": "PhilipRomano (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:MattDamon-byPhilipRomano2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MattDamon-byPhilipRomano2.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "PhilipRomano"
+  },
+  "Mark Wahlberg": {
+    "photo": "/people/mark-wahlberg.jpg",
+    "photo_credit": "U.S. Marine Corps photo by Sgt. Jorge A. Rosales (Public domain) — https://commons.wikimedia.org/wiki/File:Mark_Wahlberg_2021.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mark_Wahlberg_2021.jpg",
+    "license": "Public domain",
+    "author": "U.S. Marine Corps photo by Sgt. Jorge A. Rosales"
+  },
+  "Morgan Freeman": {
+    "photo": "/people/morgan-freeman.jpg",
+    "photo_credit": "U.S. Secretary of Defense (Public domain) — https://commons.wikimedia.org/wiki/File:Morgan_Freeman_at_The_Pentagon_on_2_August_2023_-_230802-D-PM193-3363_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morgan_Freeman_at_The_Pentagon_on_2_August_2023_-_230802-D-PM193-3363_(cropped).jpg",
+    "license": "Public domain",
+    "author": "U.S. Secretary of Defense"
+  },
+  "Dwayne Johnson": {
+    "photo": "/people/dwayne-johnson.jpg",
+    "photo_credit": "Harald Krichel (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Dwayne_Johnson-1764_(4x5_cropped_with_moderate_headroom).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dwayne_Johnson-1764_(4x5_cropped_with_moderate_headroom).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Harald Krichel"
+  },
+  "Idris Elba": {
+    "photo": "/people/idris-elba.jpg",
+    "photo_credit": "Bryan Berlin (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Idris_Elba_A_House_of_Dynamite-21_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Idris_Elba_A_House_of_Dynamite-21_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bryan Berlin"
+  },
+  "Samuel L. Jackson": {
+    "photo": "/people/samuel-l-jackson.jpg",
+    "photo_credit": "Philip Romano (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:SamuelLJackson.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SamuelLJackson.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Philip Romano"
+  },
+  "Rihanna": {
+    "photo": "/people/rihanna.jpg",
+    "photo_credit": "SIGMA (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Rihanna_Fenty_2018.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rihanna_Fenty_2018.png",
+    "license": "CC BY 3.0",
+    "author": "SIGMA"
+  },
+  "Beyoncé": {
+    "photo": "/people/beyonce.jpg",
+    "photo_credit": "Raph_PH (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_(10_of_118)_(52946364598)_(best_crop).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_(10_of_118)_(52946364598)_(best_crop).jpg",
+    "license": "CC BY 2.0",
+    "author": "Raph_PH"
+  },
+  "Zendaya": {
+    "photo": "/people/zendaya.jpg",
+    "photo_credit": "PhilipRomano (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Zendaya-byPhilipRomano.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zendaya-byPhilipRomano.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "PhilipRomano"
+  },
+  "Serena Williams": {
+    "photo": "/people/serena-williams.jpg",
+    "photo_credit": "AndrewHenkelman (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png",
+    "license": "CC BY-SA 4.0",
+    "author": "AndrewHenkelman"
+  },
+  "Oprah Winfrey": {
+    "photo": "/people/oprah-winfrey.jpg",
+    "photo_credit": "US Embassy South Africa (Public domain) — https://commons.wikimedia.org/wiki/File:Oprah_Winfrey_2016.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oprah_Winfrey_2016.jpg",
+    "license": "Public domain",
+    "author": "US Embassy South Africa"
+  },
+  "Cristiano Ronaldo": {
+    "photo": "/people/cristiano-ronaldo.jpg",
+    "photo_credit": "Bryan Berlin (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bryan Berlin"
+  },
+  "Lionel Messi": {
+    "photo": "/people/lionel-messi.jpg",
+    "photo_credit": "Bryan Berlin (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bryan Berlin"
+  },
+  "Jackie Chan": {
+    "photo": "/people/jackie-chan.jpg",
+    "photo_credit": "Segolene Liger (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Jackie_Chan_(3x4_cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jackie_Chan_(3x4_cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Segolene Liger"
+  },
+  "Michelle Yeoh": {
+    "photo": "/people/michelle-yeoh.jpg",
+    "photo_credit": "Harald Krichel (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Michelle_Yeoh-2268.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelle_Yeoh-2268.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Harald Krichel"
+  },
+  "Sandra Oh": {
+    "photo": "/people/sandra-oh.jpg",
+    "photo_credit": "Sara Komatsu (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Sandra_Oh_at_the_2024_Toronto_International_Film_Festival._01_(1).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandra_Oh_at_the_2024_Toronto_International_Film_Festival._01_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Sara Komatsu"
+  },
+  "Dev Patel": {
+    "photo": "/people/dev-patel.jpg",
+    "photo_credit": "Gordon Correll (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Dev_Patel_(29870651654).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dev_Patel_(29870651654).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Gordon Correll"
+  },
+  "Pedro Pascal": {
+    "photo": "/people/pedro-pascal.jpg",
+    "photo_credit": "Bryan Berlin (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bryan Berlin"
+  },
+  "Salma Hayek": {
+    "photo": "/people/salma-hayek.jpg",
+    "photo_credit": "Martin Kraft (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:MKr383631_Salma_Hayek_(Women_In_Motion,_Cannes_2025)_crop.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MKr383631_Salma_Hayek_(Women_In_Motion,_Cannes_2025)_crop.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Martin Kraft"
+  },
+  "Bruno Mars": {
+    "photo": "/people/bruno-mars.jpg",
+    "photo_credit": "slgckgc (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:BrunoMars24KMagicWorldTourLive_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BrunoMars24KMagicWorldTourLive_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "slgckgc"
+  },
+  "Taylor Swift": {
+    "photo": "/people/taylor-swift.jpg",
+    "photo_credit": "iHeartRadioCA (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png",
+    "license": "CC BY 3.0",
+    "author": "iHeartRadioCA"
+  },
+  "Ed Sheeran": {
+    "photo": "/people/ed-sheeran.jpg",
+    "photo_credit": "Number 10 (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Ed_Sheeran_2022_(3x4_crop).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ed_Sheeran_2022_(3x4_crop).jpg",
+    "license": "CC BY 2.0",
+    "author": "Number 10"
+  },
+  "Scarlett Johansson": {
+    "photo": "/people/scarlett-johansson.jpg",
+    "photo_credit": "Harald Krichel (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Scarlett_Johansson-8588.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scarlett_Johansson-8588.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Harald Krichel"
+  },
+  "Emma Watson": {
+    "photo": "/people/emma-watson.jpg",
+    "photo_credit": "Georges Biard (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Georges Biard"
+  },
+  "Robert Downey Jr.": {
+    "photo": "/people/robert-downey-jr.jpg",
+    "photo_credit": "PhilipRomano (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:RobertDowneyJr-byPhilipRomano7_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RobertDowneyJr-byPhilipRomano7_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "PhilipRomano"
+  },
+  "Benedict Cumberbatch": {
+    "photo": "/people/benedict-cumberbatch.jpg",
+    "photo_credit": "Harald Krichel (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Benedict_Cumberbatch-67555.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benedict_Cumberbatch-67555.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Harald Krichel"
+  },
+  "Rowan Atkinson": {
+    "photo": "/people/rowan-atkinson.jpg",
+    "photo_credit": "Eva Rinaldi (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Rowan_Atkinson,_2011.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rowan_Atkinson,_2011.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Eva Rinaldi"
+  },
+  "Danny DeVito": {
+    "photo": "/people/danny-devito.jpg",
+    "photo_credit": "Gage Skidmore [CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)], via Wikimedia Commons (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Danny_DeVito_cropped_and_edited_for_brightness.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Danny_DeVito_cropped_and_edited_for_brightness.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Gage Skidmore [CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)], via Wikimedia Commons"
+  },
+  "Leonardo DiCaprio": {
+    "photo": "/people/leonardo-dicaprio.jpg",
+    "photo_credit": "Raph_PH (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:LeoPTABFI191125-28_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LeoPTABFI191125-28_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "Raph_PH"
+  },
+  "Tom Hanks": {
+    "photo": "/people/tom-hanks.jpg",
+    "photo_credit": "Raph_PH (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:TomHanksPrincEdw031223_(11_of_41)_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TomHanksPrincEdw031223_(11_of_41)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "Raph_PH"
+  },
+  "Meryl Streep": {
+    "photo": "/people/meryl-streep.jpg",
+    "photo_credit": "Ministry of culture, sports and Tourism- Lee Jeong-woo (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Meryl_Streep-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194765350_(cropped1).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meryl_Streep-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194765350_(cropped1).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Ministry of culture, sports and Tourism- Lee Jeong-woo"
+  },
+  "Lady Gaga": {
+    "photo": "/people/lady-gaga.jpg",
+    "photo_credit": "Carlos M. Vazquez II (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Lady_Gaga_at_Joe_Biden%27s_inauguration_(cropped_5).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lady_Gaga_at_Joe_Biden%27s_inauguration_(cropped_5).jpg",
+    "license": "CC BY 2.0",
+    "author": "Carlos M. Vazquez II"
+  }
+}

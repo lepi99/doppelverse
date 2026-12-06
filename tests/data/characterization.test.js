@@ -238,4 +238,18 @@ describe('humans_characterization.json (known people)', () => {
     }
     expect(problems).toEqual([]);
   });
+
+  it('has broad coverage, unique /people/ photos, and a rankable score spread', () => {
+    expect(people.length).toBeGreaterThanOrEqual(20);
+    const photos = people.map((person) => person.photo);
+    expect(new Set(photos).size).toBe(photos.length);
+    for (const person of people) {
+      expect(person.photo.startsWith('/people/'), `${person.name}: ${person.photo}`).toBe(true);
+    }
+    const ranked = getAnimalMatchScores(human, people);
+    expect(ranked).toHaveLength(people.length);
+    expect(ranked[0].name).toBe(human.name);
+    expect(ranked[0].percent).toBeGreaterThan(ranked.at(-1).percent);
+    expect(ranked[0].percent).toBeLessThanOrEqual(100);
+  });
 });
